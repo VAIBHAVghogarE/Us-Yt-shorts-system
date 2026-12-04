@@ -62,7 +62,12 @@ jobs:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
         run: |
           mkdir -p data
-          printenv YT_TOKEN_JSON > data/youtube-token.json
+          if [ -n "$YT_TOKEN_JSON" ]; then
+            printenv YT_TOKEN_JSON > data/youtube-token.json
+            echo "YouTube token written to data/youtube-token.json"
+          else
+            echo "YT_TOKEN_JSON secret not set"
+          fi
 
       - name: Run Agent (Create & Schedule Short)
         run: node agent.mjs run
@@ -77,5 +82,6 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin HEAD || true
           git add -f data/
+          git reset HEAD data/youtube-token.json || true
           git diff --staged --quiet || git commit -m "chore: update agent state [skip ci]"
           git push

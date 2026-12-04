@@ -31,7 +31,7 @@ jobs:
           npm install
           pip install pillow numpy edge-tts
 
-      # 4. FFmpeg ensure karo (Ubuntu me hota hai, par explicit check achha hai)
+      # 4. FFmpeg ensure karo
       - name: Check FFmpeg
         run: ffmpeg -version
 
@@ -41,17 +41,27 @@ jobs:
           mkdir -p data
           echo '${{ secrets.YT_TOKEN_JSON }}' > data/youtube-token.json
 
-      # 6. Agent ko chalao!
-      - name: Run Agent
+      # 6. Agent ko chalao! (Video banana, Script, Research)
+      - name: Run Agent (Create Video)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # Ye naya add kiya
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Asia/Kolkata
         run: node agent.mjs run
 
-      # 7. Diary (data folder) me jo naya likha hai, usko wapas GitHub pe save kar do
+      # 7. Replies aur Analytics check karo (Ye smart hai, sirf jab zaroorat hogi tabhi kaam karega)
+      - name: Run Agent Tick (Replies & Analytics)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TZ: Asia/Kolkata
+        run: node agent.mjs tick
+
+      # 8. Diary (data folder) me jo naya likha hai, usko wapas GitHub pe save kar do
       - name: Save Diary (Commit Data)
         run: |
           git config --global user.name "github-actions[bot]"

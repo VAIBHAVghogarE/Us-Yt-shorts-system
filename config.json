@@ -1,0 +1,110 @@
+{
+  "channel": "The Maybe Loop",
+  "myChannel": "@TheMaybeLoop",
+  "niche": "surprising everyday whys and hows—from human habits and psychology to everyday objects and technology, explained simply",
+  "audience": "curious people 16-35 who love quick answers to weird everyday habits, mysteries, and how things actually work",
+  "research": {
+    "mode": "browser",
+    "_mode": "browser = Gemini CLI opens YouTube in headless Chrome via Playwright MCP. api = YouTube Data API (needs YT_API_KEY).",
+    "showBrowser": false,
+    "_showBrowser": "true = visible Chrome window while researching; false = headless for automation",
+    "_note": "Channels to always check for outlier Shorts. Agent also discovers more in data/discovered-channels.json.",
+    "channels": [
+      "@zackdfilms",
+      "@veritasium",
+      "@MarkRober",
+      "@BranchEducation",
+      "@Fireship",
+      "@LinusTechTips",
+      "@mKBHD",
+      "@SteveMold",
+      "@SmarterEveryDay"
+    ],
+    "searches": [
+      "why do we do weird things everyday",
+      "hidden reason behind everyday things",
+      "why does this happen in daily life",
+      "psychology facts everyday habits",
+      "why does technology work this way"
+    ],
+    "maxDiscover": 4,
+    "maxPages": 14,
+    "lastN": 30,
+    "shortsOnly": true,
+    "maxSeconds": 180,
+    "outlierMultiple": 3
+  },
+  "script": {
+    "targetSeconds": 55,
+    "minWords": 170,
+    "maxWords": 210,
+    "maxRewrites": 2
+  },
+  "styles": [
+    {
+      "name": "box-world",
+      "flags": {}
+    },
+    {
+      "name": "box-world neon",
+      "flags": {
+        "neon": true
+      }
+    },
+    {
+      "name": "box-world chapters",
+      "flags": {
+        "progress": true,
+        "chapters": true
+      }
+    }
+  ],
+  "video": {
+    "project": "../tech-shorts",
+    "maxFixRounds": 2,
+    "supersample": 2,
+    "crf": 20,
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+4%",
+    "maxProps": 14,
+    "propCooldown": 7,
+    "sfx": true,
+    "music": true,
+    "cta": true,
+    "props": {
+      "mode": "plan",
+      "max": 10,
+      "auto": true,
+      "cooldown": 7
+    }
+  },
+  "publish": {
+    "platforms": [
+      "youtube"
+    ],
+    "postTime": "09:30",
+    "timezone": "Asia/Kolkata",
+    "notBefore": "2026-12-12",
+    "_notBefore": "First day the agent may schedule. Each new video takes the next free day at 09:30 AM IST.",
+    "madeForKids": false,
+    "requireApproval": false
+  },
+  "reply": {
+    "autoPost": true,
+    "_autoPost": "false = replies are drafted into data/reply-drafts.json for you to check; true = posted automatically",
+    "guideKeyword": "AGENT",
+    "guideLink": "",
+    "voiceSample": "Friendly, short, a bit nerdy. Lowercase is fine. Never salesy. Max 2 sentences."
+  },
+  "analytics": {
+    "checkAfterDays": 3,
+    "normalOverLast": 10,
+    "hitMultiple": 3,
+    "flopMultiple": 0.5
+  },
+  "models": {
+    "text": "gemini-2.5-flash",
+    "research": "gemini-2.5-flash",
+    "video": "gemini-2.5-pro"
+  }
+}

@@ -31,9 +31,11 @@ jobs:
           npm install
           pip install pillow numpy edge-tts
 
-      # 4. FFmpeg ensure karo
-      - name: Check FFmpeg
-        run: ffmpeg -version
+      # 4. FFmpeg ko explicitly install karo (Ye wala step error fix karega)
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
 
       # 5. YouTube ki chabi (Token) ko data folder me safely rakho
       - name: Setup YouTube Token

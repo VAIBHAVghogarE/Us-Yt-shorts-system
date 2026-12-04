@@ -4,7 +4,7 @@
   "niche": "surprising everyday whys and hows—from human habits and psychology to everyday objects and technology, explained simply",
   "audience": "curious people 16-35 who love quick answers to weird everyday habits, mysteries, and how things actually work",
   "research": {
-    "mode": "browser",
+    "mode": "api",
     "_mode": "browser = Gemini CLI opens YouTube in headless Chrome via Playwright MCP. api = YouTube Data API (needs YT_API_KEY).",
     "showBrowser": false,
     "_showBrowser": "true = visible Chrome window while researching; false = headless for automation",
@@ -100,9 +100,10 @@
     "hitMultiple": 3,
     "flopMultiple": 0.5
   },
-  "models": {
-    "text": "gemini-2.5-flash",
-    "research": "gemini-2.5-flash",
-    "video": "gemini-2.5-pro"
-  }
+ "models": {
+  "text": "gemini-3.5-flash-lite",
+  "research": "gemini-3.5-flash-lite",
+  "video": "gemini-3.5-flash-lite"
+ }
+
 }

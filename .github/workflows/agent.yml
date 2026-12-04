@@ -1,8 +1,9 @@
-name: Render & Publish Short
+name: Content Agent Daily Run
 
 on:
-  repository_dispatch:
-    types: [render-short]
+  schedule:
+    # Runs daily at 00:30 UTC (06:00 AM IST)
+    - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
       mock_llm:
@@ -18,7 +19,7 @@ permissions:
   contents: write
 
 jobs:
-  render-and-publish:
+  run-agent:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -73,7 +74,7 @@ jobs:
               json.dump(obj, f)
           '
 
-      - name: Run Agent (Render & Schedule Short)
+      - name: Run Agent (Research, Script, Render & Schedule)
         run: node agent.mjs run
 
       - name: Run Agent Tick (Replies & Analytics)

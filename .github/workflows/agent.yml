@@ -5,6 +5,15 @@ on:
     # 06:00 AM IST (00:30 UTC) -> video raat 09:30 PM IST ke liye schedule hoga
     - cron: '30 0 * * *'
   workflow_dispatch:
+    inputs:
+      mock_llm:
+        description: 'Run with MOCK_LLM=1 (true = zero Gemini credits, false = real Gemini)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -18,6 +27,7 @@ jobs:
       YT_API_KEY: ${{ secrets.YT_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_CLI_TRUST_WORKSPACE: "true"
+      MOCK_LLM: ${{ inputs.mock_llm == 'true' && '1' || '0' }}
       TZ: Asia/Kolkata
 
     steps:
@@ -48,9 +58,11 @@ jobs:
           npm install -g @google/gemini-cli
 
       - name: Setup YouTube Token
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
         run: |
           mkdir -p data
-          printf '%s\n' '${{ secrets.YT_TOKEN_JSON }}' > data/youtube-token.json
+          printenv YT_TOKEN_JSON > data/youtube-token.json
 
       - name: Run Agent (Create & Schedule Short)
         run: node agent.mjs run

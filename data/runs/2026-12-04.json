@@ -3,7 +3,9 @@
   "done": [],
   "log": [
     "7:29:12 PM research: opening YouTube via headless Playwright MCP (9 channels, 5 searches)...",
-    "7:29:15 PM research FAILED: gemini exited 55: \u001b[31mGemini CLI is not running in a trusted directory. To proceed, either use `--skip-trust`, set the `GEMINI_CLI_TRUST_WORKSPACE=true` environment variable, or trust this directory in interactive mode. For more details, see https://geminicli.com/docs/cli/trusted-folders/#headless-and-automated-environments\u001b[0m\n"
+    "7:29:15 PM research FAILED: gemini exited 55: \u001b[31mGemini CLI is not running in a trusted directory. To proceed, either use `--skip-trust`, set the `GEMINI_CLI_TRUST_WORKSPACE=true` environment variable, or trust this directory in interactive mode. For more details, see https://geminicli.com/docs/cli/trusted-folders/#headless-and-automated-environments\u001b[0m\n",
+    "7:34:43 PM research: opening YouTube via headless Playwright MCP (9 channels, 5 searches)...",
+    "7:34:45 PM research FAILED: gemini exited 1: Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nRipgrep is not available. Falling back to GrepTool.\n(node:3350) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 abort listeners added to [AbortSignal]. MaxListeners is 10. Use events.setMaxListeners() to increase limit\n(Use `node --trace-warnings ...` to show where the warning was created)\nError when talking to Gemini API Full report available at: /tmp/gemini-client-error-Turn.run-sendMessageStream-2026-12-04T14-04-45-709Z.json ModelNotFoundError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recomme"
   ],
   "current": null,
   "failed": "research"

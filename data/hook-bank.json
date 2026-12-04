@@ -1,0 +1,101 @@
+[
+  {
+    "hook": "Can human reflexes stop a machine moving faster than you can blink?",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "human strength versus machine power",
+    "views": 78089660,
+    "multiple": 9.2,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Is paying double for tech upgrades actually worth the performance boost?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "console hardware performance and pricing",
+    "views": 2488020,
+    "multiple": 7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "I spent months tracking down a forgotten mystery hidden in plain sight.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "finding lost historical objects",
+    "views": 48828388,
+    "multiple": 5.8,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "How do scientists print billions of microscopic circuits using pure light?",
+    "type": "Question",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "manufacturing microchips with light",
+    "views": 1101635,
+    "multiple": 5.6,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "One ordinary morning, a routine machine suddenly turned into a runaway trap.",
+    "type": "Story",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "hidden mechanical failure risks",
+    "views": 8469744,
+    "multiple": 5.2,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "We found a secret loophole to drain money from locked phones instantly.",
+    "type": "Shock-number",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "security flaw in digital wallets",
+    "views": 7242446,
+    "multiple": 4.4,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "This object is so flawlessly smooth that even atoms look bumpy on it.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "extreme engineering precision limits",
+    "views": 785479,
+    "multiple": 4,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "We tested every single spot to find out which one delivers maximum impact.",
+    "type": "Challenge",
+    "sourceTitle": "Testing Every Seat on a Log Ride",
+    "topic": "physics of amusement park rides",
+    "views": 30987645,
+    "multiple": 3.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Everyone knows the upgrade is faster, but is the tiny difference worth buying?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 vs PS5 Pro",
+    "topic": "subtle generational hardware upgrades",
+    "views": 1317354,
+    "multiple": 3.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Why do solid metals bend instead of snapping like glass?",
+    "type": "Question",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "atomic structure of solid materials",
+    "views": 5076575,
+    "multiple": 3.1,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "When you zoom in past millions of layers, you discover a hidden microscopic city.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "nanoscopic world inside microchips",
+    "views": 598004,
+    "multiple": 3,
+    "added": "2026-12-04"
+  }
+]

@@ -1,12 +1,161 @@
 {
   "date": "2026-12-04",
-  "done": [],
+  "done": [
+    "research",
+    "hooks"
+  ],
   "log": [
     "7:29:12 PM research: opening YouTube via headless Playwright MCP (9 channels, 5 searches)...",
     "7:29:15 PM research FAILED: gemini exited 55: \u001b[31mGemini CLI is not running in a trusted directory. To proceed, either use `--skip-trust`, set the `GEMINI_CLI_TRUST_WORKSPACE=true` environment variable, or trust this directory in interactive mode. For more details, see https://geminicli.com/docs/cli/trusted-folders/#headless-and-automated-environments\u001b[0m\n",
     "7:34:43 PM research: opening YouTube via headless Playwright MCP (9 channels, 5 searches)...",
-    "7:34:45 PM research FAILED: gemini exited 1: Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nRipgrep is not available. Falling back to GrepTool.\n(node:3350) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 abort listeners added to [AbortSignal]. MaxListeners is 10. Use events.setMaxListeners() to increase limit\n(Use `node --trace-warnings ...` to show where the warning was created)\nError when talking to Gemini API Full report available at: /tmp/gemini-client-error-Turn.run-sendMessageStream-2026-12-04T14-04-45-709Z.json ModelNotFoundError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recomme"
+    "7:34:45 PM research FAILED: gemini exited 1: Warning: 256-color support not detected. Using a terminal with at least 256-color support is recommended for a better visual experience.\nRipgrep is not available. Falling back to GrepTool.\n(node:3350) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 abort listeners added to [AbortSignal]. MaxListeners is 10. Use events.setMaxListeners() to increase limit\n(Use `node --trace-warnings ...` to show where the warning was created)\nError when talking to Gemini API Full report available at: /tmp/gemini-client-error-Turn.run-sendMessageStream-2026-12-04T14-04-45-709Z.json ModelNotFoundError: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recomme",
+    "7:40:23 PM research: Zack D. Films: 30 videos, normal 4,147,324 views",
+    "7:40:23 PM research: Veritasium: 22 videos, normal 1,642,543 views",
+    "7:40:24 PM research: Mark Rober: 24 videos, normal 8,446,662 views",
+    "7:40:24 PM research: Branch Education: 17 videos, normal 198,278 views",
+    "7:40:24 PM research: Fireship: 0 videos, normal 1 views",
+    "7:40:25 PM research: Linus Tech Tips: 15 videos, normal 355,674 views",
+    "7:40:25 PM research: Marques Brownlee: 6 videos, normal 7,553,187 views",
+    "7:40:25 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "7:40:26 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "7:40:26 PM research: 11 outliers:\"Tennis Ball Cannon vs Human Strength\" 9.2x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 7x, \"I Discovered a Lost Plane\" 5.8x, \"How GPUs Are Printed With Light\" 5.6x",
+    "7:40:43 PM hooks: +11 hooks in the bank (11 total)",
+    "7:41:29 PM strategy FAILED: Bad control character in string literal in JSON at position 428"
   ],
   "current": null,
-  "failed": "research"
+  "failed": "strategy",
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 78089660,
+      "likes": 1214581,
+      "comments": 1312,
+      "channel": "Mark Rober",
+      "multiple": 9.2
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2488020,
+      "likes": 41209,
+      "comments": 1141,
+      "channel": "Linus Tech Tips",
+      "multiple": 7
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 48828388,
+      "likes": 358443,
+      "comments": 745,
+      "channel": "Mark Rober",
+      "multiple": 5.8
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1101635,
+      "likes": 38448,
+      "comments": 568,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8469744,
+      "likes": 231415,
+      "comments": 1661,
+      "channel": "Veritasium",
+      "multiple": 5.2
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7242446,
+      "likes": 167400,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.4
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 785479,
+      "likes": 23877,
+      "comments": 334,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "GOmQwinZKtE",
+      "title": "Testing Every Seat on a Log Ride",
+      "description": "",
+      "published": "2026-04-03T15:48:41Z",
+      "seconds": 35,
+      "views": 30987645,
+      "likes": 322331,
+      "comments": 555,
+      "channel": "Mark Rober",
+      "multiple": 3.7
+    },
+    {
+      "id": "htSzlz1m_us",
+      "title": "GTA 6 on PS5 vs PS5 Pro",
+      "description": "GTA VI is obviously better on the PS5 Pro, but how much better? And is it enough to justify the price gap?",
+      "published": "2026-11-19T22:52:52Z",
+      "seconds": 64,
+      "views": 1317354,
+      "likes": 19993,
+      "comments": 860,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.7
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5076575,
+      "likes": 137928,
+      "comments": 872,
+      "channel": "Veritasium",
+      "multiple": 3.1
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 598004,
+      "likes": 19134,
+      "comments": 283,
+      "channel": "Branch Education",
+      "multiple": 3
+    }
+  ]
 }

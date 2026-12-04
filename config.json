@@ -78,17 +78,15 @@
       "cooldown": 7
     }
   },
-  "publish": {
-    "platforms": [
-      "youtube"
-    ],
-    "postTime": "09:30",
-    "timezone": "Asia/Kolkata",
-    "notBefore": "2026-12-12",
-    "_notBefore": "First day the agent may schedule. Each new video takes the next free day at 09:30 AM IST.",
-    "madeForKids": false,
-    "requireApproval": false
-  },
+ "publish": {
+  "platforms": ["youtube"],
+  "postTime": "21:30",
+  "timezone": "Asia/Kolkata",
+  "notBefore": "2026-12-05",
+  "_notBefore": "Starts 5 Dec 2026 at 9:30 PM IST. Each new video takes the next free day.",
+  "madeForKids": false,
+  "requireApproval": false
+ },
   "reply": {
     "autoPost": true,
     "_autoPost": "false = replies are drafted into data/reply-drafts.json for you to check; true = posted automatically",

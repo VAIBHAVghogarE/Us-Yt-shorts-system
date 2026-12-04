@@ -1,0 +1,101 @@
+[
+  {
+    "hook": "Can human muscle actually beat a high-speed machine?",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "human muscle vs machine force",
+    "views": 78439965,
+    "multiple": 9.3,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Does paying double actually give you a better experience?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "hardware pricing vs performance value",
+    "views": 2488656,
+    "multiple": 7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "I spent weeks tracking down a lost object using basic physics.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "finding lost everyday objects",
+    "views": 48848060,
+    "multiple": 5.8,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Billions of transistors fit on something smaller than your fingernail.",
+    "type": "Shock-number",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "microchip manufacturing and nano-engineering",
+    "views": 1101764,
+    "multiple": 5.6,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "This ordinary escalator suddenly turned into a runaway trap.",
+    "type": "Story",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "everyday machine safety failures",
+    "views": 8470302,
+    "multiple": 5.2,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "We found a secret flaw to bypass your phone's lock screen.",
+    "type": "Challenge",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "smartphone security flaws",
+    "views": 7242679,
+    "multiple": 4.4,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "This surface is so flat that even light molecules bump around.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "extreme manufacturing precision",
+    "views": 785561,
+    "multiple": 4,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "I tested every single seat to find the ultimate hiding spot.",
+    "type": "Challenge",
+    "sourceTitle": "Testing Every Seat on a Log Ride",
+    "topic": "physics of amusement park rides",
+    "views": 30988338,
+    "multiple": 3.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Is the most expensive version actually worth your money?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 vs PS5 Pro",
+    "topic": "upgrade value and hardware performance",
+    "views": 1317676,
+    "multiple": 3.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Why does bending metal actually make it stronger?",
+    "type": "Question",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "atomic structure of materials",
+    "views": 5077559,
+    "multiple": 3.1,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Zooming in reveals billions of microscopic switches inside your phone.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "microscopic transistor architecture",
+    "views": 598270,
+    "multiple": 3,
+    "added": "2026-12-04"
+  }
+]

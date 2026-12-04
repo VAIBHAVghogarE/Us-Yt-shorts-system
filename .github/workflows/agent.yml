@@ -1,20 +1,30 @@
 name: Content Agent Daily Run
 
-# Roz subah 10:00 AM IST par chalega (GitHub UTC time 4:30 AM hota hai)
 on:
   schedule:
-    - cron: '30 4 * * *'
-  workflow_dispatch: # Manual run ke liye button
+    # 06:00 AM IST (00:30 UTC) -> video raat 09:30 PM IST ke liye schedule hoga
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   run-agent:
     runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TZ: Asia/Kolkata
+
     steps:
-      # 1. Code aur purani diary (data folder) wapas lao
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      # 2. Node.js aur Python setup karo
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -25,49 +35,34 @@ jobs:
         with:
           python-version: '3.10'
 
-      # 3. Dependencies install karo (Node + Python dono)
       - name: Install Dependencies
         run: |
           npm install
-          pip install pillow numpy edge-tts
+          pip install -r video-engine/requirements.txt
 
-      # 4. FFmpeg ko explicitly install karo (Ye wala step error fix karega)
-      - name: Install FFmpeg
+      - name: Install FFmpeg & Gemini CLI
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+          npm install -g @google/gemini-cli
 
-      # 5. YouTube ki chabi (Token) ko data folder me safely rakho
       - name: Setup YouTube Token
         run: |
           mkdir -p data
-          echo '${{ secrets.YT_TOKEN_JSON }}' > data/youtube-token.json
+          printf '%s\n' '${{ secrets.YT_TOKEN_JSON }}' > data/youtube-token.json
 
-      # 6. Agent ko chalao! (Video banana, Script, Research)
-      - name: Run Agent (Create Video)
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TZ: Asia/Kolkata
+      - name: Run Agent (Create & Schedule Short)
         run: node agent.mjs run
 
-      # 7. Replies aur Analytics check karo (Ye smart hai, sirf jab zaroorat hogi tabhi kaam karega)
       - name: Run Agent Tick (Replies & Analytics)
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TZ: Asia/Kolkata
         run: node agent.mjs tick
 
-      # 8. Diary (data folder) me jo naya likha hai, usko wapas GitHub pe save kar do
       - name: Save Diary (Commit Data)
+        if: always()
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git pull --rebase --autostash origin HEAD || true
+          git add -f data/
           git diff --staged --quiet || git commit -m "chore: update agent state [skip ci]"
           git push

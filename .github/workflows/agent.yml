@@ -62,12 +62,22 @@ jobs:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
         run: |
           mkdir -p data
-          if [ -n "$YT_TOKEN_JSON" ]; then
-            printenv YT_TOKEN_JSON > data/youtube-token.json
-            echo "YouTube token written to data/youtube-token.json"
-          else
-            echo "YT_TOKEN_JSON secret not set"
-          fi
+          python3 -c '
+          import os, json
+          raw = os.environ.get("YT_TOKEN_JSON", "").strip()
+          if not raw:
+              raise SystemExit("YT_TOKEN_JSON secret is empty")
+          if raw.startswith("{"):
+              obj = json.loads(raw)
+          else:
+              obj = {"refresh_token": raw, "expires_at": 0}
+          if not obj.get("refresh_token"):
+              raise SystemExit("refresh_token missing in YT_TOKEN_JSON")
+          with open("data/youtube-token.json", "w", encoding="utf-8") as f:
+              json.dump(obj, f)
+          print("OK: data/youtube-token.json ready")
+          '
+
 
       - name: Run Agent (Create & Schedule Short)
         run: node agent.mjs run

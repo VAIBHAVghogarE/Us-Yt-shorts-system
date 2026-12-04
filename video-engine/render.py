@@ -2,24 +2,12 @@
 # -*- coding: utf-8 -*-
 """
 ╔══════════════════════════════════════════════════════════════════════╗
-║  NEXT LEVEL SHORTS ENGINE v3.1 — FIXED NECK + PROPS + CAPTIONS             ║
+║  NEXT LEVEL SHORTS ENGINE v3.2 — FIXED NECK + PROPS + CAPTIONS             ║
 ║  Auto-props • Karaoke captions • Viseme lip-sync • Parallel render   ║
 ╚══════════════════════════════════════════════════════════════════════╝
-Usage:
-python main.txt job.json  # ya: cp main.txt render.py  phir python render.py job.json
-python main.txt job.json  # ya: cp main.txt render.py  phir python render.py job.json --preview        # sirf 4 PNG frames (fast QA)
-python main.txt job.json  # ya: cp main.txt render.py  phir python render.py job.json --cover-only     # sirf thumbnail
-python main.txt job.json  # ya: cp main.txt render.py  phir python render.py job.json --workers 6 --ss 2
-Deps : pip install pillow numpy edge-tts   (+ ffmpeg/ffprobe in PATH)
-Env  : VIDEO_WIDTH VIDEO_HEIGHT VIDEO_FPS SUPERSAMPLE VIDEO_CRF VIDEO_PRESET
-RENDER_WORKERS TTS_VOICE TTS_RATE VIDEO_GRAIN VIDEO_SFX
-Job keys (agents.mjs bhejta hai):
-episode slug title lines[] outDir style theme handle cta
-voice rate captions{burn,maxChars,maxWords} props{enabled,max,hints,cooldown}
-sfx music audioFile
 """
 from __future__ import annotations
-import argparse, asyncio, json, math, os, random, re, shutil, subprocess, sys, wave
+import argparse, asyncio, json, math, os, random, re, shutil, subprocess, wave
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -49,7 +37,7 @@ CRF      = os.getenv("VIDEO_CRF",    "20")
 GRAIN_ON = os.getenv("VIDEO_GRAIN", "1") == "1"
 
 DW, DH   = W * SS, H * SS
-SC, OX, OY = float(SS), 0.0, 0.0     # design-space (720x1280) transform
+SC, OX, OY = float(SS), 0.0, 0.0
 
 def _set_geom(w, h, ss):
     """Har resolution pe same layout — design canvas 720x1280."""
@@ -62,10 +50,10 @@ def _set_geom(w, h, ss):
 
 _set_geom(W, H, SS)
 
-def S(v):  return v * SC                       # length
-def X(x):  return OX + x * SC                  # position
+def S(v):  return v * SC
+def X(x):  return OX + x * SC
 def Y(y):  return OY + y * SC
-def LW(v): return max(1, int(round(v * SC)))   # line width (int)
+def LW(v): return max(1, int(round(v * SC)))
 def clamp(v, lo, hi): return lo if v < lo else hi if v > hi else v
 def mix(a, b, t):     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 def shade(c, f):      return tuple(int(clamp(v * f, 0, 255)) for v in c)
@@ -113,7 +101,7 @@ def font(size_design, bold=True):
         try: f = ImageFont.truetype(p, px)
         except Exception: f = None
     if f is None:
-        try:    f = ImageFont.load_default(size=px)   # Pillow >= 10.1
+        try:    f = ImageFont.load_default(size=px)
         except TypeError: f = ImageFont.load_default()
     _FCACHE[key] = f
     return f
@@ -123,7 +111,6 @@ def tw(d, s, f):
     except Exception: return float(len(s) * 8 * SC)
 
 def text_at(d, x, y, s, f, fill, align="mm", stroke=0, stroke_fill=(0, 0, 0)):
-    """Bitmap-font-safe text (anchor crash fix)."""
     if isinstance(f, ImageFont.FreeTypeFont):
         d.text((x, y), s, font=f, fill=fill, anchor=align,
                stroke_width=int(stroke), stroke_fill=stroke_fill)
@@ -215,6 +202,12 @@ INK=(16,18,28); WHT=(240,244,252); GRY=(202,210,226); MET=(172,184,204)
 GLS=(140,205,240); WARM=(255,190,80); RED=(238,88,88); GRN=(80,205,140)
 PNK=(240,145,175); BRN=(152,106,66)
 
+def _box4(b):
+    if len(b) == 3:
+        cx, cy, r = b
+        return (cx - r, cy - r, cx + r, cy + r)
+    return b
+
 class G:
     """100x100 design box mein icon draw karne ka helper."""
     def __init__(self, size, theme):
@@ -222,10 +215,12 @@ class G:
         self.d  = ImageDraw.Draw(self.im)
         self.s  = size / 100.0
         self.a, self.a2 = theme["accent"], theme["accent2"]
-    def _q(self, b): return tuple(v * self.s for v in b)
+    def _q(self, b):
+        b4 = _box4(b)
+        return tuple(v * self.s for v in b4)
     def rr(self, b, r=6, fill=WHT, outline=INK, w=3):
         self.d.rounded_rectangle(self._q(b), radius=r * self.s, fill=fill,
-                                 outline=outline, width=LW(w * self.s / SC) if outline else 0)
+                                 outline=outline, width=max(1, round(w * self.s)) if outline else 0)
     def el(self, b, fill=WHT, outline=INK, w=3):
         self.d.ellipse(self._q(b), fill=fill, outline=outline,
                        width=max(1, round(w * self.s)) if outline else 0)
@@ -397,10 +392,7 @@ def ic_mouse(g):
     g.rr((30,16,70,88),19,WHT); g.ln([(50,18),(50,44)],GRY,3)
     g.rr((46,26,54,40),3,g.a,None); g.arc((30,16,70,60),180,360,GRY,2)
 
-
 def ic_milk(g):
-    # FIX: pehle MILK emoji font pe depend tha, font missing hone pe kaala dabba aata tha.
-    # Ab proper vector milk carton hai, kabhi black-box nahi banega.
     g.rr((30,18,70,88),6,WHT)
     g.rr((36,8,64,20),3,WHT)
     g.ln([(30,38),(70,38)],INK,3)
@@ -409,18 +401,16 @@ def ic_milk(g):
     g.rr((34,22,44,32),2,(255,255,255),None)
 
 def ic_hand(g):
-    # FIX: HAND ke liye bhi vector haath - emoji fallback ki zaroorat nahi
-    g.el((50,78,16),WHT)
+    g.el((50-16,78-16,50+16,78+16),WHT)
     for dx in (-18,-6,6,18):
         g.rr((50+dx-4,22,50+dx+4,68),3,WHT)
     g.rr((24,60,36,82),4,WHT)
-    g.el((50,78,8),g.a,None)
+    g.el((50-8,78-8,50+8,78+8),g.a,None)
 
 def ic_mug(g):
     g.rr((24,32,68,84),6,WHT); g.arc((68,42,92,72),-90,90,INK,4); g.ln([(32,48),(62,48)],INK,2)
 
-ICONS = {k: v for k, v in list(globals().items()) if k.startswith("ic_")}
-ICONS = {k[3:]: v for k, v in ICONS.items()}
+ICONS = {k[3:]: v for k, v in globals().items() if k.startswith("ic_") and callable(v)}
 
 ALIASES = {
     "fridge":"fridge refrigerator freezer icebox", "microwave":"microwave oven",
@@ -446,27 +436,27 @@ ALIASES = {
 }
 
 EMOJI = {
-    "":"apple fruit","🍕":"pizza","🍔":"burger","":"egg eggs","☕":"coffee tea caffeine",
+    "🍎":"apple fruit","🍕":"pizza","🍔":"burger","🥚":"egg eggs","☕":"coffee tea caffeine",
     "🎁":"gift present","🌳":"tree trees plant","🐶":"dog dogs","🐱":"cat cats","🐟":"fish",
-    "🐝":"bee bees","🐜":"ant ants","🕷️":"spider","🐦":"bird birds","":"elephant","🦁":"lion",
-    "🐒":"monkey","":"horse","🐍":"snake","":"shark","🐋":"whale","🐬":"dolphin","":"butterfly",
+    "🐝":"bee bees","🐜":"ant ants","🕷️":"spider","🐦":"bird birds","🦁":"lion",
+    "🐒":"monkey","🐍":"snake","🐋":"whale","🐬":"dolphin",
     "🦟":"mosquito","🌞":"sun sunlight","🌙":"moon night","⭐":"star stars","🔥":"fire flame hot heat",
     "❄️":"snow ice cold winter","🌧️":"rain monsoon","🌍":"earth planet world globe","🧬":"dna gene genes",
     "🧪":"experiment chemistry lab","🌡️":"temperature thermometer fever","⚛️":"atom quantum physics",
     "🛰️":"satellite","🔭":"telescope space","🔬":"microscope","⚡":"electricity lightning energy power",
     "🚗":"taxi drive","🚆":"train metro rail","🚲":"bike bicycle cycle","🛒":"cart shopping supermarket",
-    "":"box package parcel","💳":"card credit debit atm","📅":"calendar date","":"bell notification alarm",
-    "":"email mail message","✏️":"pencil write","🏠":"house home","🏢":"building office elevator",
-    "":"traffic signal","🏆":"trophy win","⏳":"hourglass wait","":"location place gps",
-    "":"sound speaker noise volume","":"microphone voice","⌨️":"keyboard typing","🖨️":"printer",
-    "":"selfie","🧊":"ice cube","":"psychology habit habits","💤":"sleep sleeping tired",
-    "😴":"sleepy","🍞":"bread toast","🥛":"milk","🧂":"salt","":"chocolate sugar","":"shower",
-    "":"brush toothbrush","🧼":"soap","":"look see watch","👃":"nose smell","👂":"ear hear hearing",
+    "💳":"card credit debit atm","📅":"calendar date",
+    "✏️":"pencil write","🏠":"house home","🏢":"building office elevator",
+    "🏆":"trophy win","⏳":"hourglass wait",
+    "⌨️":"keyboard typing","🖨️":"printer",
+    "🧊":"ice cube","💤":"sleep sleeping tired",
+    "😴":"sleepy","🍞":"bread toast","🥛":"milk","🧂":"salt",
+    "🧼":"soap","👃":"nose smell","👂":"ear hear hearing",
     "👅":"tongue taste","🖐️":"hand touch finger","🦴":"bone","💪":"muscle strength","🩸":"blood",
-    "💊":"drug medicine","":"doorway","🪞":"mirror","🧴":"lotion sunscreen","🕶️":"sunglasses",
-    "🌈":"rainbow colour color","🎵":"music song","":"game gaming","✈️":"airport travel",
+    "💊":"drug medicine","🪞":"mirror","🧴":"lotion sunscreen","🕶️":"sunglasses",
+    "🌈":"rainbow colour color","🎵":"music song","✈️":"airport travel",
     "🚀":"launch space","🧯":"extinguisher","🔑":"password","📊":"data statistics graph",
-    "🤖":"ai artificialintelligence","💻":"coding code software","":"antenna signal radio",
+    "🤖":"ai artificialintelligence","💻":"coding code software",
 }
 
 PROP_WORDS = {}
@@ -505,24 +495,15 @@ def emoji_image(ch, px):
 
 def get_prop_image(key, px, theme):
     if key.startswith("emoji:"):
-        im = emoji_image(key[6:], px)
-        if im is not None:
-            return im
-        # FIX: emoji font nahi mila to vector icon try karo (milk/hand ke liye)
-        # warna None return hoga aur prop skip ho jayega - kaala dabba nahi
-        word = {"\U0001f95b": "milk", "\U0001f590\ufe0f": "hand"}.get(key[6:], None)
-        # emoji char se word nikalna mushkil hai, isliye PROP_WORDS me ALIASES pehle rakha hai
-        return None
+        return emoji_image(key[6:], px)
     if key.startswith("stat:"):
         im = Image.new("RGBA", (px, px), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         d.rounded_rectangle((px*.06, px*.24, px*.94, px*.76), radius=px*.14,
                             fill=(10, 13, 24, 235), outline=(*theme["accent"], 255),
                             width=max(2, int(px*.02)))
-        text_at(d, px/2, px/2, key[5:][:7], font(30 * px / (210 * SC) * SC / SC * 1.0, True)
-                if False else ImageFont.truetype(_font_path(True) or "", int(px*.30))
-                if _font_path(True) else font(30, True),
-                theme["accent"], "mm")
+        f = font(30, True)
+        text_at(d, px/2, px/2, key[5:][:7], f, theme["accent"], "mm")
         return im
     p = PROPS_DIR / f"{key}.png"
     if p.exists():
@@ -547,7 +528,6 @@ def _variants(t):
     if t.endswith("ed"):  yield t[:-2]; yield t[:-1]
 
 def detect_props(words, title, duration, pc):
-    """Script ke words se auto object events (fridge bolo -> fridge aaye)."""
     if not pc.get("enabled", True): return []
     if PROPS_DIR.exists():
         for p in PROPS_DIR.glob("*.png"): PROP_WORDS.setdefault(p.stem.lower(), p.stem)
@@ -665,8 +645,6 @@ def analyse(wav, fps):
 # ─────────────────────────── CAPTIONS ─────────────────────────────────
 def build_chunks(words, max_chars=28, max_words=5, max_gap=0.5):
     groups, cur = [], []
-    # CAPTION FIX: "at / the / a / to / of" jaise chhote words pe caption mat todo
-    # warna "at 11 PM when" jaisa adhoora caption banta tha
     NO_BREAK_AFTER = {"at", "the", "a", "an", "to", "of", "in", "on", "for", "with", "your", "you", "is"}
     for w in words:
         if cur:
@@ -674,7 +652,7 @@ def build_chunks(words, max_chars=28, max_words=5, max_gap=0.5):
             joined = " ".join([c["word"] for c in cur] + [w["word"]])
             last = cur[-1]["word"].strip(".,!?").lower()
             if last in NO_BREAK_AFTER and len(cur) < max_words + 1:
-                pass  # chhota word hai, todna mat - agla word saath le lo
+                pass
             elif gap > max_gap or len(cur) >= max_words or len(joined) > max_chars:
                 groups.append(cur); cur = []
         cur.append(w)
@@ -743,7 +721,6 @@ def make_grain():
     return g
 
 # ─────────────────────────── CHARACTER RIG ────────────────────────────
-# (elbow, hand) offsets relative to shoulder — DESIGN units. Bug #1 fixed.
 GESTURES = [
     ((-70,58),(-104,104),(70,58),(104,104),"open","open"),
     ((-72,60),(-96,118),(76,8),(118,-58),"open","point"),
@@ -846,40 +823,24 @@ def draw_torso(d, breath, T):
                (X(360-ww*.72), Y(WAIST_Y)), (X(360-ww), Y(WAIST_Y))], fill=T["shirt_hi"])
     d.ellipse((X(360-sw-8), Y(SH_Y-16), X(360-sw+22), Y(SH_Y+20)), fill=T["shirt"])
     d.ellipse((X(360+sw-22), Y(SH_Y-16), X(360+sw+8), Y(SH_Y+20)), fill=T["shirt_sh"])
-    # V-neck ab draw_neck ke collar me banta hai, yahan dobara nahi banate
-    # warna 2 triangle overlap hoke gardan ke neeche cut jaisa lagta tha
     d.line((X(302), Y(SH_Y+85), X(298), Y(WAIST_Y-28)), fill=shade(T["shirt_sh"], 1.15), width=LW(1.5))
     d.line((X(418), Y(SH_Y+85), X(418), Y(WAIST_Y-28)), fill=shade(T["shirt_sh"], .85), width=LW(1.5))
 
 def draw_neck(d, cx, cy, r, T):
-    # ── GARDAN FIX v3.1 ──
-    # PURANI PROBLEM:
-    #  top = cy+r-14 (474), bot = cy+r+48 (536), torso SH_Y = 556
-    #  -> gardan aur body ke beech 20px GAP tha, isliye sar tairta / body se chipka lagta tha
-    #  -> upar wali kaali ellipse (0,0,0,80) gale pe cut / nishan jaisi lagti thi
-    #  -> rectangle tha, taper nahi tha, isliye gardan patli lakdi jaisi lagti thi
-    # NAYA:
-    #  top head ke andar 32px tak overlap, bot shirt ke andar 22px tak overlap
-    #  trapezoid taper + soft chin shadow + collar jo gardan ko shirt se jodta hai
-    top = cy + r - 32          # head ke andar ghusa hua - koi gap nahi
-    bot = SH_Y + 24            # shirt ke andar ghusa hua - body se judi hui
+    top = cy + r - 32
+    bot = SH_Y + 24
     w_top, w_bot = 26, 34
-    # 1) trapezoid gardan - upar patli, neeche chaudi (natural)
     d.polygon([(X(cx-w_top), Y(top)), (X(cx+w_top), Y(top)),
                (X(cx+w_bot), Y(bot)), (X(cx-w_bot), Y(bot))], fill=T["skin"])
-    # 2) shading - right side halki chhaya, left side highlight
     d.polygon([(X(cx+w_top*0.25), Y(top)), (X(cx+w_top), Y(top)),
                (X(cx+w_bot), Y(bot)), (X(cx+w_bot*0.25), Y(bot))], fill=T["skin_sh"])
     d.polygon([(X(cx-w_top), Y(top)), (X(cx-w_top*0.45), Y(top)),
                (X(cx-w_bot*0.45), Y(bot)), (X(cx-w_bot), Y(bot))], fill=T["skin_hi"])
-    # 3) thodi (chin) ki SOFT chhaya - pehle wali kaali ellipse hata di
     d.ellipse((X(cx-w_top-4), Y(top+6), X(cx+w_top+4), Y(top+26)), fill=(0, 0, 0, 26))
-    # 4) COLLAR - yehi gardan ko body se jodta hai, bina iske gardan tairti lagegi
     d.polygon([(X(cx-w_bot-12), Y(SH_Y-4)), (X(cx+w_bot+12), Y(SH_Y-4)),
                (X(cx+w_bot+4), Y(SH_Y+28)), (X(cx-w_bot-4), Y(SH_Y+28))], fill=T["shirt"])
     d.polygon([(X(cx-w_bot-12), Y(SH_Y-4)), (X(cx), Y(SH_Y+8)), (X(cx-14), Y(SH_Y-4))], fill=T["shirt_hi"])
     d.polygon([(X(cx+w_bot+12), Y(SH_Y-4)), (X(cx), Y(SH_Y+8)), (X(cx+14), Y(SH_Y-4))], fill=T["shirt_sh"])
-    # V-neck ka chhota triangle - collar ke andar, bahar nahi
     d.polygon([(X(cx-13), Y(SH_Y+2)), (X(cx), Y(SH_Y+22)), (X(cx+13), Y(SH_Y+2))],
               fill=shade(T["shirt_hi"], 1.05))
 
@@ -888,8 +849,6 @@ def draw_head(d, cx, cy, r, T, mood, blink, mo, mw, energy, look):
     hair, hhi, hsh = T["hair"], T["hair_hi"], T["hair_sh"]
     d.ellipse((X(cx-r+5), Y(cy-r+7), X(cx+r+5), Y(cy+r+7)), fill=sh)
     d.ellipse((X(cx-r), Y(cy-r), X(cx+r), Y(cy+r)), fill=skin)
-    # JAW FIX: neeche wala hissa thoda narrow karke chin banaya,
-    # warna perfect circle + seedhi gardan = sar chipka hua lagta tha
     d.polygon([(X(cx-r*0.62), Y(cy+r*0.45)), (X(cx+r*0.62), Y(cy+r*0.45)),
                (X(cx+22), Y(cy+r+2)), (X(cx-22), Y(cy+r+2))], fill=skin)
     d.ellipse((X(cx-22), Y(cy+r-10), X(cx+22), Y(cy+r+10)), fill=skin)
@@ -955,11 +914,8 @@ def draw_character(d, t, energy, T, mood, mo, mw, blink, look, pl, pr):
     base = mix(T["shirt"], (255, 255, 255), .10)
     for sh_pt, elb, hand, pose, ang in arm_state(t, energy, pl, pr):
         draw_limb(d, [sh_pt, elb, hand], base, T["shirt_hi"], T["shirt_sh"], 24, 11)
-        # SHOULDER JOINT FIX: haath kandhe se alag / kata hua na lage, isliye joint circle
         d.ellipse((X(sh_pt[0]-14), Y(sh_pt[1]-14), X(sh_pt[0]+14), Y(sh_pt[1]+14)), fill=base)
         draw_hand(d, hand[0], hand[1], ang, pose, T, .92)
-    # ORDER FIX: neck pehle, head baad me - neck head ke neeche dabega, upar nahi tairhega
-    # aur neck ab torso ke andar tak jata hai, isliye gap nahi dikhega
     draw_neck(d, HEAD_CX + sway, HEAD_CY + bob, HEAD_R, T)
     draw_head(d, HEAD_CX + sway, HEAD_CY + bob, HEAD_R, T, mood, blink, mo, mw, energy, look)
 
@@ -1044,7 +1000,6 @@ def _init_worker(ctx):
     GRAIN = make_grain() if GRAIN_ON else None
     MEASURE = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     LAYOUT = [layout_chunk(c) for c in CHUNKS]
-    # per-frame lookup tables
     FCHUNK = []
     for i in range(TOTAL):
         t = i / FPS
@@ -1056,24 +1011,18 @@ def _init_worker(ctx):
     for e in EVENTS:
         for i in range(max(0, int(e["start"]*FPS)), min(TOTAL, int(math.ceil(e["end"]*FPS)) + 1)):
             FPROPS[i].append(e)
-    # prop art cache
     PROP_IMGS = {}
     px = int(round(210 * SC))
     for e in EVENTS:
         if e["key"] in PROP_IMGS: continue
         im = get_prop_image(e["key"], px, THEME)
         if im is None:
-            # FIX v3.1: kaala dabba kabhi mat dikhao - emoji font missing ho to prop skip karo
-            # pehle yahan black pill + text banta tha, wahi MILK/HAND me gadbad lag raha tha
             continue
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
         sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(max(2, SC*4))).point(lambda v: int(v*.55)))
         PROP_IMGS[e["key"]] = (im, sh)
-    # Jo props ka image nahi bana (emoji font missing etc), unhe EVENTS se hata do
-    # warna draw_prop me KeyError / kaala dabba aayega
     if EVENTS:
         EVENTS[:] = [e for e in EVENTS if e["key"] in PROP_IMGS]
-    # title fit
     f = font(26, True)
     s = TITLE.upper().strip()
     while tw(MEASURE, s, f) > 620*SC and len(s) > 8:
@@ -1103,6 +1052,7 @@ def mouth_at(i):
     return clamp(o, 0, 1), w_
 
 def draw_prop(img, d, e, t, energy):
+    if e["key"] not in PROP_IMGS: return
     age, end = t - e["start"], e["end"]
     if age < 0 or t > end: return
     IN, OUT = .34, .30
@@ -1170,7 +1120,7 @@ def draw_captions(img, d, i, t):
     y = top + pad_y + lay["lh"]*.5
     for ln in lay["lines"]:
         x0 = (DW - ln["width"])/2
-        for wi in ln["words"]:      # ← sirf yahan ["words"] add karna hai
+        for wi in ln["words"]:
             x = x0 + wi["x"]
             if wi["i"] == act:
                 pop = clamp((t - c["words"][wi["i"]]["start"])/.12, 0, 1)
@@ -1217,15 +1167,11 @@ def render_frame(i):
     img = BG.copy()
     d = ImageDraw.Draw(img, "RGBA")
     acc = THEME["accent"]
-    # FIX: pehle 2 patli gold lines character ke peeche se guzar ke kaat rahi thi
-    # Ab lines hata di - background clean rahega, character pe focus rahega
     for p in PARTICLES:
         px = (p[0] + p[2]*i) % (DW+40) - 20
         py = (p[1] + p[3]*CUME[i]) % (DH+40) - 20
         r = p[4]
         d.ellipse((px-r, py-r, px+r, py+r), fill=(*acc, int(48 + e*105)))
-    # HALO FIX: pehle halo static tha, head sway/bob se hilta tha, isliye ring head ko kaat-ta lagta tha
-    # Ab halo head ke saath hilta hai + halka hai
     _bob = math.sin(t*3.0)*(2 + e*3)
     _sway = math.sin(t*1.4)*(1 + e*2)
     hy = Y(HEAD_CY + _bob)
@@ -1259,11 +1205,10 @@ def render_frame(i):
     draw_captions(img, d, i, t)
     if GRAIN is not None:
         img.alpha_composite(ImageChops.offset(GRAIN, (i*37) % DW, (i*53) % DH))
-    # zoom-in only: z hamesha >= 1, aur crop box kabhi image se bahar nahi
     z  = max(1.0, 1.0 + .010*(math.sin(t*.55) + 1.0) + max(0.0, PUNCH[i]))
-    z  = min(z, 1.12)                       # safety cap
+    z  = min(z, 1.12)
     cw, ch = DW/z, DH/z
-    mx, my = (DW-cw)/2.0, (DH-ch)/2.0       # center ke max shift
+    mx, my = (DW-cw)/2.0, (DH-ch)/2.0
     cx = DW/2 + clamp(math.sin(t*2.3)*S(1.5)*e, -mx, mx)
     cy = DH/2 + clamp(math.sin(t*.42)*S(4),     -my, my)
     x0, y0 = cx-cw/2, cy-ch/2
@@ -1273,10 +1218,6 @@ def render_frame(i):
 
 # ────────────────────────── THUMBNAIL ───────────────────────────────
 def make_cover(path, seed):
-    # ── SINGLE THUMBNAIL v3.2 ──
-    # Pehle: cover + 4 previews = 5 images ban rahe the, folder bhar jata tha
-    # Ab: SIRF 1 thumbnail banega - {ep}-cover.jpg
-    # Title ekdum BADA, BOLD, moti outline ke saath, taaki feed me chhota dikhne pe bhi padha jaye
     img = BG.copy()
     d = ImageDraw.Draw(img, "RGBA")
     draw_character(d, 0.6, .7, THEME, MOOD, .45, .95, False, 0, None, None)
@@ -1285,68 +1226,48 @@ def make_cover(path, seed):
                                        "start": 0.0, "end": 9.0, "phase": 0})
         draw_prop(img, d, e, 1.0, .7)
     img = img.resize((W, H), LAN).convert("RGB")
-    d2 = ImageDraw.Draw(img, "RGBA")
-    # Neeche ka dark gradient - pehle se zyada gehra, taaki bada title saaf dikhe
     grad = Image.new("L", (1, H), 0)
     for y in range(H):
-        # 42% se shuru, 68% tak full dark - title area poora kaala
         grad.putpixel((0, y), int(clamp((y - H*.42)/(H*.26), 0, 1)*238))
     dark = Image.new("RGB", (W, H), (4, 6, 14))
     img = Image.composite(dark, img, grad.resize((W, H)))
     d2 = ImageDraw.Draw(img, "RGBA")
-    # ── TITLE: BADA, 2-3 lines, auto-fit ──
-    # "WHY YOU CHECK AN EMPTY FRIDGE?" -> ["WHY YOU CHECK", "AN EMPTY", "FRIDGE?"]
     raw = TITLE.upper().strip()
-    # "?" ko alag mat todo, word ke saath rakho
     words_ = raw.split()
     lines, cur = [], []
     for w in words_:
         trial = " ".join(cur + [w])
-        # Ek line me max 13 characters - isse letters bade rehte hain, patle nahi hote
         if len(trial) > 13 and cur:
             lines.append(" ".join(cur)); cur = [w]
         else:
             cur.append(w)
     if cur: lines.append(" ".join(cur))
-    # FIX: pehle lines[:3] tha, isliye "FRIDGE?" kat jata tha. Ab 4 lines tak allow hai.
     lines = lines[:4]
-    # Agar title bahut lamba hai to 4 lines se zyada mat banao, last line me ... laga do
     if len(words_) > sum(len(l.split()) for l in lines):
         lines[-1] = lines[-1].rstrip() + "…"
-    # ── Font size: bada se shuru karo, jab tak fit na ho chhota karo ──
-    # Pehle 58 tha, isliye chhota lagta tha. Ab lines ke hisab se:
-    # 2 lines -> 132, 3 lines -> 118, 4 lines -> 92 (taaki 4 lines bhi fit ho jayein)
     size = 132 if len(lines) <= 2 else 118 if len(lines) == 3 else 92
-    f = font(size, True)
-    # MEASURE nahi hai to d2 se measure karo
     def _w(s, ff):
         try: return float(d2.textlength(s, font=ff))
         except Exception: return float(len(s) * size * 0.72)
     while size > 62:
         f = font(size, True)
         widest = max((_w(ln, f) for ln in lines), default=0)
-        if widest <= W - 64:  # side me 32px margin chhodo
+        if widest <= W - 64:
             break
         size -= 6
     f = font(size, True)
-    # Accent word: FRIDGE / EMPTY / PHONE / BRAIN jaisa main keyword accent me hoga, baaki white
     KEYWORDS = ("FRIDGE", "EMPTY", "PHONE", "BRAIN", "MIND", "SORRY", "HABIT", "OVERTHINK", "TIRED", "SLEEP")
-    # Title block: neeche se upar - handle ke upar
     line_h = int(size * 1.18)
     total_h = line_h * len(lines)
     y = int(H * 0.92) - total_h - 18
-    # Accent underline bar - title ke upar patli line, thumbnail ko premium look deti hai
     bar_w = int(W * 0.18)
     d2.rounded_rectangle((W/2 - bar_w/2, y - 26, W/2 + bar_w/2, y - 18), radius=4, fill=THEME["accent"])
     for ln in lines:
-        # 1) Kala shadow - neeche thoda shift
         text_at(d2, W/2 + 5, y + line_h//2 + 6, ln, f, (0, 0, 0), "mm", 10, (0, 0, 0))
-        # 2) Moti outline + color - keyword wali line accent, baaki white
         is_key = any(k in ln for k in KEYWORDS)
         col = THEME["accent"] if is_key else (255, 255, 255)
         text_at(d2, W/2, y + line_h//2, ln, f, col, "mm", 8, (0, 0, 0))
         y += line_h
-    # Handle - thoda bada, pill ke andar
     if HANDLE:
         hf = font(24, True)
         hs = HANDLE.upper()
@@ -1427,7 +1348,7 @@ async def run(job, args):
     cover  = out_dir / f"{ep}-cover.jpg"
     srt    = out_dir / f"{ep}-{slug}.srt"
     metaj  = out_dir / f"{ep}-render.json"
-    print(f"[ENGINE v3] {W}x{H}@{FPS} SS={SS} | theme={theme['name']} mood={mood}")
+    print(f"[ENGINE v3.2] {W}x{H}@{FPS} SS={SS} | theme={theme['name']} mood={mood}")
     if job.get("audioFile") and Path(job["audioFile"]).exists():
         shutil.copyfile(job["audioFile"], mp3)
         words, voice = [], str(job.get("audioFile"))
@@ -1486,16 +1407,12 @@ async def run(job, args):
     if args.cover_only:
         make_cover(cover, seed)
         print("[ENGINE] cover ->", cover); return
-    # ── THUMBNAIL RULE v3.2: SIRF 1 THUMBNAIL ──
-    # Pehle full render me bhi 4 previews ban rahe the, isliye folder me 5 images dikhti thi
-    # Ab: --preview diya ho tabhi 4 previews, warna SIRF cover (1 thumbnail)
     preview_idx = {int(total*f): n for n, f in enumerate((.08, .32, .58, .82), 1)}
     previews = []
     def save_preview(i, data):
         p = out_dir / f"{ep}-preview-{preview_idx[i]}.png"
         Image.frombytes("RGB", (W, H), data).save(p)
         previews.append(str(p))
-    # Purani preview files padi hon to saaf kar do, taaki 1 hi thumbnail dikhe
     if not args.preview:
         for old in out_dir.glob(f"{ep}-preview-*.png"):
             try: old.unlink()
@@ -1517,13 +1434,11 @@ async def run(job, args):
         if workers == 1:
             for i in range(total):
                 data = render_frame(i)
-                # v3.2: full render me preview mat banao - sirf 1 cover chahiye
                 proc.stdin.write(data)
                 if i % (FPS*5) == 0: print(f"[ENGINE] {i}/{total} ({i*100//max(1,total)}%)")
         else:
             with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(ctx,)) as ex:
                 for i, data in enumerate(ex.map(_render_frame_bytes, range(total), chunksize=6)):
-                    # v3.2: full render me preview mat banao - sirf 1 cover chahiye
                     proc.stdin.write(data)
                     if i % (FPS*5) == 0: print(f"[ENGINE] {i}/{total} ({i*100//max(1,total)}%)")
         proc.stdin.close()
@@ -1590,7 +1505,7 @@ async def run(job, args):
         except OSError: pass
 
 def main():
-    ap = argparse.ArgumentParser(description="Next Level Shorts Engine v3.0")
+    ap = argparse.ArgumentParser(description="Next Level Shorts Engine v3.2")
     ap.add_argument("job")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--cover-only", action="store_true")

@@ -1,0 +1,41 @@
+{
+  "episode": "e01",
+  "slug": "empty-fridge-habit",
+  "title": "Why you check an empty fridge?",
+  "lines": [
+    "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+    "You already know the milk is finished and the shelf is empty.",
+    "Your hand still reaches for the handle like a reflex.",
+    "Inside, the light turns on and your eyes scan the same empty racks.",
+    "Nothing new appeared in the last five minutes.",
+    "So why does your brain keep running this check?",
+    "Small habits run on low-effort autopilot loops.",
+    "When you feel bored or restless, your brain seeks a quick reward.",
+    "Opening the fridge feels like checking for a surprise.",
+    "But here is the part everybody gets wrong.",
+    "You are not looking for food—you are looking for a state change.",
+    "The fridge is just an easy micro-break from whatever you were doing.",
+    "Even when you walk away empty-handed, the habit loop got triggered.",
+    "Next time you are bored, notice what you are trying to escape—you open the fridge..."
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

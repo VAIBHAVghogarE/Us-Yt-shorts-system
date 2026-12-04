@@ -1,9 +1,8 @@
-name: Content Agent Daily Run
+name: Render & Publish Short
 
 on:
-  schedule:
-    # 06:00 AM IST (00:30 UTC) -> video raat 09:30 PM IST ke liye schedule hoga
-    - cron: '30 0 * * *'
+  repository_dispatch:
+    types: [render-short]
   workflow_dispatch:
     inputs:
       mock_llm:
@@ -19,8 +18,9 @@ permissions:
   contents: write
 
 jobs:
-  run-agent:
+  render-and-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -51,11 +51,10 @@ jobs:
           npm install
           pip install -r video-engine/requirements.txt
 
-      - name: Install FFmpeg & Gemini CLI
+      - name: Install FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          npm install -g @google/gemini-cli
 
       - name: Setup YouTube Token
         env:
@@ -67,23 +66,30 @@ jobs:
           raw = os.environ.get("YT_TOKEN_JSON", "").strip()
           if not raw:
               raise SystemExit("YT_TOKEN_JSON secret is empty")
-          if raw.startswith("{"):
-              obj = json.loads(raw)
-          else:
-              obj = {"refresh_token": raw, "expires_at": 0}
+          obj = json.loads(raw) if raw.startswith("{") else {"refresh_token": raw, "expires_at": 0}
           if not obj.get("refresh_token"):
               raise SystemExit("refresh_token missing in YT_TOKEN_JSON")
           with open("data/youtube-token.json", "w", encoding="utf-8") as f:
               json.dump(obj, f)
-          print("OK: data/youtube-token.json ready")
           '
 
-
-      - name: Run Agent (Create & Schedule Short)
+      - name: Run Agent (Render & Schedule Short)
         run: node agent.mjs run
 
       - name: Run Agent Tick (Replies & Analytics)
         run: node agent.mjs tick
+
+      - name: Upload Rendered Video & Cover Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*-cover.jpg
+            out/*.srt
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Save Diary (Commit Data)
         if: always()

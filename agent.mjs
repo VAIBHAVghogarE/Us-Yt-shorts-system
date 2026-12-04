@@ -14,7 +14,7 @@ import { work, costSoFar } from "./lib/llm.mjs";
 import * as yt from "./lib/youtube.mjs";
 import * as tg from "./lib/telegram.mjs";
 
-const PIPE = ["research", "hooks", "strategy", "script", "factcheck", "style", "video", "framecheck", "cover", "approval", "publish"];
+const PIPE = [ "research", "hooks", "strategy", "script", "factcheck", "style", "video", "framecheck", "cover", "approval", "publish" ];
 const PLAN = PIPE.slice(0, 6);
 
 async function pipeline(steps, id = currentRunId()) {
@@ -26,12 +26,12 @@ async function pipeline(steps, id = currentRunId()) {
     console.log(`> ${step}`);
     s.current = step; s.failed = null; s.save();
     try {
-      await A[step](s);
+      await A[ step ](s);
       s.current = null;
     } catch (e) {
       s.current = null; s.failed = step;
       s.note(`${step} FAILED: ${e.message}`);
-      await tg.notify(`Content agent stopped at "${step}": ${e.message.slice(0, 300)}`).catch(() => {});
+      await tg.notify(`Content agent stopped at "${step}": ${e.message.slice(0, 300)}`).catch(() => { });
       process.exitCode = 1;
       return s;
     }
@@ -51,13 +51,13 @@ async function applyEdit(s) {
   s.editRequest = null; s.asked = false; s.save();
   await work(`The creator asked for this change to episode ${s.episode}: "${note}".
 Apply it in src/ep/${s.episode}.tsx (and in src/scripts.json only if they asked to change words; then also rerun node scripts/make-voice.mjs ${s.episode} and node scripts/make-audio.mjs). Run npx tsc --noEmit, then node scripts/sheet.mjs ${s.episode} 36 and check out/review/${s.episode}.jpg.`,
-  { cwd: resolve(ROOT, cfg().video.project), tools: "Read,Edit,Write,Glob,Grep,Bash(node:*),Bash(npx tsc:*)" });
-  execFileSync("node", ["scripts/render.mjs", s.episode], { cwd: resolve(ROOT, cfg().video.project), stdio: "inherit" });
+    { cwd: resolve(ROOT, cfg().video.project), tools: "Read,Edit,Write,Glob,Grep,Bash(node:*),Bash(npx tsc:*)" });
+  execFileSync("node", [ "scripts/render.mjs", s.episode ], { cwd: resolve(ROOT, cfg().video.project), stdio: "inherit" });
   s.note("edit applied and re-rendered, asking again");
   await A.approval(s);
 }
 
-const [cmd, arg] = process.argv.slice(2);
+const [ cmd, arg ] = process.argv.slice(2);
 switch (cmd) {
   case "run": await pipeline(PIPE, arg === "--new" ? newRunId() : currentRunId()); break;
   case "plan": { const s = await pipeline(PLAN, arg === "--new" ? newRunId() : currentRunId()); if (s.script) console.log("\n" + s.script.title + "\n" + s.script.lines.map((l, i) => `${i}: ${l}`).join("\n")); break; }
@@ -65,7 +65,11 @@ switch (cmd) {
     // Any run from the last 3 days that is waiting for approval or publish.
     for (const f of allRuns().slice(-6)) {
       const id = f.replace(".json", ""), s = runState(id);
-      if (Date.now() - new Date(s.date.slice(0, 10)) < 3 * 864e5 && s.done.includes("cover") && !s.done.includes("publish")) await pipeline(PIPE, id);
+      const runDate = String(s?.date || id || "").slice(0, 10);
+      const ts = runDate ? new Date(runDate).getTime() : NaN;
+      if (Number.isFinite(ts) && Date.now() - ts < 3 * 864e5 && Array.isArray(s?.done) && s.done.includes("cover") && !s.done.includes("publish")) {
+        await pipeline(PIPE, id);
+      }
     }
     await A.replies().catch((e) => console.log("  reply failed: " + e.message));
     await A.analytics().catch((e) => console.log("  analytics failed: " + e.message));
@@ -73,7 +77,7 @@ switch (cmd) {
   }
   case "step": {
     const s = runState(currentRunId()); s.current = arg; s.failed = null; s.save();
-    try { await A[arg](s); s.current = null; s.mark(arg); }
+    try { await A[ arg ](s); s.current = null; s.mark(arg); }
     catch (e) { s.current = null; s.failed = arg; s.note(`${arg} FAILED: ${e.message}`); process.exitCode = 1; }
     break;
   }
@@ -85,8 +89,8 @@ switch (cmd) {
   case "login": await yt.login(); break;
   case "telegram-id": {
     const r = await (await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/getUpdates`)).json();
-    const ids = [...new Set((r.result || []).map((u) => u.message?.chat?.id).filter(Boolean))];
-    console.log(ids.length ? "Put this in .env as TELEGRAM_CHAT_ID=" + ids[0] : "Send your bot any message on Telegram first, then run this again.");
+    const ids = [ ...new Set((r.result || []).map((u) => u.message?.chat?.id).filter(Boolean)) ];
+    console.log(ids.length ? "Put this in .env as TELEGRAM_CHAT_ID=" + ids[ 0 ] : "Send your bot any message on Telegram first, then run this again.");
     break;
   }
   case "status": {
@@ -99,9 +103,9 @@ switch (cmd) {
   }
   case "schedule": {
     const node = process.execPath, here = resolve(ROOT, "agent.mjs");
-    const mk = (name, sched, sub) => execFileSync("schtasks", ["/Create", "/F", "/TN", name, "/TR", `cmd /c cd /d "${ROOT}" && "${node}" "${here}" ${sub} >> "${ROOT}\\data\\agent.log" 2>&1`, ...sched], { stdio: "inherit" });
-    mk("Bitsnlogic Agent Daily", ["/SC", "DAILY", "/ST", "06:00"], "run");
-    mk("Bitsnlogic Agent Tick", ["/SC", "MINUTE", "/MO", "30"], "tick");
+    const mk = (name, sched, sub) => execFileSync("schtasks", [ "/Create", "/F", "/TN", name, "/TR", `cmd /c cd /d "${ROOT}" && "${node}" "${here}" ${sub} >> "${ROOT}\\data\\agent.log" 2>&1`, ...sched ], { stdio: "inherit" });
+    mk("Bitsnlogic Agent Daily", [ "/SC", "DAILY", "/ST", "06:00" ], "run");
+    mk("Bitsnlogic Agent Tick", [ "/SC", "MINUTE", "/MO", "30" ], "tick");
     console.log("Scheduled: daily run at 06:00, tick every 30 min. Log: data/agent.log. Remove with: schtasks /Delete /TN \"Bitsnlogic Agent Daily\" /F");
     break;
   }

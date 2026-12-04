@@ -1,0 +1,42 @@
+{
+  "episode": "e01",
+  "slug": "tennis-ball-cannon",
+  "title": "Can a human throw faster than a tennis ball cannon?",
+  "lines": [
+    "This professional tennis ball cannon can throw a yellow sphere at one hundred miles per hour. Can your arm possibly beat it?",
+    "You step up to the baseline gripping a standard fuzzy ball, feeling totally ready.",
+    "You wind up and unleash your hardest, fastest baseball pitcher throw.",
+    "Clack. The machine fires instantly right next to you.",
+    "Inside the metal tube, compressed air slams behind the rubber core.",
+    "A heavy-duty piston triggers, applying steady force across twenty inches.",
+    "The ball rolls along dual counter-rotating rubber wheels spinning at high speed.",
+    "Friction grips the fuzz, slingshotting the projectile forward into open air.",
+    "Your maximum human acceleration relies entirely on shoulder tendons and fast-twitch muscle fibers.",
+    "But here's the part everybody gets wrong.",
+    "Biological muscle tissue fatigues in milliseconds and loses grip.",
+    "Meanwhile, the mechanical motor maintains constant torque without breaking a sweat.",
+    "Researchers found top athletes max out near ninety miles per hour.",
+    "The basic cannon easily clears one hundred twenty, making your best effort look slow.",
+    "Which means next time you face the machine, you are already losing to"
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

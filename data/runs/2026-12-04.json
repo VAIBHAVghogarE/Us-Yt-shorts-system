@@ -1,7 +1,17 @@
 {
   "date": "2026-12-04",
   "done": [
-    "research"
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
   ],
   "log": [
     "11:15:34 PM research: Zack D. Films: 30 videos, normal 4,284,809 views",
@@ -14,10 +24,22 @@
     "11:15:37 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
     "11:15:37 PM research: SmarterEveryDay: 0 videos, normal 1 views",
     "11:15:37 PM research: 10 outliers:\"Tennis Ball Cannon vs Human Strength\" 10.8x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 7x, \"I Discovered a Lost Plane\" 6.7x, \"The Most Dangerous Escalator In Europe\" 5.7x",
-    "11:15:42 PM hooks FAILED: failed to start gemini: spawn gemini ENOENT"
+    "11:15:42 PM hooks FAILED: failed to start gemini: spawn gemini ENOENT",
+    "11:23:03 PM hooks: +10 hooks in the bank (10 total)",
+    "11:23:04 PM strategy: \"Tennis Ball Cannon vs Human Strength\" because It leverages a proven high-performing outlier format combining raw physical comparison with an unexpected winner, driving high retention and curiosity among the 16-35 demographic.",
+    "11:23:08 PM script: \"Can a human throw faster than a tennis ball cannon?\", 15 lines, 182 words (hook type Myth)",
+    "11:23:09 PM factcheck: passed (2 sources)",
+    "11:23:09 PM style: box-world",
+    "11:23:10 PM props: 8 planned by LLM— cannon, baseline, pitcher, tube, wheels, muscle",
+    "11:23:10 PM video: rendering e01 (engine v3, auto-props)...",
+    "11:26:57 PM video: e01 ready (36.8 MB, props: fires, muscle, time)",
+    "11:26:57 PM framecheck: passed — 720x1280, 70.2s, audio aac, cover ready, 0 preview frames",
+    "11:26:58 PM cover+caption: \"Can you throw faster than a tennis cannon?\" (cover: attached)",
+    "11:26:58 PM approval: skipped (direct schedule mode)",
+    "11:27:03 PM publish: youtube.com/shorts/w9dAeGZa6qo scheduled for 5/12/2026, 9:30:00 pm"
   ],
   "current": null,
-  "failed": "hooks",
+  "failed": null,
   "outliers": [
     {
       "id": "NnvIwG0S8WE",
@@ -139,5 +161,187 @@
       "channel": "Branch Education",
       "multiple": 3
     }
-  ]
+  ],
+  "topic": {
+    "topic": "Tennis Ball Cannon vs Human Strength",
+    "angle": "Testing the absolute limits of human throwing power against a commercial tennis ball cannon.",
+    "twist": "Most people assume a trained athlete can easily beat a mechanical feeder, but the physics of machine acceleration make the human arm look laughably slow.",
+    "why": "It leverages a proven high-performing outlier format combining raw physical comparison with an unexpected winner, driving high retention and curiosity among the 16-35 demographic."
+  },
+  "script": {
+    "slug": "tennis-ball-cannon",
+    "title": "Can a human throw faster than a tennis ball cannon?",
+    "lines": [
+      "This professional tennis ball cannon can throw a yellow sphere at one hundred miles per hour. Can your arm possibly beat it?",
+      "You step up to the baseline gripping a standard fuzzy ball, feeling totally ready.",
+      "You wind up and unleash your hardest, fastest baseball pitcher throw.",
+      "Clack. The machine fires instantly right next to you.",
+      "Inside the metal tube, compressed air slams behind the rubber core.",
+      "A heavy-duty piston triggers, applying steady force across twenty inches.",
+      "The ball rolls along dual counter-rotating rubber wheels spinning at high speed.",
+      "Friction grips the fuzz, slingshotting the projectile forward into open air.",
+      "Your maximum human acceleration relies entirely on shoulder tendons and fast-twitch muscle fibers.",
+      "But here's the part everybody gets wrong.",
+      "Biological muscle tissue fatigues in milliseconds and loses grip.",
+      "Meanwhile, the mechanical motor maintains constant torque without breaking a sweat.",
+      "Researchers found top athletes max out near ninety miles per hour.",
+      "The basic cannon easily clears one hundred twenty, making your best effort look slow.",
+      "Which means next time you face the machine, you are already losing to"
+    ],
+    "hook": "This tiny computer chip is made by printing light onto solid silicon.",
+    "hookType": "Myth"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "itftennis.com",
+      "pubmed.ncbi.nlm.nih.gov"
+    ]
+  },
+  "style": {
+    "name": "box-world",
+    "flags": {}
+  },
+  "propPlan": {
+    "hash": "5ae8490188bf",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "cannon",
+        "label": "Cannon",
+        "emoji": "🎾",
+        "emphasis": "hero",
+        "key": "",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "baseline",
+        "label": "Baseline",
+        "emoji": "👟",
+        "emphasis": "normal",
+        "key": "",
+        "line": 1,
+        "side": "right"
+      },
+      {
+        "word": "pitcher",
+        "label": "Pitcher",
+        "emoji": "⚾",
+        "emphasis": "normal",
+        "key": "",
+        "line": 2,
+        "side": "left"
+      },
+      {
+        "word": "tube",
+        "label": "Metal Tube",
+        "emoji": "🧪",
+        "emphasis": "normal",
+        "key": "",
+        "line": 4,
+        "side": "right"
+      },
+      {
+        "word": "wheels",
+        "label": "Wheels",
+        "key": "gear",
+        "line": 6,
+        "side": "left"
+      },
+      {
+        "word": "muscle",
+        "label": "Muscle",
+        "emoji": "💪",
+        "emphasis": "normal",
+        "key": "",
+        "line": 8,
+        "side": "right"
+      },
+      {
+        "word": "motor",
+        "label": "Motor",
+        "key": "gear",
+        "line": 11,
+        "side": "left"
+      },
+      {
+        "word": "athletes",
+        "label": "Athletes",
+        "emoji": "🏃",
+        "emphasis": "normal",
+        "key": "",
+        "line": 12,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e01",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e01-tennis-ball-cannon.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e01-cover.jpg",
+  "render": {
+    "episode": "e01",
+    "slug": "tennis-ball-cannon",
+    "title": "Can a human throw faster than a tennis ball cannon?",
+    "duration": 70.176,
+    "frames": 2106,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "sunset",
+    "mood": "energetic",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e01-tennis-ball-cannon.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e01-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e01-tennis-ball-cannon.srt",
+    "previews": [],
+    "captions": 57,
+    "props": [
+      {
+        "key": "emoji:🔥",
+        "word": "fires",
+        "at": 18.25
+      },
+      {
+        "key": "emoji:💪",
+        "word": "muscle",
+        "at": 43.64
+      },
+      {
+        "key": "clock",
+        "word": "time",
+        "at": 66.59
+      }
+    ],
+    "words": 178
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e01-tennis-ball-cannon.srt",
+  "propsUsed": [
+    "fires",
+    "muscle",
+    "time"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Can you throw faster than a tennis cannon?",
+    "description": "You can throw your hardest, but physics has a brutal surprise waiting for you. #shorts #physics #sports #science",
+    "tags": [
+      "tennis cannon",
+      "throwing speed",
+      "pitching speed",
+      "human vs machine",
+      "physics of throwing",
+      "fastest pitch",
+      "tennis ball machine",
+      "science short",
+      "sports science",
+      "how fast can humans throw"
+    ],
+    "coverLine": 0,
+    "pinnedComment": "What is the fastest you have ever thrown a baseball or tennis ball?"
+  },
+  "approved": true,
+  "youtubeId": "w9dAeGZa6qo"
 }

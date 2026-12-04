@@ -1,0 +1,92 @@
+[
+  {
+    "hook": "We pitted human strength against a machine that fires tennis balls at 100 miles per hour.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "human strength versus machine power",
+    "views": 78768437,
+    "multiple": 10.8,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Everyone knows the expensive console wins, but does the price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "tech price justification",
+    "views": 2489267,
+    "multiple": 7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "I spent months searching for a lost plane using only public data.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "finding a lost object",
+    "views": 48876250,
+    "multiple": 6.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "This looks like a normal escalator, but it is actually a terrifying trap.",
+    "type": "Shock-number",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "dangerous everyday objects",
+    "views": 8470921,
+    "multiple": 5.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "This tiny computer chip is made by printing light onto solid silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "how microchips are made",
+    "views": 1101914,
+    "multiple": 5.6,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "We found a secret flaw and stole $10,000 from a locked phone.",
+    "type": "Story",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "exploiting tech security flaws",
+    "views": 7242818,
+    "multiple": 4.9,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "This mirror is so flat that if it were the size of Earth, the biggest bump would be one meter tall.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "extreme manufacturing precision",
+    "views": 785587,
+    "multiple": 4,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "Everyone expects the upgraded console to look better, but the difference is shocking.",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 vs PS5 Pro",
+    "topic": "console graphics comparison",
+    "views": 1317992,
+    "multiple": 3.7,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to reveal the hidden atomic structure of crystals.",
+    "type": "Myth",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "atomic crystal structures",
+    "views": 5078419,
+    "multiple": 3.4,
+    "added": "2026-12-04"
+  },
+  {
+    "hook": "When you zoom into an everyday microchip, you enter a nanoscopic city of transistors.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "microscopic view of chips",
+    "views": 598643,
+    "multiple": 3,
+    "added": "2026-12-04"
+  }
+]

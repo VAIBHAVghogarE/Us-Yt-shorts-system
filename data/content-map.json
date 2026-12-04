@@ -43,5 +43,71 @@
     "topic": "What a USB killer does",
     "status": "proven",
     "proof": "27M on a Short"
+  },
+  {
+    "topic": "human strength versus machine power",
+    "status": "proven",
+    "proof": "Tennis Ball Cannon vs Human Strength (10.8x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "tech price justification",
+    "status": "proven",
+    "proof": "GTA 6 on PS5 Pro vs Xbox Series S (7x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "finding a lost object",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (6.7x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "dangerous everyday objects",
+    "status": "proven",
+    "proof": "The Most Dangerous Escalator In Europe (5.7x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "how microchips are made",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "exploiting tech security flaws",
+    "status": "proven",
+    "proof": "We Took $10,000 From @mkbhd's Locked iPhone (4.9x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "extreme manufacturing precision",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "console graphics comparison",
+    "status": "proven",
+    "proof": "GTA 6 on PS5 vs PS5 Pro (3.7x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "atomic crystal structures",
+    "status": "proven",
+    "proof": "What is edge dislocation? (3.4x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "microscopic view of chips",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3x)",
+    "added": "2026-12-04"
+  },
+  {
+    "topic": "Tennis Ball Cannon vs Human Strength",
+    "status": "made",
+    "added": "2026-12-04",
+    "episode": "e01"
   }
 ]

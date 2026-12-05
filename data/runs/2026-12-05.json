@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-05",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck"
+  ],
+  "log": [
+    "1:38:26 PM research: Zack D. Films: 30 videos, normal 4,249,599 views",
+    "1:38:26 PM research: Veritasium: 23 videos, normal 1,483,461 views",
+    "1:38:27 PM research: Mark Rober: 24 videos, normal 7,321,863 views",
+    "1:38:27 PM research: Branch Education: 17 videos, normal 198,354 views",
+    "1:38:27 PM research: Fireship: 0 videos, normal 1 views",
+    "1:38:28 PM research: Linus Tech Tips: 16 videos, normal 410,470 views",
+    "1:38:28 PM research: Marques Brownlee: 6 videos, normal 7,555,003 views",
+    "1:38:28 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "1:38:29 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "1:38:29 PM research: 10 outliers:\"Tennis Ball Cannon vs Human Strength\" 10.9x, \"I Discovered a Lost Plane\" 6.7x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 6.1x, \"The Most Dangerous Escalator In Europe\" 5.7x",
+    "1:38:31 PM hooks: +10 hooks in the bank (20 total)",
+    "1:38:35 PM strategy: \"Why microwave doors have a metal mesh screen\" because It connects an everyday kitchen appliance to invisible physics and a surprising safety mechanism that viewers interact with daily.",
+    "1:38:42 PM script: \"Why do microwave doors have a metal mesh screen?\", 13 lines, 212 words (hook type Challenge)",
+    "1:38:43 PM factcheck: passed (2 sources)",
+    "1:38:43 PM style: box-world neon",
+    "1:38:47 PM props: 7 planned by LLM— router, pizza, shield, radiation, eyes, internet",
+    "1:38:47 PM video: rendering e02 (engine v3, auto-props)...",
+    "1:43:24 PM video: e02 ready (44.2 MB, props: Wi-Fi, waiting, heat, screen, energy, Microwaves, screen, energy, Physics, screen, eyes, vision, microwave, screen)",
+    "1:43:24 PM framecheck: passed — 720x1280, 71.7s, audio aac, cover ready, 0 preview frames",
+    "1:43:25 PM cover FAILED: Gemini HTTP 404 (gemini-2.5-flash-lite): This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+  ],
+  "current": null,
+  "failed": "cover",
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 79480600,
+      "likes": 1227039,
+      "comments": 1325,
+      "channel": "Mark Rober",
+      "multiple": 10.9
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 49086001,
+      "likes": 359349,
+      "comments": 744,
+      "channel": "Mark Rober",
+      "multiple": 6.7
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2496065,
+      "likes": 41313,
+      "comments": 1146,
+      "channel": "Linus Tech Tips",
+      "multiple": 6.1
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8479373,
+      "likes": 231749,
+      "comments": 1667,
+      "channel": "Veritasium",
+      "multiple": 5.7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1103122,
+      "likes": 38469,
+      "comments": 569,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7243538,
+      "likes": 167410,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 785956,
+      "likes": 23890,
+      "comments": 334,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5086567,
+      "likes": 138097,
+      "comments": 872,
+      "channel": "Veritasium",
+      "multiple": 3.4
+    },
+    {
+      "id": "htSzlz1m_us",
+      "title": "GTA 6 on PS5 vs PS5 Pro",
+      "description": "GTA VI is obviously better on the PS5 Pro, but how much better? And is it enough to justify the price gap?",
+      "published": "2026-11-19T22:52:52Z",
+      "seconds": 64,
+      "views": 1321298,
+      "likes": 20036,
+      "comments": 861,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.2
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 601436,
+      "likes": 19181,
+      "comments": 283,
+      "channel": "Branch Education",
+      "multiple": 3
+    }
+  ],
+  "topic": {
+    "topic": "Why microwave doors have a metal mesh screen",
+    "angle": "Explain that the tiny holes are actually a shield designed to trap invisible waves by exploiting physics.",
+    "twist": "Most people think the screen lets you see your food, but if the holes were just a millimeter bigger, your microwave would fry your Wi-Fi and your eyes.",
+    "why": "It connects an everyday kitchen appliance to invisible physics and a surprising safety mechanism that viewers interact with daily."
+  },
+  "script": {
+    "slug": "microwave-mesh-mystery",
+    "title": "Why do microwave doors have a metal mesh screen?",
+    "lines": [
+      "We pitted a kitchen appliance against a high-powered Wi-Fi router, and the router instantly died. Why?",
+      "You stand right in front of the glass every single day, waiting for your leftover pizza to heat up.",
+      "You assume that dark metal screen is just there so you can watch your food spin around.",
+      "Wrong. That mesh is actually a shield built to trap invisible energy waves inside the box.",
+      "Microwaves shoot out massive waves of radiation, measured at roughly twelve centimeters across.",
+      "The tiny holes in that metal screen measure just one or two millimeters wide.",
+      "Because the holes are much smaller than the waves, the energy literally cannot squeeze through.",
+      "Physics forces those invisible waves to bounce safely back off the metal grid.",
+      "If you removed that screen, the escaping energy would cook your dinner and your eyes at the exact same time.",
+      "But here is the part everybody gets wrong about how that shield actually operates.",
+      "It does not just protect your vision, it stops your kitchen from frying your internet connection.",
+      "If those little holes were only a millimeter bigger, your microwave would instantly jam every device nearby.",
+      "So next time you press start, remember that tiny metal screen is working overtime to save your phone, which means..."
+    ],
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "FCC regulations on microwave oven leakage",
+      "Faraday cage principles for electromagnetic radiation"
+    ]
+  },
+  "style": {
+    "name": "box-world neon",
+    "flags": {
+      "neon": true
+    }
+  },
+  "propPlan": {
+    "hash": "8fd34241f646",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "router",
+        "label": "Wi-Fi",
+        "key": "wifi",
+        "line": 0,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "pizza",
+        "label": "Leftover",
+        "emoji": "🍕",
+        "line": 1,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "shield",
+        "label": "Shield",
+        "key": "lock",
+        "line": 3,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "radiation",
+        "label": "Waves",
+        "key": "wifi",
+        "line": 4,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "eyes",
+        "label": "Your Eyes",
+        "key": "eye",
+        "line": 8,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "internet",
+        "label": "Internet",
+        "key": "wifi",
+        "line": 10,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "phone",
+        "label": "Phone",
+        "key": "phone",
+        "line": 12,
+        "nth": 1,
+        "side": "left"
+      }
+    ]
+  },
+  "episode": "e02",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e02-microwave-mesh-mystery.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e02-cover.jpg",
+  "render": {
+    "episode": "e02",
+    "slug": "microwave-mesh-mystery",
+    "title": "Why do microwave doors have a metal mesh screen?",
+    "duration": 71.64,
+    "frames": 2150,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "curious",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e02-microwave-mesh-mystery.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e02-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e02-microwave-mesh-mystery.srt",
+    "previews": [],
+    "captions": 58,
+    "props": [
+      {
+        "key": "wifi",
+        "word": "Wi-Fi",
+        "at": 2.89
+      },
+      {
+        "key": "emoji:⏳",
+        "word": "waiting",
+        "at": 9.03
+      },
+      {
+        "key": "emoji:🔥",
+        "word": "heat",
+        "at": 11.04
+      },
+      {
+        "key": "phone",
+        "word": "screen",
+        "at": 13.15
+      },
+      {
+        "key": "emoji:⚡",
+        "word": "energy",
+        "at": 20.31
+      },
+      {
+        "key": "microwave",
+        "word": "Microwaves",
+        "at": 21.98
+      },
+      {
+        "key": "phone",
+        "word": "screen",
+        "at": 29.05
+      },
+      {
+        "key": "emoji:⚡",
+        "word": "energy",
+        "at": 35.03
+      },
+      {
+        "key": "emoji:⚛️",
+        "word": "Physics",
+        "at": 37.29
+      },
+      {
+        "key": "phone",
+        "word": "screen",
+        "at": 42.98
+      },
+      {
+        "key": "eye",
+        "word": "eyes",
+        "at": 46.42
+      },
+      {
+        "key": "eye",
+        "word": "vision",
+        "at": 54.66
+      },
+      {
+        "key": "microwave",
+        "word": "microwave",
+        "at": 61.82
+      },
+      {
+        "key": "phone",
+        "word": "screen",
+        "at": 67.86
+      }
+    ],
+    "words": 210
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e02-microwave-mesh-mystery.srt",
+  "propsUsed": [
+    "Wi-Fi",
+    "waiting",
+    "heat",
+    "screen",
+    "energy",
+    "Microwaves",
+    "screen",
+    "energy",
+    "Physics",
+    "screen",
+    "eyes",
+    "vision",
+    "microwave",
+    "screen"
+  ],
+  "previews": [],
+  "frameChecked": true
+}

@@ -1,0 +1,40 @@
+{
+  "episode": "e02",
+  "slug": "microwave-mesh-mystery",
+  "title": "Why do microwave doors have a metal mesh screen?",
+  "lines": [
+    "We pitted a kitchen appliance against a high-powered Wi-Fi router, and the router instantly died. Why?",
+    "You stand right in front of the glass every single day, waiting for your leftover pizza to heat up.",
+    "You assume that dark metal screen is just there so you can watch your food spin around.",
+    "Wrong. That mesh is actually a shield built to trap invisible energy waves inside the box.",
+    "Microwaves shoot out massive waves of radiation, measured at roughly twelve centimeters across.",
+    "The tiny holes in that metal screen measure just one or two millimeters wide.",
+    "Because the holes are much smaller than the waves, the energy literally cannot squeeze through.",
+    "Physics forces those invisible waves to bounce safely back off the metal grid.",
+    "If you removed that screen, the escaping energy would cook your dinner and your eyes at the exact same time.",
+    "But here is the part everybody gets wrong about how that shield actually operates.",
+    "It does not just protect your vision, it stops your kitchen from frying your internet connection.",
+    "If those little holes were only a millimeter bigger, your microwave would instantly jam every device nearby.",
+    "So next time you press start, remember that tiny metal screen is working overtime to save your phone, which means..."
+  ],
+  "style": "box-world neon",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

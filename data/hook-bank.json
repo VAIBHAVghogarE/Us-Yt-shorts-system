@@ -88,5 +88,95 @@
     "views": 598643,
     "multiple": 3,
     "added": "2026-12-04"
+  },
+  {
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "Human strength versus machine power",
+    "views": 79480600,
+    "multiple": 10.9,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "I spent months hunting for a missing aircraft using only hidden public records.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "Finding lost things with data",
+    "views": 49086001,
+    "multiple": 6.7,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "Everyone knows the flagship console wins, but does the huge price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "Console price versus performance",
+    "views": 2496065,
+    "multiple": 6.1,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "This looks like an ordinary escalator, but it is actually a terrifying death trap.",
+    "type": "Shock-number",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "Dangerous everyday architectural flaws",
+    "views": 8479373,
+    "multiple": 5.7,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "This tiny computer processor is actually manufactured by printing pure light onto solid silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "How microchips are manufactured",
+    "views": 1103122,
+    "multiple": 5.6,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "We found a secret software flaw and successfully stole ten thousand dollars from a locked phone.",
+    "type": "Story",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "Cybersecurity flaws in everyday tech",
+    "views": 7243538,
+    "multiple": 4.9,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "This glass mirror is so impossibly flat that continents would look like speed bumps on it.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "Extreme precision and engineering",
+    "views": 785956,
+    "multiple": 4,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to reveal the hidden atomic structure inside solid metals.",
+    "type": "Personal-claim",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "Atomic structure of everyday objects",
+    "views": 5086567,
+    "multiple": 3.4,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "Everyone expects the upgraded console to look better, but the visual difference is actually shocking.",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 vs PS5 Pro",
+    "topic": "Upgraded hardware versus standard hardware",
+    "views": 1321298,
+    "multiple": 3.2,
+    "added": "2026-12-05"
+  },
+  {
+    "hook": "When you zoom into an everyday microchip, you enter a secret nanoscopic city of transistors.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "Microscopic view of computer chips",
+    "views": 601436,
+    "multiple": 3,
+    "added": "2026-12-05"
   }
 ]

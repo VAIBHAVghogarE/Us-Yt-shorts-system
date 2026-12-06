@@ -178,5 +178,104 @@
     "views": 601436,
     "multiple": 3,
     "added": "2026-12-05"
+  },
+  {
+    "hook": "We pitted human reaction time against a machine firing objects at lethal speeds.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "Human strength versus machine",
+    "views": 81511159,
+    "multiple": 11.1,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "I spent a year tracking down a missing historical object using only public clues.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "Finding lost objects",
+    "views": 49475692,
+    "multiple": 6.8,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "Everyone knows the expensive version wins, but does the tiny upgrade actually matter?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "Tech upgrade value comparison",
+    "views": 2503935,
+    "multiple": 6,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "This looks like a normal staircase, but it is actually a terrifying machine.",
+    "type": "Shock-number",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "Dangerous everyday architecture",
+    "views": 8493287,
+    "multiple": 5.7,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "This tiny glass lens is manufactured by bending invisible light into solid silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "Microchip manufacturing process",
+    "views": 1104608,
+    "multiple": 5.6,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "We found a secret flaw and drained ten thousand dollars from a locked device.",
+    "type": "Story",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "Smartphone security flaw",
+    "views": 7245457,
+    "multiple": 4.9,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "This polished surface is so smooth that scaling it to Earth leaves microscopic bumps.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "Extreme manufacturing flatness",
+    "views": 786476,
+    "multiple": 4,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to reveal the invisible atomic structure of metal.",
+    "type": "Personal-claim",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "Atomic structure visualization",
+    "views": 5099622,
+    "multiple": 3.4,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "Cables have changed completely over the years, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "Cable technology evolution",
+    "views": 1382293,
+    "multiple": 3.3,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "Everyone expects the newer model to look better, but the visual gap is tiny.",
+    "type": "Myth",
+    "sourceTitle": "GTA 6 on PS5 vs PS5 Pro",
+    "topic": "Console graphics comparison",
+    "views": 1325910,
+    "multiple": 3.2,
+    "added": "2026-12-06"
+  },
+  {
+    "hook": "When you zoom into an everyday circuit board, you enter a hidden digital metropolis.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "Microscopic view of electronics",
+    "views": 605115,
+    "multiple": 3,
+    "added": "2026-12-06"
   }
 ]

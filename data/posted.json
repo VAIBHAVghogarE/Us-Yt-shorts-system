@@ -9,5 +9,16 @@
     "youtubeId": "w9dAeGZa6qo",
     "postAt": "2026-12-05T16:00:00.000Z",
     "pinnedComment": "What is the fastest you have ever thrown a baseball or tennis ball?"
+  },
+  {
+    "episode": "e03",
+    "title": "Why you shouldn't just yank your HDMI cable",
+    "topic": "Display Ports Explained",
+    "hook": "We pitted a billion-dollar graphics card against a tug-of-war champion, and the cable won. Why?",
+    "hookType": "Challenge",
+    "style": "box-world neon",
+    "youtubeId": "Y-GHz4k5R5s",
+    "postAt": "2026-12-06T16:00:00.000Z",
+    "pinnedComment": "Have you ever accidentally yanked your cable and ripped the port out, or did the latch actually save you?"
   }
 ]

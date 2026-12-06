@@ -38,5 +38,27 @@
       "If those little holes were only a millimeter bigger, your microwave would instantly jam every device nearby.",
       "So next time you press start, remember that tiny metal screen is working overtime to save your phone, which means..."
     ]
+  },
+  "e03": {
+    "slug": "display-port-clip",
+    "title": "Why does your DisplayPort cable have that tiny clip?",
+    "lines": [
+      "We pitted a billion-dollar graphics card against a tug-of-war champion, and the cable won. Why?",
+      "You yank your cord to move the desk.",
+      "A tiny plastic tab digs in.",
+      "It feels like a cheap piece of plastic.",
+      "Actually, it is a patented mechanical lock.",
+      "Push the button down.",
+      "Tiny metal hooks retract inside.",
+      "Release it, and steel barbs snap outward.",
+      "They bite into the port frame.",
+      "But here's the part everybody gets wrong.",
+      "It is not just there to stop drops.",
+      "High-frequency data streams vibrate connectors loose.",
+      "Micro-gaps cause black screens.",
+      "This tiny latch keeps pins locked tight within micrometers.",
+      "So next time you unplug it, remember that tiny click is holding back chaos, and",
+      "We pitted a billion-dollar graphics card against a tug-of-war champion, and the cable won. Why?"
+    ]
   }
 }

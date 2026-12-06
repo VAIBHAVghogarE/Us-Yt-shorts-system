@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-06",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "1:23:59 PM research: Zack D. Films: 30 videos, normal 4,852,957 views",
+    "1:23:59 PM research: Veritasium: 23 videos, normal 1,484,394 views",
+    "1:24:00 PM research: Mark Rober: 24 videos, normal 7,325,563 views",
+    "1:24:00 PM research: Branch Education: 17 videos, normal 198,448 views",
+    "1:24:00 PM research: Fireship: 0 videos, normal 1 views",
+    "1:24:01 PM research: Linus Tech Tips: 15 videos, normal 415,350 views",
+    "1:24:01 PM research: Marques Brownlee: 6 videos, normal 7,557,410 views",
+    "1:24:01 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "1:24:02 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "1:24:02 PM research: 11 outliers:\"Tennis Ball Cannon vs Human Strength\" 11.1x, \"I Discovered a Lost Plane\" 6.8x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 6x, \"The Most Dangerous Escalator In Europe\" 5.7x",
+    "1:24:04 PM hooks: +11 hooks in the bank (31 total)",
+    "1:24:05 PM strategy: \"Display Ports Explained\" because It takes an extremely mundane everyday computer accessory that every gamer and office worker owns and reveals a high-stakes engineering hidden in plain sight, directly mirroring proven tech-hardware outlier formats.",
+    "1:24:07 PM script: \"Why does your DisplayPort cable have that tiny clip?\", 16 lines, 139 words (hook type Challenge)",
+    "1:24:07 PM factcheck: passed (0 sources)",
+    "1:24:07 PM style: box-world neon",
+    "1:24:09 PM props: 8 planned by LLM— graphics, cord, plastic, button, steel, port",
+    "1:24:09 PM video: rendering e03 (engine v3, auto-props)...",
+    "1:26:47 PM video: e03 ready (27.2 MB, props: card, data, locked, time, click, card)",
+    "1:26:47 PM framecheck: passed — 720x1280, 48.8s, audio aac, cover ready, 0 preview frames",
+    "1:26:48 PM cover+caption: \"Why you shouldn't just yank your HDMI cable\" (cover: attached)",
+    "1:26:48 PM approval: skipped (direct schedule mode)",
+    "1:26:53 PM publish: youtube.com/shorts/Y-GHz4k5R5s scheduled for 6/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 81511159,
+      "likes": 1251264,
+      "comments": 1347,
+      "channel": "Mark Rober",
+      "multiple": 11.1
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 49475692,
+      "likes": 361116,
+      "comments": 745,
+      "channel": "Mark Rober",
+      "multiple": 6.8
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2503935,
+      "likes": 41425,
+      "comments": 1150,
+      "channel": "Linus Tech Tips",
+      "multiple": 6
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8493287,
+      "likes": 232190,
+      "comments": 1670,
+      "channel": "Veritasium",
+      "multiple": 5.7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1104608,
+      "likes": 38493,
+      "comments": 569,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7245457,
+      "likes": 167443,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 786476,
+      "likes": 23903,
+      "comments": 334,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5099622,
+      "likes": 138335,
+      "comments": 873,
+      "channel": "Veritasium",
+      "multiple": 3.4
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 1382293,
+      "likes": 36225,
+      "comments": 463,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.3
+    },
+    {
+      "id": "htSzlz1m_us",
+      "title": "GTA 6 on PS5 vs PS5 Pro",
+      "description": "GTA VI is obviously better on the PS5 Pro, but how much better? And is it enough to justify the price gap?",
+      "published": "2026-11-19T22:52:52Z",
+      "seconds": 64,
+      "views": 1325910,
+      "likes": 20082,
+      "comments": 861,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.2
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 605115,
+      "likes": 19255,
+      "comments": 284,
+      "channel": "Branch Education",
+      "multiple": 3
+    }
+  ],
+  "topic": {
+    "topic": "Display Ports Explained",
+    "angle": "Why the tiny clip on your monitor cable is secretly a mechanical masterpiece holding back billion-dollar graphics cards.",
+    "twist": "Most people think it is just a cheap latch to stop the cable from falling out, but it is actually a patented locking mechanism designed to handle massive high-frequency data loads without disconnecting.",
+    "why": "It takes an extremely mundane everyday computer accessory that every gamer and office worker owns and reveals a high-stakes engineering hidden in plain sight, directly mirroring proven tech-hardware outlier formats."
+  },
+  "script": {
+    "slug": "display-port-clip",
+    "title": "Why does your DisplayPort cable have that tiny clip?",
+    "lines": [
+      "We pitted a billion-dollar graphics card against a tug-of-war champion, and the cable won. Why?",
+      "You yank your cord to move the desk.",
+      "A tiny plastic tab digs in.",
+      "It feels like a cheap piece of plastic.",
+      "Actually, it is a patented mechanical lock.",
+      "Push the button down.",
+      "Tiny metal hooks retract inside.",
+      "Release it, and steel barbs snap outward.",
+      "They bite into the port frame.",
+      "But here's the part everybody gets wrong.",
+      "It is not just there to stop drops.",
+      "High-frequency data streams vibrate connectors loose.",
+      "Micro-gaps cause black screens.",
+      "This tiny latch keeps pins locked tight within micrometers.",
+      "So next time you unplug it, remember that tiny click is holding back chaos, and",
+      "We pitted a billion-dollar graphics card against a tug-of-war champion, and the cable won. Why?"
+    ],
+    "hook": "We pitted human strength against a machine that fires tennis balls at 100 miles per hour.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": []
+  },
+  "style": {
+    "name": "box-world neon",
+    "flags": {
+      "neon": true
+    }
+  },
+  "propPlan": {
+    "hash": "21578bfb1f8f",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "graphics",
+        "label": "GPU",
+        "key": "chip",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "cord",
+        "label": "Cord",
+        "key": "plug",
+        "line": 1,
+        "side": "right"
+      },
+      {
+        "word": "plastic",
+        "label": "Plastic",
+        "emoji": "🧩",
+        "line": 2,
+        "side": "left"
+      },
+      {
+        "word": "button",
+        "label": "Button",
+        "emoji": "🔘",
+        "line": 5,
+        "side": "right"
+      },
+      {
+        "word": "steel",
+        "label": "Steel",
+        "emoji": "⚙️",
+        "line": 7,
+        "side": "left"
+      },
+      {
+        "word": "port",
+        "label": "Port",
+        "key": "usb",
+        "line": 8,
+        "side": "right"
+      },
+      {
+        "word": "screens",
+        "label": "Screens",
+        "key": "tv",
+        "line": 12,
+        "side": "left"
+      },
+      {
+        "word": "pins",
+        "label": "Pins",
+        "emoji": "📌",
+        "line": 13,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e03",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e03-display-port-clip.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e03-cover.jpg",
+  "render": {
+    "episode": "e03",
+    "slug": "display-port-clip",
+    "title": "Why does your DisplayPort cable have that tiny clip?",
+    "duration": 48.768,
+    "frames": 1464,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "curious",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e03-display-port-clip.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e03-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e03-display-port-clip.srt",
+    "previews": [],
+    "captions": 39,
+    "props": [
+      {
+        "key": "emoji:💳",
+        "word": "card",
+        "at": 2.11
+      },
+      {
+        "key": "emoji:📊",
+        "word": "data",
+        "at": 29.4
+      },
+      {
+        "key": "lock",
+        "word": "locked",
+        "at": 35.43
+      },
+      {
+        "key": "clock",
+        "word": "time",
+        "at": 37.97
+      },
+      {
+        "key": "mouse",
+        "word": "click",
+        "at": 40.44
+      },
+      {
+        "key": "emoji:💳",
+        "word": "card",
+        "at": 44.75
+      }
+    ],
+    "words": 130
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e03-display-port-clip.srt",
+  "propsUsed": [
+    "card",
+    "data",
+    "locked",
+    "time",
+    "click",
+    "card"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why you shouldn't just yank your HDMI cable",
+    "description": "That tiny click holds back total chaos. You have been using this wrong.\n\n#shorts #tech #engineering #design",
+    "tags": [
+      "hdmi cable",
+      "displayport lock",
+      "graphics card",
+      "how it works",
+      "engineering design",
+      "tech secrets",
+      "pc building",
+      "cable management"
+    ],
+    "coverLine": 0,
+    "pinnedComment": "Have you ever accidentally yanked your cable and ripped the port out, or did the latch actually save you?"
+  },
+  "approved": true,
+  "youtubeId": "Y-GHz4k5R5s"
+}

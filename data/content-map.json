@@ -234,5 +234,71 @@
     "status": "made",
     "added": "2026-12-06",
     "episode": "e03"
+  },
+  {
+    "topic": "Human strength versus machines",
+    "status": "proven",
+    "proof": "Tennis Ball Cannon vs Human Strength (11.4x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Finding lost planes",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (6.8x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Console price performance",
+    "status": "proven",
+    "proof": "GTA 6 on PS5 Pro vs Xbox Series S (6x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Dangerous escalator mechanics",
+    "status": "proven",
+    "proof": "The Most Dangerous Escalator In Europe (5.7x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "How GPUs are made",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Locked phone security flaw",
+    "status": "proven",
+    "proof": "We Took $10,000 From @mkbhd's Locked iPhone (4.9x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "World's flattest surface",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Edge dislocation in atoms",
+    "status": "proven",
+    "proof": "What is edge dislocation? (3.4x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "PS5 versus PS5 Pro",
+    "status": "proven",
+    "proof": "GTA 6 on PS5 vs PS5 Pro (3.2x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Zooming into a CPU",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.1x)",
+    "added": "2026-12-07"
+  },
+  {
+    "topic": "Why elevators have mirrors",
+    "status": "made",
+    "added": "2026-12-07",
+    "episode": "e04"
   }
 ]

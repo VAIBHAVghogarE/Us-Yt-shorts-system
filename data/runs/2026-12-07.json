@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-07",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "2:11:24 PM research: Zack D. Films: 30 videos, normal 4,554,532 views",
+    "2:11:25 PM research: Veritasium: 23 videos, normal 1,485,383 views",
+    "2:11:25 PM research: Mark Rober: 24 videos, normal 7,328,983 views",
+    "2:11:25 PM research: Branch Education: 17 videos, normal 198,548 views",
+    "2:11:26 PM research: Fireship: 0 videos, normal 1 views",
+    "2:11:26 PM research: Linus Tech Tips: 15 videos, normal 419,945 views",
+    "2:11:26 PM research: Marques Brownlee: 6 videos, normal 7,559,495 views",
+    "2:11:26 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "2:11:27 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "2:11:27 PM research: 11 outliers:\"Tennis Ball Cannon vs Human Strength\" 11.4x, \"I Discovered a Lost Plane\" 6.8x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 6x, \"The Most Dangerous Escalator In Europe\" 5.7x",
+    "2:11:29 PM hooks: +11 hooks in the bank (42 total)",
+    "2:11:30 PM strategy: \"Why elevators have mirrors\" because It takes a mundane everyday object everyone interacts with weekly and flips the common assumption with a surprising psychological truth, directly matching our proven habit and psychology content pillars.",
+    "2:11:33 PM script: \"Why do elevators actually have mirrors?\", 15 lines, 192 words (hook type Challenge)",
+    "2:11:33 PM factcheck: passed (2 sources)",
+    "2:11:33 PM style: box-world chapters",
+    "2:11:34 PM props: 6 planned by LLM— metal, speeds, music, brain, Mirrors, panic",
+    "2:11:34 PM video: rendering e04 (engine v3, auto-props)...",
+    "2:15:19 PM video: e04 ready (41.1 MB, props: office, elevator, Building, music, space, brain, vision, Mirrors, brain, time)",
+    "2:15:19 PM framecheck: passed — 720x1280, 71.8s, audio aac, cover ready, 0 preview frames",
+    "2:15:20 PM cover+caption: \"Why do elevators actually have mirrors?\" (cover: attached)",
+    "2:15:20 PM approval: skipped (direct schedule mode)",
+    "2:15:25 PM publish: youtube.com/shorts/BVJCjwp19iw scheduled for 7/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 83542903,
+      "likes": 1275096,
+      "comments": 1373,
+      "channel": "Mark Rober",
+      "multiple": 11.4
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 50025073,
+      "likes": 363352,
+      "comments": 746,
+      "channel": "Mark Rober",
+      "multiple": 6.8
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2511939,
+      "likes": 41523,
+      "comments": 1152,
+      "channel": "Linus Tech Tips",
+      "multiple": 6
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8510930,
+      "likes": 232768,
+      "comments": 1672,
+      "channel": "Veritasium",
+      "multiple": 5.7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1106552,
+      "likes": 38525,
+      "comments": 569,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7246555,
+      "likes": 167457,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 786835,
+      "likes": 23906,
+      "comments": 334,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 1622973,
+      "likes": 41656,
+      "comments": 530,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.9
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5123020,
+      "likes": 138762,
+      "comments": 877,
+      "channel": "Veritasium",
+      "multiple": 3.4
+    },
+    {
+      "id": "htSzlz1m_us",
+      "title": "GTA 6 on PS5 vs PS5 Pro",
+      "description": "GTA VI is obviously better on the PS5 Pro, but how much better? And is it enough to justify the price gap?",
+      "published": "2026-11-19T22:52:52Z",
+      "seconds": 64,
+      "views": 1330508,
+      "likes": 20137,
+      "comments": 862,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.2
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 609287,
+      "likes": 19316,
+      "comments": 283,
+      "channel": "Branch Education",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Why elevators have mirrors",
+    "angle": "Investigating the psychological engineering behind everyday architectural choices in transit spaces.",
+    "twist": "Most people think elevator mirrors are for checking your hair, but they were actually installed purely to cure psychological panic and claustrophobia by tricking your brain into perceiving a larger space.",
+    "why": "It takes a mundane everyday object everyone interacts with weekly and flips the common assumption with a surprising psychological truth, directly matching our proven habit and psychology content pillars."
+  },
+  "script": {
+    "slug": "why-elevators-have-mirrors",
+    "title": "Why do elevators actually have mirrors?",
+    "lines": [
+      "We trapped nervous office workers in tiny metal boxes hurtling up forty floors at terrifying speeds.",
+      "You step inside, instantly check your hair, and pretend to stare at the floor numbers.",
+      "It feels like a normal design choice to help you look your best.",
+      "Nope.",
+      "Back when skyscrapers first went up, elevator speeds made passengers dizzy and panicked.",
+      "People reported intense claustrophobia and claustrophobic meltdowns between the lobby and floor ten.",
+      "Building owners panicked because tenants threatened to stop renting high-rise apartments.",
+      "Engineers tried adding soothing music, but complaints about the tiny space kept pouring in.",
+      "Then, psychologists figured out a clever trick to hack human perception.",
+      "They realized your brain measures room size using peripheral vision, not actual square footage.",
+      "But here's the part everybody gets wrong.",
+      "Mirrors were never installed for your vanity or your outfit check.",
+      "They were bolted in as optical illusions to instantly trick your brain into feeling like the room is twice as wide.",
+      "Your panic disappears because the walls visually vanish.",
+      "Next time you fix your collar, remember you are just falling for a clever psychological trick designed so you never panic while..."
+    ],
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "history.com",
+      "smithsonianmag.com"
+    ]
+  },
+  "style": {
+    "name": "box-world chapters",
+    "flags": {
+      "progress": true,
+      "chapters": true
+    }
+  },
+  "propPlan": {
+    "hash": "74116de9117c",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "metal",
+        "label": "Metal Box",
+        "emoji": "📦",
+        "emphasis": "hero",
+        "key": "",
+        "line": 0,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "speeds",
+        "label": "Speed",
+        "emoji": "💨",
+        "emphasis": "normal",
+        "key": "",
+        "line": 4,
+        "nth": 2,
+        "side": "right"
+      },
+      {
+        "word": "music",
+        "label": "Music",
+        "emoji": "🎵",
+        "emphasis": "normal",
+        "key": "",
+        "line": 7,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "brain",
+        "label": "Brain",
+        "key": "brain",
+        "line": 9,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "Mirrors",
+        "label": "Mirrors",
+        "emoji": "🪞",
+        "emphasis": "normal",
+        "key": "",
+        "line": 11,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "panic",
+        "label": "Panic",
+        "emoji": "😱",
+        "emphasis": "normal",
+        "key": "",
+        "line": 13,
+        "nth": 1,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e04",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e04-why-elevators-have-mirrors.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e04-cover.jpg",
+  "render": {
+    "episode": "e04",
+    "slug": "why-elevators-have-mirrors",
+    "title": "Why do elevators actually have mirrors?",
+    "duration": 71.76,
+    "frames": 2153,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "serious",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e04-why-elevators-have-mirrors.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e04-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e04-why-elevators-have-mirrors.srt",
+    "previews": [],
+    "captions": 60,
+    "props": [
+      {
+        "key": "emoji:🏢",
+        "word": "office",
+        "at": 1.02
+      },
+      {
+        "key": "emoji:🏢",
+        "word": "elevator",
+        "at": 17.61
+      },
+      {
+        "key": "emoji:🏢",
+        "word": "Building",
+        "at": 26.44
+      },
+      {
+        "key": "emoji:🎵",
+        "word": "music",
+        "at": 33.43
+      },
+      {
+        "key": "emoji:🔭",
+        "word": "space",
+        "at": 35.63
+      },
+      {
+        "key": "brain",
+        "word": "brain",
+        "at": 42.42
+      },
+      {
+        "key": "eye",
+        "word": "vision",
+        "at": 44.87
+      },
+      {
+        "key": "emoji:🪞",
+        "word": "Mirrors",
+        "at": 49.41
+      },
+      {
+        "key": "brain",
+        "word": "brain",
+        "at": 57.27
+      },
+      {
+        "key": "clock",
+        "word": "time",
+        "at": 64.01
+      }
+    ],
+    "words": 190
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e04-why-elevators-have-mirrors.srt",
+  "propsUsed": [
+    "office",
+    "elevator",
+    "Building",
+    "music",
+    "space",
+    "brain",
+    "vision",
+    "Mirrors",
+    "brain",
+    "time"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why do elevators actually have mirrors?",
+    "description": "You think it is for your outfit check, but the real reason solves a massive design panic. #shorts #psychology #design",
+    "tags": [
+      "elevator mirrors",
+      "why do elevators have mirrors",
+      "psychology tricks",
+      "optical illusions",
+      "design history",
+      "how things work",
+      "elevator design",
+      "interesting facts",
+      "mind tricks"
+    ],
+    "coverLine": 0,
+    "pinnedComment": "Did you know this before, or did you also use it as a mirror?"
+  },
+  "approved": true,
+  "youtubeId": "BVJCjwp19iw"
+}

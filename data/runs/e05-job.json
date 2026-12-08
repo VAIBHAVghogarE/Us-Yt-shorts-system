@@ -1,0 +1,42 @@
+{
+  "episode": "e05",
+  "slug": "doorway-effect",
+  "title": "Why does your brain forget why you walked into a room?",
+  "lines": [
+    "We pitted human memory against a simple door frame and watched your brain crash instantly. Why does crossing a threshold wipe your mind blank?",
+    "You stand in the kitchen. Staring at the fridge. Completely clueless why you left the couch.",
+    "Panic hits. Is your brain officially failing you?",
+    "Nope. Researchers found it is called the doorway effect.",
+    "Your working memory holds about four items at once.",
+    "Think of it like a mental desktop covered in open files.",
+    "When you step through a physical door, your brain treats it as an event boundary.",
+    "Spatial [data|DATA] gets filed away into a closed folder.",
+    "The room you just left becomes history.",
+    "All cognitive bandwidth shifts instantly to the new environment.",
+    "Clunk. The door shuts on your previous thoughts.",
+    "Most people think this proves memory loss.",
+    "Actually, it proves your brain is a hyper-efficient filing system.",
+    "It clears old clutter so you can survive what is right in front of",
+    "We pitted human memory against a simple door frame and watched your brain crash instantly. Why does crossing a threshold wipe your mind blank?"
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

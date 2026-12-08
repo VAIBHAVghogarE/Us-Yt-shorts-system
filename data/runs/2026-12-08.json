@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-08",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "4:34:24 PM research: Zack D. Films: 30 videos, normal 4,807,100 views",
+    "4:34:24 PM research: Veritasium: 22 videos, normal 1,644,190 views",
+    "4:34:25 PM research: Mark Rober: 24 videos, normal 7,331,933 views",
+    "4:34:25 PM research: Branch Education: 17 videos, normal 198,633 views",
+    "4:34:25 PM research: Fireship: 0 videos, normal 1 views",
+    "4:34:26 PM research: Linus Tech Tips: 15 videos, normal 359,108 views",
+    "4:34:26 PM research: Marques Brownlee: 6 videos, normal 7,561,418 views",
+    "4:34:26 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "4:34:26 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "4:34:26 PM research: 10 outliers:\"Tennis Ball Cannon vs Human Strength\" 11.8x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 7x, \"I Discovered a Lost Plane\" 6.9x, \"How GPUs Are Printed With Light\" 5.6x",
+    "4:34:37 PM hooks: +10 hooks in the bank (52 total)",
+    "4:34:38 PM strategy: \"Why your brain forgets why you walked into a room\" because It directly matches a proven outlier hit with 15M views and answers a universal, highly relatable everyday human habit for our target demographic.",
+    "4:34:40 PM script: \"Why does your brain forget why you walked into a room?\", 15 lines, 181 words (hook type Challenge)",
+    "4:34:57 PM factcheck: passed (1 sources)",
+    "4:34:57 PM style: box-world",
+    "4:34:59 PM props: 10 planned by LLM— door, kitchen, brain, doorway, memory, files",
+    "4:34:59 PM video: rendering e05 (engine v3, auto-props)...",
+    "4:37:24 PM video: e05 ready (36.4 MB, props: memory, Staring, brain, doorway, door, door, memory, memory)",
+    "4:37:24 PM framecheck: passed — 720x1280, 63.6s, audio aac, cover ready, 0 preview frames",
+    "4:37:25 PM cover+caption: \"Why does walking through a door wipe your memory?\" (cover: attached)",
+    "4:37:25 PM approval: skipped (direct schedule mode)",
+    "4:37:30 PM publish: youtube.com/shorts/c7Xa1v0s--A scheduled for 8/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86190175,
+      "likes": 1302667,
+      "comments": 1411,
+      "channel": "Mark Rober",
+      "multiple": 11.8
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2516982,
+      "likes": 41586,
+      "comments": 1154,
+      "channel": "Linus Tech Tips",
+      "multiple": 7
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 50715777,
+      "likes": 366219,
+      "comments": 749,
+      "channel": "Mark Rober",
+      "multiple": 6.9
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1107706,
+      "likes": 38536,
+      "comments": 570,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8524439,
+      "likes": 233202,
+      "comments": 1677,
+      "channel": "Veritasium",
+      "multiple": 5.2
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 1811060,
+      "likes": 46269,
+      "comments": 583,
+      "channel": "Linus Tech Tips",
+      "multiple": 5
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7248722,
+      "likes": 167492,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.4
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 787149,
+      "likes": 23912,
+      "comments": 335,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5135893,
+      "likes": 139023,
+      "comments": 877,
+      "channel": "Veritasium",
+      "multiple": 3.1
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 613637,
+      "likes": 19409,
+      "comments": 283,
+      "channel": "Branch Education",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Why your brain forgets why you walked into a room",
+    "angle": "Explain the exact psychological phenomenon known as the doorway effect where crossing a physical threshold acts as a hard reset for your working memory.",
+    "twist": "Most people think it means they are losing their memory, but it actually proves your brain is just efficiently filing away old spatial data to make room for new environments.",
+    "why": "It directly matches a proven outlier hit with 15M views and answers a universal, highly relatable everyday human habit for our target demographic."
+  },
+  "script": {
+    "slug": "doorway-effect",
+    "title": "Why does your brain forget why you walked into a room?",
+    "lines": [
+      "We pitted human memory against a simple door frame and watched your brain crash instantly. Why does crossing a threshold wipe your mind blank?",
+      "You stand in the kitchen. Staring at the fridge. Completely clueless why you left the couch.",
+      "Panic hits. Is your brain officially failing you?",
+      "Nope. Researchers found it is called the doorway effect.",
+      "Your working memory holds about four items at once.",
+      "Think of it like a mental desktop covered in open files.",
+      "When you step through a physical door, your brain treats it as an event boundary.",
+      "Spatial [data|DATA] gets filed away into a closed folder.",
+      "The room you just left becomes history.",
+      "All cognitive bandwidth shifts instantly to the new environment.",
+      "Clunk. The door shuts on your previous thoughts.",
+      "Most people think this proves memory loss.",
+      "Actually, it proves your brain is a hyper-efficient filing system.",
+      "It clears old clutter so you can survive what is right in front of",
+      "We pitted human memory against a simple door frame and watched your brain crash instantly. Why does crossing a threshold wipe your mind blank?"
+    ],
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "Radvansky, G. A., & Copeland, D. E. (2006). Walking through doorways causes forgetting: Environmental integration. Quarterly Journal of Experimental Psychology."
+    ]
+  },
+  "style": {
+    "name": "box-world",
+    "flags": {}
+  },
+  "propPlan": {
+    "hash": "36000b345242",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "door",
+        "label": "Door Frame",
+        "emphasis": "hero",
+        "key": "door",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "kitchen",
+        "label": "Kitchen",
+        "emphasis": "normal",
+        "key": "fridge",
+        "line": 1,
+        "side": "right"
+      },
+      {
+        "word": "brain",
+        "label": "Memory",
+        "emphasis": "normal",
+        "key": "brain",
+        "line": 2,
+        "side": "left"
+      },
+      {
+        "word": "doorway",
+        "label": "Doorway",
+        "emphasis": "normal",
+        "key": "door",
+        "line": 3,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "memory",
+        "label": "Working RAM",
+        "emphasis": "normal",
+        "key": "chip",
+        "line": 4,
+        "side": "left"
+      },
+      {
+        "word": "files",
+        "label": "Open Files",
+        "emphasis": "normal",
+        "key": "book",
+        "line": 5,
+        "side": "right"
+      },
+      {
+        "word": "Spatial",
+        "label": "Spatial Data",
+        "emphasis": "normal",
+        "key": "cloud",
+        "line": 7,
+        "side": "left"
+      },
+      {
+        "word": "bandwidth",
+        "label": "Bandwidth",
+        "emphasis": "normal",
+        "key": "wifi",
+        "line": 9,
+        "side": "right"
+      },
+      {
+        "word": "filing",
+        "label": "Filing System",
+        "emphasis": "normal",
+        "key": "book",
+        "line": 12,
+        "side": "left"
+      },
+      {
+        "word": "front",
+        "label": "Survival",
+        "emphasis": "normal",
+        "key": "eye",
+        "line": 13,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e05",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e05-doorway-effect.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e05-cover.jpg",
+  "render": {
+    "episode": "e05",
+    "slug": "doorway-effect",
+    "title": "Why does your brain forget why you walked into a room?",
+    "duration": 63.552,
+    "frames": 1907,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "sunset",
+    "mood": "tech",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e05-doorway-effect.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e05-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e05-doorway-effect.srt",
+    "previews": [],
+    "captions": 50,
+    "props": [
+      {
+        "key": "brain",
+        "word": "memory",
+        "at": 0.88
+      },
+      {
+        "key": "emoji:⭐",
+        "word": "Staring",
+        "at": 10.08
+      },
+      {
+        "key": "brain",
+        "word": "brain",
+        "at": 15.33
+      },
+      {
+        "key": "door",
+        "word": "doorway",
+        "at": 19.54
+      },
+      {
+        "key": "door",
+        "word": "door",
+        "at": 29.11
+      },
+      {
+        "key": "door",
+        "word": "door",
+        "at": 41.76
+      },
+      {
+        "key": "brain",
+        "word": "memory",
+        "at": 45.82
+      },
+      {
+        "key": "brain",
+        "word": "memory",
+        "at": 55.69
+      }
+    ],
+    "words": 179
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e05-doorway-effect.srt",
+  "propsUsed": [
+    "memory",
+    "Staring",
+    "brain",
+    "doorway",
+    "door",
+    "door",
+    "memory",
+    "memory"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why does walking through a door wipe your memory?",
+    "description": "Ever stand in the kitchen wondering why you left the couch? The doorway effect is stranger than you think. #shorts #psychology #brain #science",
+    "tags": [
+      "doorway effect",
+      "why do i forget what i was doing",
+      "working memory",
+      "brain hacks",
+      "psychology facts",
+      "human memory",
+      "science shorts",
+      "cognitive psychology",
+      "brain function"
+    ],
+    "coverLine": 0,
+    "pinnedComment": "What were you looking for the last time this happened to you?"
+  },
+  "approved": true,
+  "youtubeId": "c7Xa1v0s--A"
+}

@@ -376,5 +376,95 @@
     "views": 609287,
     "multiple": 3.1,
     "added": "2026-12-07"
+  },
+  {
+    "hook": "We pitted human muscle against a machine launching high-speed tennis balls.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "Human strength versus machines",
+    "views": 86190175,
+    "multiple": 11.8,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "Everyone expects the expensive console to win, but does the price gap matter?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "Console performance and price",
+    "views": 2516982,
+    "multiple": 7,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "I tracked down a missing aircraft using only public records.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "Finding lost things",
+    "views": 50715777,
+    "multiple": 6.9,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "This tiny microchip is manufactured by printing light onto solid silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "How microchips are made",
+    "views": 1107706,
+    "multiple": 5.6,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "This looks like a normal moving staircase, but it is a dangerous trap.",
+    "type": "Story",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "Escalator safety failures",
+    "views": 8524439,
+    "multiple": 5.2,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "Cables have evolved completely, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "Cable technology differences",
+    "views": 1811060,
+    "multiple": 5,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "We exploited a hidden flaw to drain money from a locked phone.",
+    "type": "Story",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "Phone security flaws",
+    "views": 7248722,
+    "multiple": 4.4,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "This mirror is so impossibly flat that Earth-sized bumps would be tiny.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "Extreme surface flatness",
+    "views": 787149,
+    "multiple": 4,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to reveal the hidden atomic structure of matter.",
+    "type": "Myth",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "Crystal lattice atomic structures",
+    "views": 5135893,
+    "multiple": 3.1,
+    "added": "2026-12-08"
+  },
+  {
+    "hook": "When you zoom into an everyday microchip, you enter a nanoscopic metropolis.",
+    "type": "Myth",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "Microchip transistor structures",
+    "views": 613637,
+    "multiple": 3.1,
+    "added": "2026-12-08"
   }
 ]

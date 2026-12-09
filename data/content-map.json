@@ -167,8 +167,9 @@
   },
   {
     "topic": "Why microwave doors have a metal mesh screen",
-    "status": "today",
-    "added": "2026-12-05"
+    "status": "made",
+    "added": "2026-12-05",
+    "episode": "e06"
   },
   {
     "topic": "Human strength versus machine",
@@ -349,5 +350,84 @@
     "status": "proven",
     "proof": "Zooming Into a CPU (It's Incredible) (3.1x)",
     "added": "2026-12-08"
+  },
+  {
+    "topic": "human strength versus high-speed machine",
+    "status": "proven",
+    "proof": "Tennis Ball Cannon vs Human Strength (11.8x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "tracking down missing aircraft",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (7x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "console gaming performance and price",
+    "status": "proven",
+    "proof": "GTA 6 on PS5 Pro vs Xbox Series S (7x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "how microchips are printed",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "evolution of video cables",
+    "status": "proven",
+    "proof": "Display Ports Explained (5.4x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "dangerous public machinery accidents",
+    "status": "proven",
+    "proof": "The Most Dangerous Escalator In Europe (5.2x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "exploiting software security flaws",
+    "status": "proven",
+    "proof": "We Took $10,000 From @mkbhd's Locked iPhone (4.4x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "extreme surface flatness precision",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "revealing atomic crystal structures",
+    "status": "proven",
+    "proof": "What is edge dislocation? (3.1x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "nanoscopic view of computer processors",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.1x)",
+    "added": "2026-12-09"
+  },
+  {
+    "topic": "Tennis Ball Cannon vs Human Strength (remake)",
+    "status": "remix",
+    "proof": "our e01 did 3x",
+    "hooks": [
+      {
+        "hook": "I challenged a 100 mile per hour tennis cannon with my absolute hardest baseball pitch, and the result completely humiliated me.",
+        "type": "Story"
+      },
+      {
+        "hook": "Most people think a trained human athlete can easily out-throw a basic tennis machine, but they are completely wrong.",
+        "type": "Myth"
+      },
+      {
+        "hook": "Can a professional baseball pitcher throw faster than a machine built for high school tennis practice?",
+        "type": "Question"
+      }
+    ]
   }
 ]

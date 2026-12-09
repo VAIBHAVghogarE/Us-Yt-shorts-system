@@ -466,5 +466,116 @@
     "views": 613637,
     "multiple": 3.1,
     "added": "2026-12-08"
+  },
+  {
+    "hook": "We pitted human reaction time against a cannon firing objects at lethal speeds.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "human strength versus high-speed machine",
+    "views": 86204005,
+    "multiple": 11.8,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "I spent a year tracking down a missing historical object using only public clues.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "tracking down missing aircraft",
+    "views": 51121076,
+    "multiple": 7,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "Everyone knows the flagship console wins, but does the huge price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "GTA 6 on PS5 Pro vs Xbox Series S",
+    "topic": "console gaming performance and price",
+    "views": 2521693,
+    "multiple": 7,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "This tiny computer processor is actually manufactured by printing pure light onto solid silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "how microchips are printed",
+    "views": 1108309,
+    "multiple": 5.6,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "Cables have changed completely over the years, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "evolution of video cables",
+    "views": 1954205,
+    "multiple": 5.4,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "This looks like an ordinary escalator, but it is actually a terrifying death trap.",
+    "type": "Shock-number",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "dangerous public machinery accidents",
+    "views": 8540139,
+    "multiple": 5.2,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "We found a secret software flaw and successfully stole ten thousand dollars from a locked phone.",
+    "type": "Story",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "exploiting software security flaws",
+    "views": 7250271,
+    "multiple": 4.4,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "This glass mirror is so impossibly flat that continents would look like speed bumps on it.",
+    "type": "Personal-claim",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "extreme surface flatness precision",
+    "views": 787356,
+    "multiple": 4,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to reveal the hidden atomic structure inside solid metals.",
+    "type": "Story",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "revealing atomic crystal structures",
+    "views": 5147061,
+    "multiple": 3.1,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "When you zoom into an everyday microchip, you enter a secret nanoscopic city of transistors.",
+    "type": "Myth",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "nanoscopic view of computer processors",
+    "views": 617141,
+    "multiple": 3.1,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "I challenged a 100 mile per hour tennis cannon with my absolute hardest baseball pitch, and the result completely humiliated me.",
+    "type": "Story",
+    "sourceTitle": "OUR HIT: Can you throw faster than a tennis cannon?",
+    "multiple": 3,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "Most people think a trained human athlete can easily out-throw a basic tennis machine, but they are completely wrong.",
+    "type": "Myth",
+    "sourceTitle": "OUR HIT: Can you throw faster than a tennis cannon?",
+    "multiple": 3,
+    "added": "2026-12-09"
+  },
+  {
+    "hook": "Can a professional baseball pitcher throw faster than a machine built for high school tennis practice?",
+    "type": "Question",
+    "sourceTitle": "OUR HIT: Can you throw faster than a tennis cannon?",
+    "multiple": 3,
+    "added": "2026-12-09"
   }
 ]

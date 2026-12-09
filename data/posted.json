@@ -8,7 +8,18 @@
     "style": "box-world",
     "youtubeId": "w9dAeGZa6qo",
     "postAt": "2026-12-05T16:00:00.000Z",
-    "pinnedComment": "What is the fastest you have ever thrown a baseball or tennis ball?"
+    "pinnedComment": "What is the fastest you have ever thrown a baseball or tennis ball?",
+    "stats": {
+      "views": 3,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 24.93
+    },
+    "multiple": 3,
+    "checked": "2026-12-09T11:48:59.509Z",
+    "result": "hit"
   },
   {
     "episode": "e03",
@@ -42,5 +53,16 @@
     "youtubeId": "c7Xa1v0s--A",
     "postAt": "2026-12-08T16:00:00.000Z",
     "pinnedComment": "What were you looking for the last time this happened to you?"
+  },
+  {
+    "episode": "e06",
+    "title": "Why do microwave doors have holes?",
+    "topic": "Why microwave doors have a metal mesh screen",
+    "hook": "We pitted human reaction time against a cannon firing objects at lethal speeds, and lost. Why does the screen on your microwave stop invisible death rays?",
+    "hookType": "Challenge",
+    "style": "box-world",
+    "youtubeId": "4OCmPkOMBh0",
+    "postAt": "2026-12-09T16:00:00.000Z",
+    "pinnedComment": "Did you already know why the holes are there, or did this just blow your mind?"
   }
 ]

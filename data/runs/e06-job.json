@@ -1,0 +1,40 @@
+{
+  "episode": "e06",
+  "slug": "microwave-door-mesh",
+  "title": "Why do microwave doors have a metal mesh screen?",
+  "lines": [
+    "We pitted human reaction time against a cannon firing objects at lethal speeds, and lost. Why does the screen on your microwave stop invisible death rays?",
+    "You press start, a high-voltage tube hums, and a storm of invisible radiation cooks your burrito in seconds.",
+    "Without that glass door, those invisible waves would cook your eyeballs too.",
+    "So you assume the screen is just a solid shield blocking the energy.",
+    "Nope.",
+    "The screen is actually full of tiny holes.",
+    "Microwaves inside the box are giants, measuring about twelve centimeters wide.",
+    "Those holes are only a millimeter across.",
+    "Because the wave is too fat to squeeze through the gap, it bounces right off.",
+    "But here's the part everybody gets wrong.",
+    "Visible light has tiny wavelengths.",
+    "So light slips right through those same tiny holes, letting you watch your food spin.",
+    "That exact trick is why cell phone signals pass through your window but get blocked by metal elevators, which is why..."
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

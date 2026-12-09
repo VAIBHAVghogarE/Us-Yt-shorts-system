@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-09",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "5:16:40 PM research: Zack D. Films: 30 videos, normal 4,441,481 views",
+    "5:16:41 PM research: Veritasium: 22 videos, normal 1,644,581 views",
+    "5:16:41 PM research: Mark Rober: 24 videos, normal 7,333,976 views",
+    "5:16:42 PM research: Branch Education: 17 videos, normal 198,720 views",
+    "5:16:42 PM research: Fireship: 0 videos, normal 1 views",
+    "5:16:42 PM research: Linus Tech Tips: 15 videos, normal 359,930 views",
+    "5:16:43 PM research: Marques Brownlee: 6 videos, normal 7,563,396 views",
+    "5:16:43 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "5:16:43 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "5:16:43 PM research: 10 outliers:\"Tennis Ball Cannon vs Human Strength\" 11.8x, \"I Discovered a Lost Plane\" 7x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 7x, \"How GPUs Are Printed With Light\" 5.6x",
+    "5:16:45 PM hooks: +10 hooks in the bank (62 total)",
+    "5:16:46 PM strategy: \"Why microwave doors have a metal mesh screen\" because It answers a common everyday object mystery with a surprising physics concept that viewers can test or verify visually in their own homes.",
+    "5:16:48 PM script: \"Why do microwave doors have a metal mesh screen?\", 13 lines, 161 words (hook type Challenge)",
+    "5:16:50 PM factcheck: passed (2 sources)",
+    "5:16:50 PM style: box-world",
+    "5:16:53 PM props: 7 planned by LLM— microwave, burrito, eyeballs, screen, box, light",
+    "5:16:53 PM video: rendering e06 (engine v3, auto-props)...",
+    "5:18:51 PM video: e06 ready (31.6 MB, props: time, screen, door, screen, Microwaves, light, phone, elevators)",
+    "5:18:51 PM framecheck: passed — 720x1280, 55.8s, audio aac, cover ready, 0 preview frames",
+    "5:18:52 PM cover+caption: \"Why do microwave doors have holes?\" (cover: attached)",
+    "5:18:52 PM approval: skipped (direct schedule mode)",
+    "5:18:58 PM publish: youtube.com/shorts/4OCmPkOMBh0 scheduled for 9/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86204005,
+      "likes": 1302658,
+      "comments": 1411,
+      "channel": "Mark Rober",
+      "multiple": 11.8
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 51121076,
+      "likes": 367778,
+      "comments": 751,
+      "channel": "Mark Rober",
+      "multiple": 7
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2521693,
+      "likes": 41639,
+      "comments": 1156,
+      "channel": "Linus Tech Tips",
+      "multiple": 7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1108309,
+      "likes": 38550,
+      "comments": 570,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 1954205,
+      "likes": 49694,
+      "comments": 635,
+      "channel": "Linus Tech Tips",
+      "multiple": 5.4
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8540139,
+      "likes": 233703,
+      "comments": 1681,
+      "channel": "Veritasium",
+      "multiple": 5.2
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7250271,
+      "likes": 167506,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.4
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 787356,
+      "likes": 23919,
+      "comments": 336,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5147061,
+      "likes": 139192,
+      "comments": 878,
+      "channel": "Veritasium",
+      "multiple": 3.1
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 617141,
+      "likes": 19469,
+      "comments": 282,
+      "channel": "Branch Education",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Why microwave doors have a metal mesh screen",
+    "angle": "Explain the physics behind how the tiny holes in the glass door trap deadly microwave radiation while letting visible light escape.",
+    "twist": "Most people think the screen blocks the waves like a physical solid wall, but the holes are actually specifically sized because the wavelength of the radiation is too large to fit through them.",
+    "why": "It answers a common everyday object mystery with a surprising physics concept that viewers can test or verify visually in their own homes."
+  },
+  "script": {
+    "slug": "microwave-door-mesh",
+    "title": "Why do microwave doors have a metal mesh screen?",
+    "lines": [
+      "We pitted human reaction time against a cannon firing objects at lethal speeds, and lost. Why does the screen on your microwave stop invisible death rays?",
+      "You press start, a high-voltage tube hums, and a storm of invisible radiation cooks your burrito in seconds.",
+      "Without that glass door, those invisible waves would cook your eyeballs too.",
+      "So you assume the screen is just a solid shield blocking the energy.",
+      "Nope.",
+      "The screen is actually full of tiny holes.",
+      "Microwaves inside the box are giants, measuring about twelve centimeters wide.",
+      "Those holes are only a millimeter across.",
+      "Because the wave is too fat to squeeze through the gap, it bounces right off.",
+      "But here's the part everybody gets wrong.",
+      "Visible light has tiny wavelengths.",
+      "So light slips right through those same tiny holes, letting you watch your food spin.",
+      "That exact trick is why cell phone signals pass through your window but get blocked by metal elevators, which is why..."
+    ],
+    "hook": "We pitted human reaction time against a cannon firing objects at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "FCC OET Bulletin 56",
+      "FDA Microwave Oven Radiation"
+    ]
+  },
+  "style": {
+    "name": "box-world",
+    "flags": {}
+  },
+  "propPlan": {
+    "hash": "b20ac8bc86cc",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "microwave",
+        "label": "Microwave",
+        "emphasis": "hero",
+        "key": "microwave",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "burrito",
+        "label": "Burrito",
+        "emphasis": "normal",
+        "key": "",
+        "line": 1,
+        "side": "right"
+      },
+      {
+        "word": "eyeballs",
+        "label": "Eyeballs",
+        "emphasis": "normal",
+        "key": "eye",
+        "line": 2,
+        "side": "left"
+      },
+      {
+        "word": "screen",
+        "label": "Screen",
+        "emphasis": "normal",
+        "key": "",
+        "line": 5,
+        "side": "right"
+      },
+      {
+        "word": "box",
+        "label": "Box",
+        "emphasis": "normal",
+        "key": "",
+        "line": 6,
+        "side": "left"
+      },
+      {
+        "word": "light",
+        "label": "Light",
+        "emphasis": "normal",
+        "key": "bulb",
+        "line": 10,
+        "side": "right"
+      },
+      {
+        "word": "phone",
+        "label": "Phone",
+        "emphasis": "normal",
+        "key": "phone",
+        "line": 12,
+        "side": "left"
+      }
+    ]
+  },
+  "episode": "e06",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e06-microwave-door-mesh.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e06-cover.jpg",
+  "render": {
+    "episode": "e06",
+    "slug": "microwave-door-mesh",
+    "title": "Why do microwave doors have a metal mesh screen?",
+    "duration": 55.8,
+    "frames": 1674,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "sunset",
+    "mood": "curious",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e06-microwave-door-mesh.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e06-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e06-microwave-door-mesh.srt",
+    "previews": [],
+    "captions": 44,
+    "props": [
+      {
+        "key": "clock",
+        "word": "time",
+        "at": 1.37
+      },
+      {
+        "key": "phone",
+        "word": "screen",
+        "at": 6.02
+      },
+      {
+        "key": "door",
+        "word": "door",
+        "at": 16.58
+      },
+      {
+        "key": "phone",
+        "word": "screen",
+        "at": 21.08
+      },
+      {
+        "key": "microwave",
+        "word": "Microwaves",
+        "at": 27.04
+      },
+      {
+        "key": "bulb",
+        "word": "light",
+        "at": 41.7
+      },
+      {
+        "key": "phone",
+        "word": "phone",
+        "at": 50.19
+      },
+      {
+        "key": "emoji:🏢",
+        "word": "elevators",
+        "at": 53.98
+      }
+    ],
+    "words": 159
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e06-microwave-door-mesh.srt",
+  "propsUsed": [
+    "time",
+    "screen",
+    "door",
+    "screen",
+    "Microwaves",
+    "light",
+    "phone",
+    "elevators"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why do microwave doors have holes?",
+    "description": "You think the screen blocks the radiation, but the physics is way weirder. #shorts #science #physics #facts",
+    "tags": [
+      "how microwaves work",
+      "microwave door screen",
+      "physics facts",
+      "science shorts",
+      "invisible radiation",
+      "wavelengths explained",
+      "everyday physics",
+      "curiosity",
+      "stem"
+    ],
+    "coverLine": 5,
+    "pinnedComment": "Did you already know why the holes are there, or did this just blow your mind?"
+  },
+  "approved": true,
+  "youtubeId": "4OCmPkOMBh0"
+}

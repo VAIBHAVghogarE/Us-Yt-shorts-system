@@ -577,5 +577,41 @@
     "sourceTitle": "OUR HIT: Can you throw faster than a tennis cannon?",
     "multiple": 3,
     "added": "2026-12-09"
+  },
+  {
+    "hook": "We pitted human grip strength against a mechanical clamp exerting crushing pressure.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "human strength versus machine",
+    "views": 86217870,
+    "multiple": 12.5,
+    "added": "2026-12-10"
+  },
+  {
+    "hook": "I spent months hunting for a missing shipwreck using only historical maritime records.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "tracking lost historical objects",
+    "views": 51405609,
+    "multiple": 7.5,
+    "added": "2026-12-10"
+  },
+  {
+    "hook": "Everyone expects the custom prosthetic beak to fail, but the bird adapted instantly.",
+    "type": "Story",
+    "sourceTitle": "Hornbill Gets A Custom 3D-Printed Casque 😮",
+    "topic": "animal custom 3d prosthetics",
+    "views": 12961146,
+    "multiple": 3.5,
+    "added": "2026-12-10"
+  },
+  {
+    "hook": "This robotic arm can mimic any human motion with terrifying precision.",
+    "type": "Myth",
+    "sourceTitle": "The Wildest Camera Robot",
+    "topic": "advanced camera robotics precision",
+    "views": 9088532,
+    "multiple": 3.2,
+    "added": "2026-12-10"
   }
 ]

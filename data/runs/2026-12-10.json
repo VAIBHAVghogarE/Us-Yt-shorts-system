@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-10",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck"
+  ],
+  "log": [
+    "8:10:08 PM research: Zack D. Films: 30 videos, normal 3,685,232 views",
+    "8:10:08 PM research: Veritasium: 22 videos, normal 1,488,044 views",
+    "8:10:08 PM research: Mark Rober: 25 videos, normal 6,879,182 views",
+    "8:10:09 PM research: Branch Education: 17 videos, normal 198,816 views",
+    "8:10:09 PM research: Fireship: 0 videos, normal 1 views",
+    "8:10:09 PM research: Linus Tech Tips: 14 videos, normal 429,218 views",
+    "8:10:10 PM research: Marques Brownlee: 7 videos, normal 2,863,980 views",
+    "8:10:10 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "8:10:10 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "8:10:10 PM research: 12 outliers:\"Tennis Ball Cannon vs Human Strength\" 12.5x, \"I Discovered a Lost Plane\" 7.5x, \"GTA 6 on PS5 Pro vs Xbox Series S\" 5.9x, \"The Most Dangerous Escalator In Europe\" 5.8x",
+    "8:10:22 PM hooks: +4 hooks in the bank (69 total)",
+    "8:10:23 PM strategy: \"Animal Custom 3D Prosthetics\" because It combines high-tech engineering with emotional wildlife rescue, a proven outlier format that appeals strongly to curious viewers 16-35.",
+    "8:10:27 PM script: \"How do engineers 3D-print titanium prosthetics for injured wild animals?\", 14 lines, 222 words (hook type Challenge)",
+    "8:10:34 PM factcheck: 1 claim(s) flagged: Wild animal rejection of peers with prosthetics is typically due to behavioral changes, unfamiliar scents, or impaired movement rather than family groups rejecting them specifically over a slight weight distribution calculation on a prosthesis.",
+    "8:10:38 PM script: \"How do engineers build 3D-printed titanium prosthetics for injured wild animals?\", 14 lines, 225 words (hook type Challenge)",
+    "8:10:44 PM factcheck: passed (0 sources)",
+    "8:10:44 PM style: box-world neon",
+    "8:10:48 PM props: 8 planned by LLM— scanner, eagle, scanner, software, laser, pores",
+    "8:10:48 PM video: rendering e07 (engine v3, auto-props)...",
+    "8:15:38 PM video: e07 ready (42.3 MB, props: scanner, scanner, software, bone, bone, socket)",
+    "8:15:38 PM framecheck: passed — 720x1280, 76.8s, audio aac, cover ready, 0 preview frames",
+    "8:15:38 PM cover FAILED: fetch failed"
+  ],
+  "current": null,
+  "failed": "cover",
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86217870,
+      "likes": 1302254,
+      "comments": 1406,
+      "channel": "Mark Rober",
+      "multiple": 12.5
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 51405609,
+      "likes": 368835,
+      "comments": 751,
+      "channel": "Mark Rober",
+      "multiple": 7.5
+    },
+    {
+      "id": "YM1f69J8MYM",
+      "title": "GTA 6 on PS5 Pro vs Xbox Series S",
+      "description": "Its obvious which console will win, the bigger question is does the price difference justify the enhanced experience?",
+      "published": "2026-11-21T07:06:36Z",
+      "seconds": 30,
+      "views": 2526569,
+      "likes": 41702,
+      "comments": 1155,
+      "channel": "Linus Tech Tips",
+      "multiple": 5.9
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8565206,
+      "likes": 234429,
+      "comments": 1686,
+      "channel": "Veritasium",
+      "multiple": 5.8
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1109010,
+      "likes": 38564,
+      "comments": 570,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7252287,
+      "likes": 167532,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2064869,
+      "likes": 52345,
+      "comments": 651,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.8
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 787612,
+      "likes": 23923,
+      "comments": 336,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "PBNaDVsJzbI",
+      "title": "Hornbill Gets A Custom 3D-Printed Casque 😮",
+      "description": "",
+      "published": "2026-12-04T15:30:05Z",
+      "seconds": 30,
+      "views": 12961146,
+      "likes": 356437,
+      "comments": 1742,
+      "channel": "Zack D. Films",
+      "multiple": 3.5
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5162941,
+      "likes": 139461,
+      "comments": 878,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "v-_d2e7x4KA",
+      "title": "The Wildest Camera Robot",
+      "description": "It can do flips, etc",
+      "published": "2026-08-25T23:23:55Z",
+      "seconds": 83,
+      "views": 9088532,
+      "likes": 309002,
+      "comments": 5166,
+      "channel": "Marques Brownlee",
+      "multiple": 3.2
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 620400,
+      "likes": 19525,
+      "comments": 282,
+      "channel": "Branch Education",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Animal Custom 3D Prosthetics",
+    "angle": "How engineers scan and build lightweight 3D-printed titanium prosthetics for injured wild animals like birds and sea turtles.",
+    "twist": "Most people think prosthetics are just scaled-down human limbs, but animal replacements must mimic complex biological growth patterns and weight distribution so the animal is not rejected by its own species.",
+    "why": "It combines high-tech engineering with emotional wildlife rescue, a proven outlier format that appeals strongly to curious viewers 16-35."
+  },
+  "script": {
+    "slug": "animal-3d-prosthetics",
+    "title": "How do engineers build 3D-printed titanium prosthetics for injured wild animals?",
+    "lines": [
+      "We tested a scanner that builds custom titanium limbs for wild animals, and the results are wild.",
+      "Imagine a sea turtle missing a flipper or an eagle with a shattered beak trying to survive in the wild.",
+      "A standard human artificial limb is way too heavy and completely rigid for an animal to handle.",
+      "So engineers start by using a handheld laser scanner to map the exact millimeter of the injury.",
+      "Special software then generates a digital mesh that mimics the animal's natural bone density.",
+      "Next, a high-powered laser melts layers of titanium powder into a feather-light lattice structure.",
+      "Tiny microscopic pores are blasted into the metal so living bone and tissue can actually grow inside it.",
+      "Then, a custom silicone socket is fitted to cushion the joint against constant friction and impact.",
+      "But here's the part everybody gets wrong.",
+      "Most people think you just scale down a human arm or leg and slap it on.",
+      "In reality, researchers found the prosthesis must match the exact biological growth patterns of that species.",
+      "If the weight distribution is even slightly off, the animal may struggle to adapt or move naturally in the wild.",
+      "That is why these titanium parts are engineered to flex, breathe, and act just like the real thing.",
+      "Giving injured wildlife a second chance at life because we tested"
+    ],
+    "hook": "We pitted human strength against a machine that fires tennis balls at extreme speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": []
+  },
+  "style": {
+    "name": "box-world neon",
+    "flags": {
+      "neon": true
+    }
+  },
+  "propPlan": {
+    "hash": "54fb290fb036",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "scanner",
+        "label": "Scanner",
+        "key": "camera",
+        "line": 0,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "eagle",
+        "label": "Eagle",
+        "emoji": "🦅",
+        "line": 1,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "scanner",
+        "label": "Laser Scan",
+        "key": "camera",
+        "line": 3,
+        "nth": 2,
+        "side": "left"
+      },
+      {
+        "word": "software",
+        "label": "3D Software",
+        "key": "laptop",
+        "line": 4,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "laser",
+        "label": "Laser Melt",
+        "key": "chip",
+        "line": 5,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "pores",
+        "label": "Bone Growth",
+        "key": "tooth",
+        "line": 6,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "socket",
+        "label": "Socket",
+        "key": "gear",
+        "line": 7,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "growth",
+        "label": "Bio Growth",
+        "key": "brain",
+        "line": 10,
+        "nth": 1,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e07",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e07-animal-3d-prosthetics.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e07-cover.jpg",
+  "render": {
+    "episode": "e07",
+    "slug": "animal-3d-prosthetics",
+    "title": "How do engineers build 3D-printed titanium prosthetics for injured wild animals?",
+    "duration": 76.752,
+    "frames": 2303,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "inspiring",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e07-animal-3d-prosthetics.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e07-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e07-animal-3d-prosthetics.srt",
+    "previews": [],
+    "captions": 62,
+    "props": [
+      {
+        "key": "barcode",
+        "word": "scanner",
+        "at": 0.66
+      },
+      {
+        "key": "barcode",
+        "word": "scanner",
+        "at": 20.35
+      },
+      {
+        "key": "emoji:💻",
+        "word": "software",
+        "at": 23.83
+      },
+      {
+        "key": "emoji:🦴",
+        "word": "bone",
+        "at": 28.03
+      },
+      {
+        "key": "emoji:🦴",
+        "word": "bone",
+        "at": 38.07
+      },
+      {
+        "key": "plug",
+        "word": "socket",
+        "at": 42.16
+      }
+    ],
+    "words": 221
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e07-animal-3d-prosthetics.srt",
+  "propsUsed": [
+    "scanner",
+    "scanner",
+    "software",
+    "bone",
+    "bone",
+    "socket"
+  ],
+  "previews": [],
+  "frameChecked": true
+}

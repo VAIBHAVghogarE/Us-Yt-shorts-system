@@ -121,5 +121,25 @@
       "So light slips right through those same tiny holes, letting you watch your food spin.",
       "That exact trick is why cell phone signals pass through your window but get blocked by metal elevators, which is why..."
     ]
+  },
+  "e07": {
+    "slug": "animal-3d-prosthetics",
+    "title": "How do engineers build 3D-printed titanium prosthetics for injured wild animals?",
+    "lines": [
+      "We tested a scanner that builds custom titanium limbs for wild animals, and the results are wild.",
+      "Imagine a sea turtle missing a flipper or an eagle with a shattered beak trying to survive in the wild.",
+      "A standard human artificial limb is way too heavy and completely rigid for an animal to handle.",
+      "So engineers start by using a handheld laser scanner to map the exact millimeter of the injury.",
+      "Special software then generates a digital mesh that mimics the animal's natural bone density.",
+      "Next, a high-powered laser melts layers of titanium powder into a feather-light lattice structure.",
+      "Tiny microscopic pores are blasted into the metal so living bone and tissue can actually grow inside it.",
+      "Then, a custom silicone socket is fitted to cushion the joint against constant friction and impact.",
+      "But here's the part everybody gets wrong.",
+      "Most people think you just scale down a human arm or leg and slap it on.",
+      "In reality, researchers found the prosthesis must match the exact biological growth patterns of that species.",
+      "If the weight distribution is even slightly off, the animal may struggle to adapt or move naturally in the wild.",
+      "That is why these titanium parts are engineered to flex, breathe, and act just like the real thing.",
+      "Giving injured wildlife a second chance at life because we tested"
+    ]
   }
 }

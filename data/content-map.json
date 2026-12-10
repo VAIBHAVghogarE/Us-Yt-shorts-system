@@ -429,5 +429,23 @@
         "type": "Question"
       }
     ]
+  },
+  {
+    "topic": "tracking lost historical objects",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (7.5x)",
+    "added": "2026-12-10"
+  },
+  {
+    "topic": "animal custom 3d prosthetics",
+    "status": "today",
+    "proof": "Hornbill Gets A Custom 3D-Printed Casque 😮 (3.5x)",
+    "added": "2026-12-10"
+  },
+  {
+    "topic": "advanced camera robotics precision",
+    "status": "proven",
+    "proof": "The Wildest Camera Robot (3.2x)",
+    "added": "2026-12-10"
   }
 ]

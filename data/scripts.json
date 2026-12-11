@@ -141,5 +141,25 @@
       "That is why these titanium parts are engineered to flex, breathe, and act just like the real thing.",
       "Giving injured wildlife a second chance at life because we tested"
     ]
+  },
+  "e08": {
+    "slug": "skyscraper-sway-pendulum",
+    "title": "How To Keep a Skyscraper From Falling Over",
+    "lines": [
+      "We pitted a thousand-foot skyscraper against hurricane winds, and instead of staying rigid...",
+      "...it bends. Imagine standing on the [seventy fifth|75th] floor as your whole office tilts outward.",
+      "Your coffee cup slides across the desk. The walls groan. It feels like the end.",
+      "Yet engineers designed it to sway feet in either direction.",
+      "If it tried to fight the wind, the steel would snap.",
+      "So they built a secret weapon inside the roof.",
+      "A massive eight-hundred-ton steel ball hangs from heavy cables.",
+      "It acts like a giant swinging pendulum.",
+      "When the tower pushes left, the ball swings right.",
+      "But here's the part everybody gets wrong.",
+      "It is not just dead weight swinging randomly.",
+      "Computer-controlled hydraulic rams push the mass against the motion.",
+      "It dampens the shaking before you even notice.",
+      "Physics cancels out physics, keeping you safe inside the storm, which is why..."
+    ]
   }
 }

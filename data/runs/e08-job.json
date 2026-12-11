@@ -1,0 +1,41 @@
+{
+  "episode": "e08",
+  "slug": "skyscraper-sway-pendulum",
+  "title": "How To Keep a Skyscraper From Falling Over",
+  "lines": [
+    "We pitted a thousand-foot skyscraper against hurricane winds, and instead of staying rigid...",
+    "...it bends. Imagine standing on the [seventy fifth|75th] floor as your whole office tilts outward.",
+    "Your coffee cup slides across the desk. The walls groan. It feels like the end.",
+    "Yet engineers designed it to sway feet in either direction.",
+    "If it tried to fight the wind, the steel would snap.",
+    "So they built a secret weapon inside the roof.",
+    "A massive eight-hundred-ton steel ball hangs from heavy cables.",
+    "It acts like a giant swinging pendulum.",
+    "When the tower pushes left, the ball swings right.",
+    "But here's the part everybody gets wrong.",
+    "It is not just dead weight swinging randomly.",
+    "Computer-controlled hydraulic rams push the mass against the motion.",
+    "It dampens the shaking before you even notice.",
+    "Physics cancels out physics, keeping you safe inside the storm, which is why..."
+  ],
+  "style": "box-world neon",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

@@ -613,5 +613,32 @@
     "views": 9088532,
     "multiple": 3.2,
     "added": "2026-12-10"
+  },
+  {
+    "hook": "This ordinary children's toy hides a terrifyingly brilliant physics trick inside.",
+    "type": "Myth",
+    "sourceTitle": "The Insane Science Hidden in These Toys",
+    "topic": "hidden physics in toys",
+    "views": 18375019,
+    "multiple": 3.6,
+    "added": "2026-12-11"
+  },
+  {
+    "hook": "This stray dog got custom titanium legs, and the way it runs now is unbelievable.",
+    "type": "Story",
+    "sourceTitle": "Rescued Dog Gets New Front Legs 😥",
+    "topic": "animal prosthetic legs",
+    "views": 10530160,
+    "multiple": 3.2,
+    "added": "2026-12-11"
+  },
+  {
+    "hook": "This hyper-advanced camera robot can move faster than the human eye can track.",
+    "type": "Shock-number",
+    "sourceTitle": "The Wildest Camera Robot",
+    "topic": "advanced camera robotics",
+    "views": 9092137,
+    "multiple": 3.2,
+    "added": "2026-12-11"
   }
 ]

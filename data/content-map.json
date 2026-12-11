@@ -447,5 +447,29 @@
     "status": "proven",
     "proof": "The Wildest Camera Robot (3.2x)",
     "added": "2026-12-10"
+  },
+  {
+    "topic": "hidden physics in toys",
+    "status": "proven",
+    "proof": "The Insane Science Hidden in These Toys (3.6x)",
+    "added": "2026-12-11"
+  },
+  {
+    "topic": "animal prosthetic legs",
+    "status": "proven",
+    "proof": "Rescued Dog Gets New Front Legs 😥 (3.2x)",
+    "added": "2026-12-11"
+  },
+  {
+    "topic": "advanced camera robotics",
+    "status": "proven",
+    "proof": "The Wildest Camera Robot (3.2x)",
+    "added": "2026-12-11"
+  },
+  {
+    "topic": "How To Keep a Skyscraper From Falling Over",
+    "status": "made",
+    "added": "2026-12-11",
+    "episode": "e08"
   }
 ]

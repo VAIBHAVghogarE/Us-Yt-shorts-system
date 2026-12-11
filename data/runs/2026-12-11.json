@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-11",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "9:05:07 PM research: Zack D. Films: 30 videos, normal 3,332,430 views",
+    "9:05:07 PM research: Veritasium: 22 videos, normal 1,488,864 views",
+    "9:05:07 PM research: Mark Rober: 25 videos, normal 5,128,193 views",
+    "9:05:08 PM research: Branch Education: 17 videos, normal 198,916 views",
+    "9:05:08 PM research: Fireship: 0 videos, normal 1 views",
+    "9:05:08 PM research: Linus Tech Tips: 13 videos, normal 431,835 views",
+    "9:05:09 PM research: Marques Brownlee: 7 videos, normal 2,872,352 views",
+    "9:05:09 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "9:05:09 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "9:05:09 PM research: 12 outliers:\"Tennis Ball Cannon vs Human Strength\" 16.8x, \"I Discovered a Lost Plane\" 10x, \"The Most Dangerous Escalator In Europe\" 5.8x, \"How GPUs Are Printed With Light\" 5.6x",
+    "9:05:23 PM hooks: +3 hooks in the bank (72 total)",
+    "9:05:27 PM strategy: \"How To Keep a Skyscraper From Falling Over\" because It's a proven outlier topic from competitors that perfectly fits our niche of explaining everyday architectural and structural mysteries simply, appealing to curious viewers who want to know how giant things actually work.",
+    "9:05:29 PM script: \"How To Keep a Skyscraper From Falling Over\", 14 lines, 148 words (hook type Challenge)",
+    "9:05:32 PM factcheck: passed (2 sources)",
+    "9:05:32 PM style: box-world neon",
+    "9:05:38 PM props: 7 planned by LLM— skyscraper, coffee, steel, ball, tower, rams",
+    "9:05:38 PM video: rendering e08 (engine v3, auto-props)...",
+    "9:07:24 PM video: e08 ready (29.1 MB, props: office, coffee, Physics)",
+    "9:07:24 PM framecheck: passed — 720x1280, 52.2s, audio aac, cover ready, 0 preview frames",
+    "9:07:25 PM cover+caption: \"Why skyscrapers are designed to bend in the wind\" (cover: attached)",
+    "9:07:25 PM approval: skipped (direct schedule mode)",
+    "9:07:30 PM publish: youtube.com/shorts/ZJKHFMqnV08 scheduled for 12/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86227413,
+      "likes": 1301665,
+      "comments": 1406,
+      "channel": "Mark Rober",
+      "multiple": 16.8
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 51517177,
+      "likes": 369093,
+      "comments": 751,
+      "channel": "Mark Rober",
+      "multiple": 10
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8583711,
+      "likes": 234975,
+      "comments": 1691,
+      "channel": "Veritasium",
+      "multiple": 5.8
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1109697,
+      "likes": 38569,
+      "comments": 570,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7253220,
+      "likes": 167536,
+      "comments": 760,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2127184,
+      "likes": 53769,
+      "comments": 667,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.9
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20793494,
+      "likes": 377884,
+      "comments": 1176,
+      "channel": "Mark Rober",
+      "multiple": 4.1
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 787852,
+      "likes": 23927,
+      "comments": 336,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 18375019,
+      "likes": 92734,
+      "comments": 309,
+      "channel": "Mark Rober",
+      "multiple": 3.6
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5179743,
+      "likes": 139725,
+      "comments": 878,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "1iKJElCong0",
+      "title": "Rescued Dog Gets New Front Legs 😥",
+      "description": "",
+      "published": "2026-12-05T20:30:39Z",
+      "seconds": 31,
+      "views": 10530160,
+      "likes": 340328,
+      "comments": 9165,
+      "channel": "Zack D. Films",
+      "multiple": 3.2
+    },
+    {
+      "id": "v-_d2e7x4KA",
+      "title": "The Wildest Camera Robot",
+      "description": "It can do flips, etc",
+      "published": "2026-08-25T23:23:55Z",
+      "seconds": 83,
+      "views": 9092137,
+      "likes": 309061,
+      "comments": 5167,
+      "channel": "Marques Brownlee",
+      "multiple": 3.2
+    }
+  ],
+  "topic": {
+    "topic": "How To Keep a Skyscraper From Falling Over",
+    "angle": "Engineering marvels hidden inside massive urban towers during extreme weather",
+    "twist": "Skyscrapers are intentionally designed to sway significantly in the wind rather than remain completely rigid, using a massive swinging pendulum inside the top floors to counteract motion.",
+    "why": "It's a proven outlier topic from competitors that perfectly fits our niche of explaining everyday architectural and structural mysteries simply, appealing to curious viewers who want to know how giant things actually work."
+  },
+  "script": {
+    "slug": "skyscraper-sway-pendulum",
+    "title": "How To Keep a Skyscraper From Falling Over",
+    "lines": [
+      "We pitted a thousand-foot skyscraper against hurricane winds, and instead of staying rigid...",
+      "...it bends. Imagine standing on the [seventy fifth|75th] floor as your whole office tilts outward.",
+      "Your coffee cup slides across the desk. The walls groan. It feels like the end.",
+      "Yet engineers designed it to sway feet in either direction.",
+      "If it tried to fight the wind, the steel would snap.",
+      "So they built a secret weapon inside the roof.",
+      "A massive eight-hundred-ton steel ball hangs from heavy cables.",
+      "It acts like a giant swinging pendulum.",
+      "When the tower pushes left, the ball swings right.",
+      "But here's the part everybody gets wrong.",
+      "It is not just dead weight swinging randomly.",
+      "Computer-controlled hydraulic rams push the mass against the motion.",
+      "It dampens the shaking before you even notice.",
+      "Physics cancels out physics, keeping you safe inside the storm, which is why..."
+    ],
+    "hook": "We pitted human reaction time against a cannon firing objects at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "Wikipedia: Tuned mass damper",
+      "Civil engineering principles of skyscrapers"
+    ]
+  },
+  "style": {
+    "name": "box-world neon",
+    "flags": {
+      "neon": true
+    }
+  },
+  "propPlan": {
+    "hash": "d537992b2f61",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "skyscraper",
+        "label": "Skyscraper",
+        "emphasis": "hero",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "coffee",
+        "label": "Coffee",
+        "emphasis": "normal",
+        "line": 2,
+        "side": "right"
+      },
+      {
+        "word": "steel",
+        "label": "Steel",
+        "emphasis": "normal",
+        "key": "gear",
+        "line": 4,
+        "side": "left"
+      },
+      {
+        "word": "ball",
+        "label": "Steel Ball",
+        "emphasis": "normal",
+        "key": "magnet",
+        "line": 6,
+        "side": "right"
+      },
+      {
+        "word": "tower",
+        "label": "Tower",
+        "emphasis": "normal",
+        "line": 8,
+        "side": "left"
+      },
+      {
+        "word": "rams",
+        "label": "Hydraulic",
+        "emphasis": "normal",
+        "key": "gear",
+        "line": 11,
+        "side": "right"
+      },
+      {
+        "word": "storm",
+        "label": "Storm",
+        "emphasis": "normal",
+        "key": "cloud",
+        "line": 13,
+        "side": "left"
+      }
+    ]
+  },
+  "episode": "e08",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e08-skyscraper-sway-pendulum.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e08-cover.jpg",
+  "render": {
+    "episode": "e08",
+    "slug": "skyscraper-sway-pendulum",
+    "title": "How To Keep a Skyscraper From Falling Over",
+    "duration": 52.176,
+    "frames": 1566,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "energetic",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e08-skyscraper-sway-pendulum.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e08-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e08-skyscraper-sway-pendulum.srt",
+    "previews": [],
+    "captions": 43,
+    "props": [
+      {
+        "key": "emoji:🏢",
+        "word": "office",
+        "at": 9.02
+      },
+      {
+        "key": "emoji:☕",
+        "word": "coffee",
+        "at": 10.64
+      },
+      {
+        "key": "emoji:⚛️",
+        "word": "Physics",
+        "at": 47.05
+      }
+    ],
+    "words": 141
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e08-skyscraper-sway-pendulum.srt",
+  "propsUsed": [
+    "office",
+    "coffee",
+    "Physics"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why skyscrapers are designed to bend in the wind",
+    "description": "Imagine standing on the 75th floor as your office tilts outward. Here is how engineers keep skyscrapers from snapping in half. #shorts #engineering #architecture #physics",
+    "tags": [
+      "skyscraper engineering",
+      "how skyscrapers sway",
+      "tuned mass damper",
+      "skyscraper wind resistance",
+      "tallest buildings physics",
+      "engineering secrets",
+      "how buildings work",
+      "hurricane proof buildings"
+    ],
+    "coverLine": 6,
+    "pinnedComment": "Would you be able to work in a skyscraper that sways feet in the wind?"
+  },
+  "approved": true,
+  "youtubeId": "ZJKHFMqnV08"
+}

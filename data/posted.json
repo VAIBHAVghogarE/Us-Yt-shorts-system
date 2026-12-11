@@ -30,7 +30,18 @@
     "style": "box-world neon",
     "youtubeId": "Y-GHz4k5R5s",
     "postAt": "2026-12-06T16:00:00.000Z",
-    "pinnedComment": "Have you ever accidentally yanked your cable and ripped the port out, or did the latch actually save you?"
+    "pinnedComment": "Have you ever accidentally yanked your cable and ripped the port out, or did the latch actually save you?",
+    "stats": {
+      "views": 0,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 0
+    },
+    "multiple": 0,
+    "checked": "2026-12-11T15:37:32.509Z",
+    "result": "flop"
   },
   {
     "episode": "e04",
@@ -41,7 +52,18 @@
     "style": "box-world chapters",
     "youtubeId": "BVJCjwp19iw",
     "postAt": "2026-12-07T16:00:00.000Z",
-    "pinnedComment": "Did you know this before, or did you also use it as a mirror?"
+    "pinnedComment": "Did you know this before, or did you also use it as a mirror?",
+    "stats": {
+      "views": 0,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 0
+    },
+    "multiple": 0,
+    "checked": "2026-12-11T15:37:36.127Z",
+    "result": "flop"
   },
   {
     "episode": "e05",
@@ -64,5 +86,16 @@
     "youtubeId": "4OCmPkOMBh0",
     "postAt": "2026-12-09T16:00:00.000Z",
     "pinnedComment": "Did you already know why the holes are there, or did this just blow your mind?"
+  },
+  {
+    "episode": "e08",
+    "title": "Why skyscrapers are designed to bend in the wind",
+    "topic": "How To Keep a Skyscraper From Falling Over",
+    "hook": "We pitted a thousand-foot skyscraper against hurricane winds, and instead of staying rigid...",
+    "hookType": "Challenge",
+    "style": "box-world neon",
+    "youtubeId": "ZJKHFMqnV08",
+    "postAt": "2026-12-12T16:00:00.000Z",
+    "pinnedComment": "Would you be able to work in a skyscraper that sways feet in the wind?"
   }
 ]

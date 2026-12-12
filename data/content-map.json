@@ -471,5 +471,76 @@
     "status": "made",
     "added": "2026-12-11",
     "episode": "e08"
+  },
+  {
+    "topic": "human strength versus tennis cannon",
+    "status": "proven",
+    "proof": "Tennis Ball Cannon vs Human Strength (14.4x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "tracking lost plane with data",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (8.6x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "dangerous escalator mechanics explained",
+    "status": "proven",
+    "proof": "The Most Dangerous Escalator In Europe (5.8x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "gpu manufacturing with light",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "display port cable differences",
+    "status": "proven",
+    "proof": "Display Ports Explained (5.1x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "smartphone security flaw exploit",
+    "status": "proven",
+    "proof": "We Took $10,000 From @mkbhd's Locked iPhone (4.9x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "world flattest mirror surface",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "atomic crystal lattice bubbles",
+    "status": "proven",
+    "proof": "What is edge dislocation? (3.5x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "skyscraper earthquake wind protection",
+    "status": "proven",
+    "proof": "How To Keep a Skyscraper From Falling Over (3.5x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "high speed camera robot",
+    "status": "proven",
+    "proof": "The Wildest Camera Robot (3.2x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "nanoscopic city inside cpu",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.1x)",
+    "added": "2026-12-12"
+  },
+  {
+    "topic": "Why ballpoint pens have a tiny hole in the barrel",
+    "status": "today",
+    "added": "2026-12-12"
   }
 ]

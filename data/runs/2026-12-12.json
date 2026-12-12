@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-12",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck"
+  ],
+  "log": [
+    "8:27:47 PM research: Zack D. Films: 30 videos, normal 3,534,361 views",
+    "8:27:48 PM research: Veritasium: 22 videos, normal 1,489,413 views",
+    "8:27:48 PM research: Mark Rober: 25 videos, normal 5,999,457 views",
+    "8:27:49 PM research: Branch Education: 17 videos, normal 199,015 views",
+    "8:27:49 PM research: Fireship: 0 videos, normal 1 views",
+    "8:27:49 PM research: Linus Tech Tips: 13 videos, normal 433,681 views",
+    "8:27:50 PM research: Marques Brownlee: 7 videos, normal 2,878,682 views",
+    "8:27:50 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "8:27:50 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "8:27:50 PM research: 12 outliers:\"Tennis Ball Cannon vs Human Strength\" 14.4x, \"I Discovered a Lost Plane\" 8.6x, \"The Most Dangerous Escalator In Europe\" 5.8x, \"How GPUs Are Printed With Light\" 5.6x",
+    "8:27:55 PM hooks: +12 hooks in the bank (84 total)",
+    "8:27:56 PM strategy: \"Why ballpoint pens have a tiny hole in the barrel\" because It uses a proven everyday object mystery with a surprising safety twist, perfectly matching our audience's love for hidden design features they interact with daily.",
+    "8:27:58 PM script: \"Why do ballpoint pens have a tiny hole in the barrel?\", 14 lines, 225 words (hook type Challenge)",
+    "8:27:59 PM factcheck: passed (2 sources)",
+    "8:27:59 PM style: box-world chapters",
+    "8:28:00 PM props: 10 planned by LLM— machine, pen, windpipe, lungs, ink, child",
+    "8:28:00 PM video: rendering e09 (engine v3, auto-props)...",
+    "8:32:14 PM video: e09 ready (42.6 MB, props: strength, fires, airflow, time, strength, fires)",
+    "8:32:14 PM framecheck: passed — 720x1280, 77.4s, audio aac, cover ready, 0 preview frames",
+    "8:32:14 PM cover FAILED: fetch failed"
+  ],
+  "current": null,
+  "failed": "cover",
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86242917,
+      "likes": 1301817,
+      "comments": 1404,
+      "channel": "Mark Rober",
+      "multiple": 14.4
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 51713459,
+      "likes": 369875,
+      "comments": 749,
+      "channel": "Mark Rober",
+      "multiple": 8.6
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8604902,
+      "likes": 235628,
+      "comments": 1701,
+      "channel": "Veritasium",
+      "multiple": 5.8
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1110300,
+      "likes": 38578,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2191333,
+      "likes": 55138,
+      "comments": 671,
+      "channel": "Linus Tech Tips",
+      "multiple": 5.1
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7253976,
+      "likes": 167542,
+      "comments": 759,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 788349,
+      "likes": 23943,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5195517,
+      "likes": 139972,
+      "comments": 878,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20806857,
+      "likes": 378014,
+      "comments": 1175,
+      "channel": "Mark Rober",
+      "multiple": 3.5
+    },
+    {
+      "id": "v-_d2e7x4KA",
+      "title": "The Wildest Camera Robot",
+      "description": "It can do flips, etc",
+      "published": "2026-08-25T23:23:55Z",
+      "seconds": 83,
+      "views": 9095327,
+      "likes": 309119,
+      "comments": 5167,
+      "channel": "Marques Brownlee",
+      "multiple": 3.2
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 18733551,
+      "likes": 94077,
+      "comments": 311,
+      "channel": "Mark Rober",
+      "multiple": 3.1
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 626231,
+      "likes": 19628,
+      "comments": 283,
+      "channel": "Branch Education",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Why ballpoint pens have a tiny hole in the barrel",
+    "angle": "Examine the dangerous physics and pressure failures of everyday pocket objects through a direct human risk challenge.",
+    "twist": "Most people think the hole is there to let air in so the ink can flow smoothly, but it is actually a crucial safety vent designed to stop you from suffocating if you accidentally swallow the cap.",
+    "why": "It uses a proven everyday object mystery with a surprising safety twist, perfectly matching our audience's love for hidden design features they interact with daily."
+  },
+  "script": {
+    "slug": "pen-cap-hole",
+    "title": "Why do ballpoint pens have a tiny hole in the barrel?",
+    "lines": [
+      "We pitted human strength against a machine that fires tennis balls at extreme speeds, and you survived. But could your throat survive an accidental swallow?",
+      "Picture this: you are chewing the plastic cap of your pen while deep in thought at your desk.",
+      "Suddenly, a sharp gasp pulls that loose cap straight down your windpipe, trapping it flat against your airway.",
+      "Panicked, your chest heaves, but your lungs are completely sealed off in a vacuum of terror.",
+      "Most people assume the tiny hole drilled in the barrel is just an ink-flow air vent to stop skipping.",
+      "Nope. It is actually a life-saving pressure bypass designed specifically for this nightmare.",
+      "If the cap gets lodged tightly in a child or adult throat, airtight suction normally prevents removal.",
+      "That microscopic side hole allows crucial airflow to squeeze right past the blockage into your lungs.",
+      "Air keeps flowing while you panic, buying precious seconds for emergency help to arrive.",
+      "But here's the part everybody gets wrong.",
+      "Pen makers added this safety vent not for the ink, but because thousands of people choke yearly.",
+      "Without that simple [eigh|A] millimeter hole, a casual nervous habit turns instantly fatal.",
+      "So next time you click that barrel, remember it doubles as an emergency straw, meaning",
+      "We pitted human strength against a machine that fires tennis balls at extreme speeds,"
+    ],
+    "hook": "We pitted human strength against a machine that fires tennis balls at extreme speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "Bic pen cap history and safety standards",
+      "Consumer Product Safety Commission"
+    ]
+  },
+  "style": {
+    "name": "box-world chapters",
+    "flags": {
+      "progress": true,
+      "chapters": true
+    }
+  },
+  "propPlan": {
+    "hash": "cf9ec1fba095",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "machine",
+        "label": "Machine",
+        "emoji": "🤖",
+        "emphasis": "hero",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "pen",
+        "label": "Pen",
+        "emoji": "🖊️",
+        "emphasis": "normal",
+        "line": 1,
+        "side": "right"
+      },
+      {
+        "word": "windpipe",
+        "label": "Windpipe",
+        "emoji": "🫁",
+        "emphasis": "normal",
+        "line": 2,
+        "side": "left"
+      },
+      {
+        "word": "lungs",
+        "label": "Lungs",
+        "emoji": "🫁",
+        "emphasis": "normal",
+        "line": 3,
+        "side": "right"
+      },
+      {
+        "word": "ink",
+        "label": "Ink",
+        "emoji": "🖋️",
+        "emphasis": "normal",
+        "line": 4,
+        "side": "left"
+      },
+      {
+        "word": "child",
+        "label": "Child",
+        "emoji": "👶",
+        "emphasis": "normal",
+        "line": 6,
+        "side": "right"
+      },
+      {
+        "word": "airflow",
+        "label": "Airflow",
+        "emoji": "💨",
+        "emphasis": "normal",
+        "line": 7,
+        "side": "left"
+      },
+      {
+        "word": "emergency",
+        "label": "Emergency",
+        "emoji": "🚨",
+        "emphasis": "normal",
+        "line": 8,
+        "side": "right"
+      },
+      {
+        "word": "choke",
+        "label": "Choke",
+        "emoji": "⚠️",
+        "emphasis": "normal",
+        "line": 10,
+        "side": "left"
+      },
+      {
+        "word": "straw",
+        "label": "Straw",
+        "emoji": "🥤",
+        "emphasis": "normal",
+        "line": 12,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e09",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e09-pen-cap-hole.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e09-cover.jpg",
+  "render": {
+    "episode": "e09",
+    "slug": "pen-cap-hole",
+    "title": "Why do ballpoint pens have a tiny hole in the barrel?",
+    "duration": 77.376,
+    "frames": 2322,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "tech",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e09-pen-cap-hole.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e09-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e09-pen-cap-hole.srt",
+    "previews": [],
+    "captions": 65,
+    "props": [
+      {
+        "key": "emoji:💪",
+        "word": "strength",
+        "at": 0.84
+      },
+      {
+        "key": "emoji:🔥",
+        "word": "fires",
+        "at": 2.67
+      },
+      {
+        "key": "fan",
+        "word": "airflow",
+        "at": 45.79
+      },
+      {
+        "key": "clock",
+        "word": "time",
+        "at": 67.62
+      },
+      {
+        "key": "emoji:💪",
+        "word": "strength",
+        "at": 73.12
+      },
+      {
+        "key": "emoji:🔥",
+        "word": "fires",
+        "at": 74.95
+      }
+    ],
+    "words": 221
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e09-pen-cap-hole.srt",
+  "propsUsed": [
+    "strength",
+    "fires",
+    "airflow",
+    "time",
+    "strength",
+    "fires"
+  ],
+  "previews": [],
+  "frameChecked": true
+}

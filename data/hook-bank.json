@@ -640,5 +640,113 @@
     "views": 9092137,
     "multiple": 3.2,
     "added": "2026-12-11"
+  },
+  {
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "human strength versus tennis cannon",
+    "views": 86242917,
+    "multiple": 14.4,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "I spent months hunting for a lost airplane using only public satellite imagery.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "tracking lost plane with data",
+    "views": 51713459,
+    "multiple": 8.6,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "This looks like an ordinary moving staircase, but it is actually a terrifying trap.",
+    "type": "Myth",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "dangerous escalator mechanics explained",
+    "views": 8604902,
+    "multiple": 5.8,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "This tiny computer chip is manufactured by shining pure light onto solid silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "gpu manufacturing with light",
+    "views": 1110300,
+    "multiple": 5.6,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "Cables have changed completely over the years, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "display port cable differences",
+    "views": 2191333,
+    "multiple": 5.1,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "We found a secret software flaw and successfully bypassed a locked smartphone.",
+    "type": "Story",
+    "sourceTitle": "We Took $10,000 From @mkbhd's Locked iPhone",
+    "topic": "smartphone security flaw exploit",
+    "views": 7253976,
+    "multiple": 4.9,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "This glass mirror is so impossibly flat that a mountain would look like a giant speed bump.",
+    "type": "Personal-claim",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "world flattest mirror surface",
+    "views": 788349,
+    "multiple": 4,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to reveal the hidden atomic structure inside solid metals.",
+    "type": "Story",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "atomic crystal lattice bubbles",
+    "views": 5195517,
+    "multiple": 3.5,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "I engineered a massive skyscraper tuned to sway safely in hurricane winds.",
+    "type": "Challenge",
+    "sourceTitle": "How To Keep a Skyscraper From Falling Over",
+    "topic": "skyscraper earthquake wind protection",
+    "views": 20806857,
+    "multiple": 3.5,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "This hyper-advanced camera robot can move faster than the human eye can track.",
+    "type": "Myth",
+    "sourceTitle": "The Wildest Camera Robot",
+    "topic": "high speed camera robot",
+    "views": 9095327,
+    "multiple": 3.2,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "This ordinary children's toy hides a surprisingly brilliant physics trick inside.",
+    "type": "Myth",
+    "sourceTitle": "The Insane Science Hidden in These Toys",
+    "topic": "hidden physics in toys",
+    "views": 18733551,
+    "multiple": 3.1,
+    "added": "2026-12-12"
+  },
+  {
+    "hook": "When you zoom into an everyday microchip, you enter a secret nanoscopic city of transistors.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "nanoscopic city inside cpu",
+    "views": 626231,
+    "multiple": 3.1,
+    "added": "2026-12-12"
   }
 ]

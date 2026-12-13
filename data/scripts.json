@@ -181,5 +181,26 @@
       "So next time you click that barrel, remember it doubles as an emergency straw, meaning",
       "We pitted human strength against a machine that fires tennis balls at extreme speeds,"
     ]
+  },
+  "e10": {
+    "slug": "loose-measuring-tape",
+    "title": "Why do measuring tapes have a loose sliding end hook?",
+    "lines": [
+      "Can your hands spot the hidden engineering flaw in [eigh|A] standard measuring tape?",
+      "Pull it tight and look closely at the metal tab.",
+      "It wobbles back and forth like a loose tooth.",
+      "That sloppy wiggle looks like cheap manufacturing.",
+      "But pick up the tape and extend it out.",
+      "Hook it onto the edge of a table and pull.",
+      "The metal slides inward.",
+      "Now push the tape flat against a wall.",
+      "The metal slides outward.",
+      "That wobble is not a defect at all.",
+      "It is built loose by the exact thickness of the hook itself.",
+      "If you hook it, the blade shifts inward to subtract the metal width.",
+      "If you press it, the blade shifts outward to add it back.",
+      "This means your measurement is always accurate whether you push or",
+      "Can your hands spot"
+    ]
   }
 }

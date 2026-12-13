@@ -1,0 +1,42 @@
+{
+  "episode": "e10",
+  "slug": "loose-measuring-tape",
+  "title": "Why do measuring tapes have a loose sliding end hook?",
+  "lines": [
+    "Can your hands spot the hidden engineering flaw in [eigh|A] standard measuring tape?",
+    "Pull it tight and look closely at the metal tab.",
+    "It wobbles back and forth like a loose tooth.",
+    "That sloppy wiggle looks like cheap manufacturing.",
+    "But pick up the tape and extend it out.",
+    "Hook it onto the edge of a table and pull.",
+    "The metal slides inward.",
+    "Now push the tape flat against a wall.",
+    "The metal slides outward.",
+    "That wobble is not a defect at all.",
+    "It is built loose by the exact thickness of the hook itself.",
+    "If you hook it, the blade shifts inward to subtract the metal width.",
+    "If you press it, the blade shifts outward to add it back.",
+    "This means your measurement is always accurate whether you push or",
+    "Can your hands spot"
+  ],
+  "style": "box-world chapters",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

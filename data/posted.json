@@ -74,7 +74,18 @@
     "style": "box-world",
     "youtubeId": "c7Xa1v0s--A",
     "postAt": "2026-12-08T16:00:00.000Z",
-    "pinnedComment": "What were you looking for the last time this happened to you?"
+    "pinnedComment": "What were you looking for the last time this happened to you?",
+    "stats": {
+      "views": 0,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 0
+    },
+    "multiple": 0,
+    "checked": "2026-12-13T13:43:30.973Z",
+    "result": "flop"
   },
   {
     "episode": "e06",
@@ -85,7 +96,18 @@
     "style": "box-world",
     "youtubeId": "4OCmPkOMBh0",
     "postAt": "2026-12-09T16:00:00.000Z",
-    "pinnedComment": "Did you already know why the holes are there, or did this just blow your mind?"
+    "pinnedComment": "Did you already know why the holes are there, or did this just blow your mind?",
+    "stats": {
+      "views": 0,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 0
+    },
+    "multiple": 0,
+    "checked": "2026-12-13T13:43:31.821Z",
+    "result": "flop"
   },
   {
     "episode": "e08",
@@ -97,5 +119,16 @@
     "youtubeId": "ZJKHFMqnV08",
     "postAt": "2026-12-12T16:00:00.000Z",
     "pinnedComment": "Would you be able to work in a skyscraper that sways feet in the wind?"
+  },
+  {
+    "episode": "e10",
+    "title": "Why is a tape measure hook so loose?",
+    "topic": "Why measuring tapes have a loose, sliding end hook",
+    "hook": "Can your hands spot the hidden engineering flaw in [eigh|A] standard measuring tape?",
+    "hookType": "Challenge",
+    "style": "box-world chapters",
+    "youtubeId": "yrema_h0i28",
+    "postAt": "2026-12-13T16:00:00.000Z",
+    "pinnedComment": "Did you know this trick or did you always think your tape measure was broken?"
   }
 ]

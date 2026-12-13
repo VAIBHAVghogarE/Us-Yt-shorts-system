@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-13",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "7:10:47 PM research: Zack D. Films: 30 videos, normal 3,607,908 views",
+    "7:10:47 PM research: Veritasium: 22 videos, normal 1,490,045 views",
+    "7:10:47 PM research: Mark Rober: 25 videos, normal 6,904,311 views",
+    "7:10:48 PM research: Branch Education: 17 videos, normal 199,133 views",
+    "7:10:48 PM research: Fireship: 0 videos, normal 1 views",
+    "7:10:48 PM research: Linus Tech Tips: 12 videos, normal 542,626 views",
+    "7:10:49 PM research: Marques Brownlee: 7 videos, normal 2,884,266 views",
+    "7:10:49 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "7:10:49 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "7:10:49 PM research: 12 outliers:\"Tennis Ball Cannon vs Human Strength\" 12.5x, \"I Discovered a Lost Plane\" 7.5x, \"The Most Dangerous Escalator In Europe\" 5.8x, \"How GPUs Are Printed With Light\" 5.6x",
+    "7:10:51 PM hooks: +12 hooks in the bank (96 total)",
+    "7:10:52 PM strategy: \"Why measuring tapes have a loose, sliding end hook\" because It addresses a universal everyday object that people use constantly without realizing it has a built-in mechanical feature designed to prevent human error.",
+    "7:10:53 PM script: \"Why do measuring tapes have a loose sliding end hook?\", 15 lines, 134 words (hook type Challenge)",
+    "7:10:54 PM factcheck: passed (1 sources)",
+    "7:10:54 PM style: box-world chapters",
+    "7:10:55 PM props: 5 planned by LLM— tape, tooth, table, wall, measurement",
+    "7:10:55 PM video: rendering e10 (engine v3, auto-props)...",
+    "7:13:21 PM video: e10 ready (23.2 MB, props: hands)",
+    "7:13:21 PM framecheck: passed — 720x1280, 42.7s, audio aac, cover ready, 0 preview frames",
+    "7:13:22 PM cover+caption: \"Why is a tape measure hook so loose?\" (cover: attached)",
+    "7:13:22 PM approval: skipped (direct schedule mode)",
+    "7:13:29 PM publish: youtube.com/shorts/yrema_h0i28 scheduled for 13/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86253551,
+      "likes": 1301624,
+      "comments": 1404,
+      "channel": "Mark Rober",
+      "multiple": 12.5
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 51928935,
+      "likes": 370689,
+      "comments": 750,
+      "channel": "Mark Rober",
+      "multiple": 7.5
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8630454,
+      "likes": 236305,
+      "comments": 1706,
+      "channel": "Veritasium",
+      "multiple": 5.8
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1110892,
+      "likes": 38583,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "b3KpFdb1pW8",
+      "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+      "description": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+      "published": "2026-08-26T15:00:02Z",
+      "seconds": 49,
+      "views": 7254795,
+      "likes": 167550,
+      "comments": 759,
+      "channel": "Veritasium",
+      "multiple": 4.9
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2223262,
+      "likes": 55833,
+      "comments": 679,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.1
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 788806,
+      "likes": 23957,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 12922870,
+      "likes": 517023,
+      "comments": 3057,
+      "channel": "Zack D. Films",
+      "multiple": 3.6
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5210653,
+      "likes": 140263,
+      "comments": 879,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 629557,
+      "likes": 19672,
+      "comments": 284,
+      "channel": "Branch Education",
+      "multiple": 3.2
+    },
+    {
+      "id": "v-_d2e7x4KA",
+      "title": "The Wildest Camera Robot",
+      "description": "It can do flips, etc",
+      "published": "2026-08-25T23:23:55Z",
+      "seconds": 83,
+      "views": 9098695,
+      "likes": 309186,
+      "comments": 5168,
+      "channel": "Marques Brownlee",
+      "multiple": 3.2
+    },
+    {
+      "id": "R6yNUnRXZ64",
+      "title": "iPhone Duo is here",
+      "description": "What to know about iPhone Duo",
+      "published": "2026-09-10T07:02:22Z",
+      "seconds": 70,
+      "views": 8967151,
+      "likes": 223609,
+      "comments": 4815,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Why measuring tapes have a loose, sliding end hook",
+    "angle": "Can you spot the engineering flaw in every single measuring tape you own?",
+    "twist": "The hook is intentionally loose by the exact thickness of the hook itself so that whether you measure by pushing or pulling, the starting point always compensates for the metal's width.",
+    "why": "It addresses a universal everyday object that people use constantly without realizing it has a built-in mechanical feature designed to prevent human error."
+  },
+  "script": {
+    "slug": "loose-measuring-tape",
+    "title": "Why do measuring tapes have a loose sliding end hook?",
+    "lines": [
+      "Can your hands spot the hidden engineering flaw in [eigh|A] standard measuring tape?",
+      "Pull it tight and look closely at the metal tab.",
+      "It wobbles back and forth like a loose tooth.",
+      "That sloppy wiggle looks like cheap manufacturing.",
+      "But pick up the tape and extend it out.",
+      "Hook it onto the edge of a table and pull.",
+      "The metal slides inward.",
+      "Now push the tape flat against a wall.",
+      "The metal slides outward.",
+      "That wobble is not a defect at all.",
+      "It is built loose by the exact thickness of the hook itself.",
+      "If you hook it, the blade shifts inward to subtract the metal width.",
+      "If you press it, the blade shifts outward to add it back.",
+      "This means your measurement is always accurate whether you push or",
+      "Can your hands spot"
+    ],
+    "hook": "We pitted human muscle strength against a high speed tennis ball cannon.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tape_measure"
+    ]
+  },
+  "style": {
+    "name": "box-world chapters",
+    "flags": {
+      "progress": true,
+      "chapters": true
+    }
+  },
+  "propPlan": {
+    "hash": "73fda0b0b924",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "tape",
+        "label": "Tape",
+        "key": "gear",
+        "line": 0,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "tooth",
+        "label": "Loose",
+        "key": "tooth",
+        "line": 2,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "table",
+        "label": "Table",
+        "key": "",
+        "line": 5,
+        "nth": 1,
+        "side": "left"
+      },
+      {
+        "word": "wall",
+        "label": "Wall",
+        "key": "",
+        "line": 7,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "measurement",
+        "label": "Accuracy",
+        "key": "clock",
+        "line": 13,
+        "nth": 1,
+        "side": "left"
+      }
+    ]
+  },
+  "episode": "e10",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e10-loose-measuring-tape.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e10-cover.jpg",
+  "render": {
+    "episode": "e10",
+    "slug": "loose-measuring-tape",
+    "title": "Why do measuring tapes have a loose sliding end hook?",
+    "duration": 42.672,
+    "frames": 1281,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "curious",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e10-loose-measuring-tape.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e10-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e10-loose-measuring-tape.srt",
+    "previews": [],
+    "captions": 35,
+    "props": [
+      {
+        "key": "hand",
+        "word": "hands",
+        "at": 0.46
+      }
+    ],
+    "words": 133
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e10-loose-measuring-tape.srt",
+  "propsUsed": [
+    "hands"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why is a tape measure hook so loose?",
+    "description": "That sloppy wobble is not a manufacturing defect at all. It is actually a brilliant engineering trick. #shorts #design #engineering #tools",
+    "tags": [
+      "tape measure",
+      "measuring tape hack",
+      "engineering design",
+      "hidden features",
+      "how it works",
+      "everyday objects",
+      "smart design",
+      "tool tips",
+      "satisfying physics",
+      "design flaws"
+    ],
+    "coverLine": 2,
+    "pinnedComment": "Did you know this trick or did you always think your tape measure was broken?"
+  },
+  "approved": true,
+  "youtubeId": "yrema_h0i28"
+}

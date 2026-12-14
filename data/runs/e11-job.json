@@ -1,0 +1,42 @@
+{
+  "episode": "e11",
+  "slug": "car-window-grip",
+  "title": "Can your fingers stop a closing car window?",
+  "lines": [
+    "We pitted human grip strength against a crushing hydraulic car window to see if you can stop it.",
+    "You tap the button, the glass glides up, and you suddenly wonder if it would break your hand.",
+    "Most folks think a rubber pressure strip runs along the top edge of the frame.",
+    "Nope. Look inside the door panel and you will find a small electric motor.",
+    "That motor spins a metal regulator arm lifting the glass panel upward.",
+    "Attached to the spinning rotor shaft sits a tiny circular magnet.",
+    "A hall effect sensor counts every single rotation of that magnet in real time.",
+    "When your fingers block the path, the glass slows down instantly.",
+    "The motor speed drops, and the magnet passes the sensor slower.",
+    "But here is the part everybody gets wrong.",
+    "It is not feeling your physical push.",
+    "The computer detects the sudden drop in motor rotations per minute.",
+    "Within milliseconds, it reverses the polarity and drops the glass.",
+    "That clever trick is why it avoids crushing your hand when...",
+    "We pitted human grip strength against..."
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

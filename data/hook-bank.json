@@ -856,5 +856,77 @@
     "views": 8967151,
     "multiple": 3.1,
     "added": "2026-12-13"
+  },
+  {
+    "hook": "Everyone orders their takeout the exact same way, but this simple trick doubles your portion for free.",
+    "type": "Challenge",
+    "sourceTitle": "The Chipotle Bowl Ordering Hack 😏",
+    "topic": "food ordering portion hack",
+    "views": 28091159,
+    "multiple": 7.5,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "This looks like a standard moving staircase, but it is actually a terrifying mechanical trap waiting to snap.",
+    "type": "Myth",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "dangerous escalator mechanics",
+    "views": 8664948,
+    "multiple": 5.8,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "This tiny microchip is manufactured entirely by printing pure light onto a solid disk of silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "manufacturing microchips with light",
+    "views": 1111512,
+    "multiple": 5.6,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "This mirror is so impossibly flat that if it were the size of Earth, our highest mountains would barely register.",
+    "type": "Myth",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "world's flattest surface mirror",
+    "views": 789184,
+    "multiple": 4,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to unlock the hidden atomic secrets inside solid, rigid metals.",
+    "type": "Story",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "atomic structure soap bubbles",
+    "views": 5221445,
+    "multiple": 3.5,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "When you zoom deep into an everyday microchip, you enter a secret nanoscopic metropolis made of billions of switches.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "zoom into CPU microchip",
+    "views": 633040,
+    "multiple": 3.2,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "Everyone is lining up to buy the newest flagship phone upgrade, but does the massive price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "iPhone Duo is here",
+    "topic": "new smartphone release comparison",
+    "views": 8969334,
+    "multiple": 3.1,
+    "added": "2026-12-14"
+  },
+  {
+    "hook": "This hyper-advanced camera robot can move and track subjects faster than the human eye can even process.",
+    "type": "Myth",
+    "sourceTitle": "The Wildest Camera Robot",
+    "topic": "fastest camera robot technology",
+    "views": 9101229,
+    "multiple": 3.1,
+    "added": "2026-12-14"
   }
 ]

@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-16",
+  "done": [
+    "research",
+    "hooks",
+    "strategy"
+  ],
+  "log": [
+    "1:13:09 AM research: Zack D. Films: 30 videos, normal 3,075,011 views",
+    "1:13:09 AM research: Veritasium: 22 videos, normal 1,491,515 views",
+    "1:13:10 AM research: Mark Rober: 25 videos, normal 6,924,418 views",
+    "1:13:10 AM research: Branch Education: 17 videos, normal 199,385 views",
+    "1:13:11 AM research: Fireship: 0 videos, normal 1 views",
+    "1:13:11 AM research: Linus Tech Tips: 10 videos, normal 545,226 views",
+    "1:13:11 AM research: Marques Brownlee: 7 videos, normal 2,895,602 views",
+    "1:13:11 AM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "1:13:12 AM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "1:13:12 AM research: 12 outliers:\"Tennis Ball Cannon vs Human Strength\" 12.5x, \"The Chipotle Bowl Ordering Hack 😏\" 9.8x, \"I Discovered a Lost Plane\" 7.6x, \"The Most Dangerous Escalator In Europe\" 5.8x",
+    "1:13:21 AM hooks: +12 hooks in the bank (116 total)",
+    "1:13:29 AM strategy: \"Human grip strength versus hydraulic car window\" because It aligns with our proven outlier lesson that direct physical competition hooks testing personal body limits massively outperform abstract trivia",
+    "1:13:38 AM script FAILED: Gemini HTTP 503 (gemini-3.5-flash-lite): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "current": null,
+  "failed": "script",
+  "outliers": [
+    {
+      "id": "NnvIwG0S8WE",
+      "title": "Tennis Ball Cannon vs Human Strength",
+      "description": "",
+      "published": "2026-05-14T13:00:44Z",
+      "seconds": 30,
+      "views": 86274625,
+      "likes": 1301169,
+      "comments": 1399,
+      "channel": "Mark Rober",
+      "multiple": 12.5
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 30066877,
+      "likes": 924653,
+      "comments": 4979,
+      "channel": "Zack D. Films",
+      "multiple": 9.8
+    },
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 52505028,
+      "likes": 372949,
+      "comments": 752,
+      "channel": "Mark Rober",
+      "multiple": 7.6
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8697671,
+      "likes": 237820,
+      "comments": 1726,
+      "channel": "Veritasium",
+      "multiple": 5.8
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1112290,
+      "likes": 38605,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2299459,
+      "likes": 57827,
+      "comments": 701,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.2
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 789642,
+      "likes": 23979,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5229551,
+      "likes": 140599,
+      "comments": 880,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 637697,
+      "likes": 19824,
+      "comments": 285,
+      "channel": "Branch Education",
+      "multiple": 3.2
+    },
+    {
+      "id": "BoHBOOExqds",
+      "title": "How A Man In The Middle Attack Works 😨",
+      "description": "",
+      "published": "2026-12-10T22:30:04Z",
+      "seconds": 59,
+      "views": 9391744,
+      "likes": 325704,
+      "comments": 3150,
+      "channel": "Zack D. Films",
+      "multiple": 3.1
+    },
+    {
+      "id": "R6yNUnRXZ64",
+      "title": "iPhone Duo is here",
+      "description": "What to know about iPhone Duo",
+      "published": "2026-09-10T07:02:22Z",
+      "seconds": 70,
+      "views": 8971314,
+      "likes": 223649,
+      "comments": 4816,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    },
+    {
+      "id": "v-_d2e7x4KA",
+      "title": "The Wildest Camera Robot",
+      "description": "It can do flips, etc",
+      "published": "2026-08-25T23:23:55Z",
+      "seconds": 83,
+      "views": 9104439,
+      "likes": 309285,
+      "comments": 5166,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Human grip strength versus hydraulic car window",
+    "angle": "Direct physical challenge testing if human hand strength can stop an automatic closing car window before the safety sensor triggers",
+    "twist": "Most people think the motor reverses instantly upon contact, but the mechanical leverage and delay mean your fingers face immense pressure first",
+    "why": "It aligns with our proven outlier lesson that direct physical competition hooks testing personal body limits massively outperform abstract trivia"
+  }
+}

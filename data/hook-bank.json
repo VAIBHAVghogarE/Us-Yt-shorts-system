@@ -928,5 +928,113 @@
     "views": 9101229,
     "multiple": 3.1,
     "added": "2026-12-14"
+  },
+  {
+    "hook": "We pitted human muscle strength against a high speed tennis ball cannon.",
+    "type": "Challenge",
+    "sourceTitle": "Tennis Ball Cannon vs Human Strength",
+    "topic": "Human strength versus tennis cannon",
+    "views": 86274625,
+    "multiple": 12.5,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "Everyone orders their takeout the exact same way, but this simple trick doubles your portion for free.",
+    "type": "Myth",
+    "sourceTitle": "The Chipotle Bowl Ordering Hack 😏",
+    "topic": "Chipotle portion ordering secret",
+    "views": 30066877,
+    "multiple": 9.8,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "I spent months hunting for a lost airplane using only public satellite imagery.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "Finding lost plane with satellite",
+    "views": 52505028,
+    "multiple": 7.6,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "This looks like a standard moving staircase, but it is actually a terrifying mechanical trap waiting to snap.",
+    "type": "Story",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "Dangerous escalator mechanical failure",
+    "views": 8697671,
+    "multiple": 5.8,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "This tiny microchip is manufactured entirely by printing pure light onto a solid disk of silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "GPU manufacturing with light",
+    "views": 1112290,
+    "multiple": 5.6,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "Cables have changed completely over the years, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "Display ports and cable evolution",
+    "views": 2299459,
+    "multiple": 4.2,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "This mirror is so impossibly flat that if it were the size of Earth, our highest mountains would barely register.",
+    "type": "Myth",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "World's flattest surface precision",
+    "views": 789642,
+    "multiple": 4,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to unlock the hidden atomic secrets inside solid, rigid metals.",
+    "type": "Myth",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "Crystal lattice atomic structure",
+    "views": 5229551,
+    "multiple": 3.5,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "When you zoom deep into an everyday microchip, you enter a secret nanoscopic metropolis made of billions of switches.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "Microchip transistor zooming view",
+    "views": 637697,
+    "multiple": 3.2,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "We found a secret flaw to bypass security on a locked smartphone.",
+    "type": "Story",
+    "sourceTitle": "How A Man In The Middle Attack Works 😨",
+    "topic": "Man in the middle attack",
+    "views": 9391744,
+    "multiple": 3.1,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "Everyone is lining up to buy the newest flagship phone upgrade, but does the massive price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "iPhone Duo is here",
+    "topic": "New flagship phone upgrade worth",
+    "views": 8971314,
+    "multiple": 3.1,
+    "added": "2026-12-16"
+  },
+  {
+    "hook": "This hyper-advanced camera robot can move and track subjects faster than the human eye can even process.",
+    "type": "Myth",
+    "sourceTitle": "The Wildest Camera Robot",
+    "topic": "Wildest camera robot motion",
+    "views": 9104439,
+    "multiple": 3.1,
+    "added": "2026-12-16"
   }
 ]

@@ -1,0 +1,43 @@
+{
+  "episode": "e12",
+  "slug": "car-window-grip",
+  "title": "Can your bare hand stop an automatic car window?",
+  "lines": [
+    "We pitted human grip strength against a closing car window, and the result will shock you.",
+    "You roll up your car window with a tap of [eigh|a] button.",
+    "It hums smoothly upward inside the dark rubber door frame.",
+    "Imagine placing your fingertips right in its path to test your muscle.",
+    "You press the switch and wait for the glass to meet your skin.",
+    "The edge hits your fingers and keeps driving with steady force.",
+    "A hidden electric motor pushes hundreds of watts of power behind the pane.",
+    "Metal gears grind against plastic tracks to maintain speed.",
+    "Sensors measure the resistance spike to detect an obstruction.",
+    "But here's the part everybody gets wrong.",
+    "The motor does not reverse instantly upon contact.",
+    "Mechanical delay means your bones absorb immense pressure first.",
+    "Research shows the glass exerts over thirty pounds of force before triggering.",
+    "That is enough to snap a pencil clean in half.",
+    "So never trust your fingers to test...",
+    "We pitted human grip strength against a closing car window..."
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

@@ -118,7 +118,18 @@
     "style": "box-world neon",
     "youtubeId": "ZJKHFMqnV08",
     "postAt": "2026-12-12T16:00:00.000Z",
-    "pinnedComment": "Would you be able to work in a skyscraper that sways feet in the wind?"
+    "pinnedComment": "Would you be able to work in a skyscraper that sways feet in the wind?",
+    "stats": {
+      "views": 0,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 0
+    },
+    "multiple": 0,
+    "checked": "2026-12-16T11:52:44.364Z",
+    "result": "flop"
   },
   {
     "episode": "e10",
@@ -141,5 +152,16 @@
     "youtubeId": "5mD4oa3rwyI",
     "postAt": "2026-12-14T16:00:00.000Z",
     "pinnedComment": "Did you think it used a pressure strip, or did you know about the motor sensor?"
+  },
+  {
+    "episode": "e12",
+    "title": "Why car windows don't actually crush your hand",
+    "topic": "Human grip strength versus hydraulic car window",
+    "hook": "We pitted human grip strength against a closing car window, and the result will shock you.",
+    "hookType": "Challenge",
+    "style": "box-world",
+    "youtubeId": "Hdujj0h2Gkg",
+    "postAt": "2026-12-16T16:00:00.000Z",
+    "pinnedComment": "Would you actually dare to test your grip strength against a closing car window?"
   }
 ]

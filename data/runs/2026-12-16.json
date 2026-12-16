@@ -3,7 +3,15 @@
   "done": [
     "research",
     "hooks",
-    "strategy"
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
   ],
   "log": [
     "1:13:09 AM research: Zack D. Films: 30 videos, normal 3,075,011 views",
@@ -18,10 +26,20 @@
     "1:13:12 AM research: 12 outliers:\"Tennis Ball Cannon vs Human Strength\" 12.5x, \"The Chipotle Bowl Ordering Hack 😏\" 9.8x, \"I Discovered a Lost Plane\" 7.6x, \"The Most Dangerous Escalator In Europe\" 5.8x",
     "1:13:21 AM hooks: +12 hooks in the bank (116 total)",
     "1:13:29 AM strategy: \"Human grip strength versus hydraulic car window\" because It aligns with our proven outlier lesson that direct physical competition hooks testing personal body limits massively outperform abstract trivia",
-    "1:13:38 AM script FAILED: Gemini HTTP 503 (gemini-3.5-flash-lite): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    "1:13:38 AM script FAILED: Gemini HTTP 503 (gemini-3.5-flash-lite): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "5:20:09 PM script: \"Can your bare hand stop an automatic car window?\", 16 lines, 169 words (hook type Challenge)",
+    "5:20:14 PM factcheck: passed (2 sources)",
+    "5:20:14 PM style: box-world",
+    "5:20:21 PM props: 8 planned by LLM— window, button, door, fingertips, motor, Sensors",
+    "5:20:21 PM video: rendering e12 (engine v3, auto-props)...",
+    "5:22:30 PM video: e12 ready (32.7 MB, props: strength, car, door, wait, fingers, power, gears, bones, pencil, fingers, strength, car)",
+    "5:22:30 PM framecheck: passed — 720x1280, 58.6s, audio aac, cover ready, 0 preview frames",
+    "5:22:37 PM cover+caption: \"Why car windows don't actually crush your hand\" (cover: attached)",
+    "5:22:37 PM approval: skipped (direct schedule mode)",
+    "5:22:42 PM publish: youtube.com/shorts/Hdujj0h2Gkg scheduled for 16/12/2026, 9:30:00 pm"
   ],
   "current": null,
-  "failed": "script",
+  "failed": null,
   "outliers": [
     {
       "id": "NnvIwG0S8WE",
@@ -173,5 +191,230 @@
     "angle": "Direct physical challenge testing if human hand strength can stop an automatic closing car window before the safety sensor triggers",
     "twist": "Most people think the motor reverses instantly upon contact, but the mechanical leverage and delay mean your fingers face immense pressure first",
     "why": "It aligns with our proven outlier lesson that direct physical competition hooks testing personal body limits massively outperform abstract trivia"
-  }
+  },
+  "script": {
+    "slug": "car-window-grip",
+    "title": "Can your bare hand stop an automatic car window?",
+    "lines": [
+      "We pitted human grip strength against a closing car window, and the result will shock you.",
+      "You roll up your car window with a tap of [eigh|a] button.",
+      "It hums smoothly upward inside the dark rubber door frame.",
+      "Imagine placing your fingertips right in its path to test your muscle.",
+      "You press the switch and wait for the glass to meet your skin.",
+      "The edge hits your fingers and keeps driving with steady force.",
+      "A hidden electric motor pushes hundreds of watts of power behind the pane.",
+      "Metal gears grind against plastic tracks to maintain speed.",
+      "Sensors measure the resistance spike to detect an obstruction.",
+      "But here's the part everybody gets wrong.",
+      "The motor does not reverse instantly upon contact.",
+      "Mechanical delay means your bones absorb immense pressure first.",
+      "Research shows the glass exerts over thirty pounds of force before triggering.",
+      "That is enough to snap a pencil clean in half.",
+      "So never trust your fingers to test...",
+      "We pitted human grip strength against a closing car window..."
+    ],
+    "hook": "We pitted human muscle against a machine launching high-speed tennis balls.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "NHTSA power window safety standards",
+      "FMVSS 118 regulations"
+    ]
+  },
+  "style": {
+    "name": "box-world",
+    "flags": {}
+  },
+  "propPlan": {
+    "hash": "1a0069b5e6ba",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "window",
+        "label": "Car Window",
+        "emphasis": "hero",
+        "key": "car",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "button",
+        "label": "Button",
+        "emphasis": "normal",
+        "key": "plug",
+        "line": 1,
+        "side": "right"
+      },
+      {
+        "word": "door",
+        "label": "Door Frame",
+        "emphasis": "normal",
+        "key": "door",
+        "line": 2,
+        "side": "left"
+      },
+      {
+        "word": "fingertips",
+        "label": "Fingers",
+        "emphasis": "normal",
+        "key": "eye",
+        "line": 3,
+        "side": "right"
+      },
+      {
+        "word": "motor",
+        "label": "Motor",
+        "emphasis": "normal",
+        "key": "gear",
+        "line": 6,
+        "side": "left"
+      },
+      {
+        "word": "Sensors",
+        "label": "Sensors",
+        "emphasis": "normal",
+        "key": "chip",
+        "line": 8,
+        "side": "right"
+      },
+      {
+        "word": "bones",
+        "label": "Pressure",
+        "emphasis": "normal",
+        "key": "heart",
+        "line": 11,
+        "side": "left"
+      },
+      {
+        "word": "pencil",
+        "label": "Pencil",
+        "emphasis": "normal",
+        "key": "book",
+        "line": 13,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e12",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e12-car-window-grip.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e12-cover.jpg",
+  "render": {
+    "episode": "e12",
+    "slug": "car-window-grip",
+    "title": "Can your bare hand stop an automatic car window?",
+    "duration": 58.608,
+    "frames": 1759,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "sunset",
+    "mood": "tech",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e12-car-window-grip.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e12-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e12-car-window-grip.srt",
+    "previews": [],
+    "captions": 46,
+    "props": [
+      {
+        "key": "emoji:💪",
+        "word": "strength",
+        "at": 1.17
+      },
+      {
+        "key": "car",
+        "word": "car",
+        "at": 2.75
+      },
+      {
+        "key": "door",
+        "word": "door",
+        "at": 11.26
+      },
+      {
+        "key": "emoji:⏳",
+        "word": "wait",
+        "at": 17.72
+      },
+      {
+        "key": "emoji:🖐️",
+        "word": "fingers",
+        "at": 21.24
+      },
+      {
+        "key": "emoji:⚡",
+        "word": "power",
+        "at": 26.99
+      },
+      {
+        "key": "gear",
+        "word": "gears",
+        "at": 28.72
+      },
+      {
+        "key": "emoji:🦴",
+        "word": "bones",
+        "at": 42.67
+      },
+      {
+        "key": "emoji:✏️",
+        "word": "pencil",
+        "at": 51.03
+      },
+      {
+        "key": "emoji:🖐️",
+        "word": "fingers",
+        "at": 53.57
+      },
+      {
+        "key": "emoji:💪",
+        "word": "strength",
+        "at": 55.96
+      },
+      {
+        "key": "car",
+        "word": "car",
+        "at": 57.54
+      }
+    ],
+    "words": 167
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e12-car-window-grip.srt",
+  "propsUsed": [
+    "strength",
+    "car",
+    "door",
+    "wait",
+    "fingers",
+    "power",
+    "gears",
+    "bones",
+    "pencil",
+    "fingers",
+    "strength",
+    "car"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why car windows don't actually crush your hand",
+    "description": "That electric motor pushes harder than you think before reversing. Would your fingers survive?\n\n#shorts #science #car #engineering #facts",
+    "tags": [
+      "car window safety",
+      "how car windows work",
+      "electric motor power",
+      "physics of car windows",
+      "pinch protection",
+      "everyday science",
+      "how things work",
+      "car safety features"
+    ],
+    "coverLine": 0,
+    "pinnedComment": "Would you actually dare to test your grip strength against a closing car window?"
+  },
+  "approved": true,
+  "youtubeId": "Hdujj0h2Gkg"
 }

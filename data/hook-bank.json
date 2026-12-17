@@ -1036,5 +1036,113 @@
     "views": 9104439,
     "multiple": 3.1,
     "added": "2026-12-16"
+  },
+  {
+    "hook": "I searched the globe and found a missing aircraft using only open-source maps.",
+    "type": "Story",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "finding lost aircraft",
+    "views": 52828841,
+    "multiple": 13.2,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "Everyone orders their meals incorrectly, but this simple trick doubles your portion instantly.",
+    "type": "Myth",
+    "sourceTitle": "The Chipotle Bowl Ordering Hack 😏",
+    "topic": "food ordering hack",
+    "views": 32442157,
+    "multiple": 11.1,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "This looks like an ordinary moving staircase, but it is actually a terrifying mechanical death trap.",
+    "type": "Shock-number",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "dangerous public machinery",
+    "views": 8729310,
+    "multiple": 5.8,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "I built a ridiculous machine that solves an everyday problem in the most complicated way possible.",
+    "type": "Personal-claim",
+    "sourceTitle": "My Genius Invention #markrober #invention",
+    "topic": "genius custom invention",
+    "views": 22765883,
+    "multiple": 5.7,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "This tiny microchip is manufactured entirely by printing pure light onto a solid disk of silicon.",
+    "type": "Story",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "gpu chip manufacturing",
+    "views": 1113295,
+    "multiple": 5.6,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "This ordinary children's toy hides a surprisingly brilliant physics trick inside.",
+    "type": "Question",
+    "sourceTitle": "The Insane Science Hidden in These Toys",
+    "topic": "hidden toy science",
+    "views": 20702238,
+    "multiple": 5.2,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "I engineered a massive skyscraper designed to sway safely during violent hurricane winds.",
+    "type": "Story",
+    "sourceTitle": "How To Keep a Skyscraper From Falling Over",
+    "topic": "skyscraper engineering safety",
+    "views": 20849987,
+    "multiple": 5.2,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "Cables have changed completely over the years, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "display cable differences",
+    "views": 2369859,
+    "multiple": 4.3,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "This mirror is so impossibly flat that if it were the size of Earth, our highest mountains would barely register.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "extremely flat surfaces",
+    "views": 790068,
+    "multiple": 4,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "Hackers can steal your private data in seconds using this invisible digital intercept method.",
+    "type": "Story",
+    "sourceTitle": "How A Man In The Middle Attack Works 😨",
+    "topic": "man in the middle attack",
+    "views": 10357341,
+    "multiple": 3.6,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to unlock the hidden atomic secrets inside solid, rigid metals.",
+    "type": "Story",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "crystal lattice structure",
+    "views": 5242496,
+    "multiple": 3.5,
+    "added": "2026-12-17"
+  },
+  {
+    "hook": "We pitted human physiological calm against an intense adrenaline-spiking challenge.",
+    "type": "Challenge",
+    "sourceTitle": "Lowest Heart Rate Wins!",
+    "topic": "heart rate control challenge",
+    "views": 13161038,
+    "multiple": 3.3,
+    "added": "2026-12-17"
   }
 ]

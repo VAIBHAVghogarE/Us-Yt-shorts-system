@@ -140,7 +140,18 @@
     "style": "box-world chapters",
     "youtubeId": "yrema_h0i28",
     "postAt": "2026-12-13T16:00:00.000Z",
-    "pinnedComment": "Did you know this trick or did you always think your tape measure was broken?"
+    "pinnedComment": "Did you know this trick or did you always think your tape measure was broken?",
+    "stats": {
+      "views": 0,
+      "shares": 0,
+      "likes": 0,
+      "comments": 0,
+      "subscribersGained": 0,
+      "averageViewPercentage": 0
+    },
+    "multiple": 0,
+    "checked": "2026-12-17T06:19:13.084Z",
+    "result": "flop"
   },
   {
     "episode": "e11",
@@ -163,5 +174,16 @@
     "youtubeId": "Hdujj0h2Gkg",
     "postAt": "2026-12-16T16:00:00.000Z",
     "pinnedComment": "Would you actually dare to test your grip strength against a closing car window?"
+  },
+  {
+    "episode": "e13",
+    "title": "Why car windows don't actually crush your hand",
+    "topic": "Human grip strength versus hydraulic car window",
+    "hook": "We pitted human grip strength against a crushing car window. Can your arm beat it?",
+    "hookType": "Challenge",
+    "style": "box-world neon",
+    "youtubeId": "Jcu9EM5xhbw",
+    "postAt": "2026-12-17T16:00:00.000Z",
+    "pinnedComment": "Have you ever accidentally tested your car window sensor? What happened?"
   }
 ]

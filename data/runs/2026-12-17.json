@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-17",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style",
+    "video",
+    "framecheck",
+    "cover",
+    "approval",
+    "publish"
+  ],
+  "log": [
+    "11:46:08 AM research: Zack D. Films: 29 videos, normal 2,909,646 views",
+    "11:46:08 AM research: Veritasium: 22 videos, normal 1,492,486 views",
+    "11:46:08 AM research: Mark Rober: 25 videos, normal 4,003,387 views",
+    "11:46:09 AM research: Branch Education: 17 videos, normal 199,490 views",
+    "11:46:09 AM research: Fireship: 0 videos, normal 1 views",
+    "11:46:09 AM research: Linus Tech Tips: 10 videos, normal 550,550 views",
+    "11:46:10 AM research: Marques Brownlee: 6 videos, normal 2,901,594 views",
+    "11:46:10 AM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "11:46:10 AM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "11:46:10 AM research: 12 outliers:\"I Discovered a Lost Plane\" 13.2x, \"The Chipotle Bowl Ordering Hack 😏\" 11.1x, \"The Most Dangerous Escalator In Europe\" 5.8x, \"My Genius Invention #markrober #invention\" 5.7x",
+    "11:46:16 AM hooks: +12 hooks in the bank (128 total)",
+    "11:46:17 AM strategy: \"Human grip strength versus hydraulic car window\" because It uses a direct physical challenge hook tied to personal capacity and everyday objects, directly outperforming abstract trivia based on our proven content map.",
+    "11:46:19 AM script: \"Can your bare hand stop a closing car window?\", 14 lines, 158 words (hook type Challenge)",
+    "11:46:20 AM factcheck: passed (2 sources)",
+    "11:46:20 AM style: box-world neon",
+    "11:46:23 AM props: 10 planned by LLM— window, glass, fingers, brain, motor, copper",
+    "11:46:23 AM video: rendering e13 (engine v3, auto-props)...",
+    "11:49:04 AM video: e13 ready (31.9 MB, props: strength, car, fingers, brain, bones)",
+    "11:49:04 AM framecheck: passed — 720x1280, 55.7s, audio aac, cover ready, 0 preview frames",
+    "11:49:05 AM cover+caption: \"Why car windows don't actually crush your hand\" (cover: attached)",
+    "11:49:05 AM approval: skipped (direct schedule mode)",
+    "11:49:11 AM publish: youtube.com/shorts/Jcu9EM5xhbw scheduled for 17/12/2026, 9:30:00 pm"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 52828841,
+      "likes": 374130,
+      "comments": 754,
+      "channel": "Mark Rober",
+      "multiple": 13.2
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 32442157,
+      "likes": 1019429,
+      "comments": 5356,
+      "channel": "Zack D. Films",
+      "multiple": 11.1
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8729310,
+      "likes": 238549,
+      "comments": 1734,
+      "channel": "Veritasium",
+      "multiple": 5.8
+    },
+    {
+      "id": "P2sZ6mdVERE",
+      "title": "My Genius Invention #markrober #invention",
+      "description": "",
+      "published": "2026-12-11T21:58:02Z",
+      "seconds": 8,
+      "views": 22765883,
+      "likes": 238130,
+      "comments": 2068,
+      "channel": "Mark Rober",
+      "multiple": 5.7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1113295,
+      "likes": 38625,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 20702238,
+      "likes": 99799,
+      "comments": 323,
+      "channel": "Mark Rober",
+      "multiple": 5.2
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20849987,
+      "likes": 378382,
+      "comments": 1175,
+      "channel": "Mark Rober",
+      "multiple": 5.2
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2369859,
+      "likes": 59464,
+      "comments": 713,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.3
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 790068,
+      "likes": 23986,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "BoHBOOExqds",
+      "title": "How A Man In The Middle Attack Works 😨",
+      "description": "",
+      "published": "2026-12-10T22:30:04Z",
+      "seconds": 59,
+      "views": 10357341,
+      "likes": 346637,
+      "comments": 3295,
+      "channel": "Zack D. Films",
+      "multiple": 3.6
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5242496,
+      "likes": 140900,
+      "comments": 883,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "0BAkKJ_3Tic",
+      "title": "Lowest Heart Rate Wins!",
+      "description": "Thanks for playing, @dudeperfect @PrestonYT & @BriannaPlayz!",
+      "published": "2026-07-30T13:00:33Z",
+      "seconds": 43,
+      "views": 13161038,
+      "likes": 188778,
+      "comments": 591,
+      "channel": "Mark Rober",
+      "multiple": 3.3
+    }
+  ],
+  "topic": {
+    "topic": "Human grip strength versus hydraulic car window",
+    "angle": "Testing if human hand strength can physically overpower a closing automated car window before the safety auto-reverse triggers.",
+    "twist": "Most people assume car windows have laser beams or smart sensors, but they actually rely entirely on a crude motor resistance threshold that can easily crush fingers before reversing.",
+    "why": "It uses a direct physical challenge hook tied to personal capacity and everyday objects, directly outperforming abstract trivia based on our proven content map."
+  },
+  "script": {
+    "slug": "car-window-grip",
+    "title": "Can your bare hand stop a closing car window?",
+    "lines": [
+      "We pitted human grip strength against a crushing car window. Can your arm beat it?",
+      "You press the switch, and the glass glides up to seal the cabin tight.",
+      "It feels smooth, modern, and completely effortless to operate.",
+      "So you jam your fingers right into the frame to test your strength.",
+      "Your brain assumes the glass is watching you with smart laser eyes.",
+      "You push hard, expecting an instant electronic safety override.",
+      "Instead, the motor keeps spinning with relentless mechanical force.",
+      "Current spikes inside the copper windings as the glass meets resistance.",
+      "A crude torque sensor finally reads the stall and cuts the power.",
+      "But here's the part everybody gets wrong.",
+      "There is no optical sensor scanning for your trapped skin at all.",
+      "It only reverses after the motor senses enough physical friction.",
+      "That means your bones take the initial hit before the safety triggers.",
+      "Which is why you should never test if your grip can beat"
+    ],
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "automotive power window safety mechanisms",
+      "pinch protection anti-trap systems"
+    ]
+  },
+  "style": {
+    "name": "box-world neon",
+    "flags": {
+      "neon": true
+    }
+  },
+  "propPlan": {
+    "hash": "f17c672c8fb5",
+    "mode": "plan",
+    "props": [
+      {
+        "word": "window",
+        "label": "Car Window",
+        "emphasis": "hero",
+        "key": "car",
+        "line": 0,
+        "side": "left"
+      },
+      {
+        "word": "glass",
+        "label": "Glass",
+        "emphasis": "normal",
+        "key": "",
+        "line": 1,
+        "nth": 1,
+        "side": "right"
+      },
+      {
+        "word": "fingers",
+        "label": "Fingers",
+        "emphasis": "normal",
+        "key": "",
+        "line": 3,
+        "side": "left"
+      },
+      {
+        "word": "brain",
+        "label": "Brain",
+        "emphasis": "normal",
+        "key": "brain",
+        "line": 4,
+        "side": "right"
+      },
+      {
+        "word": "motor",
+        "label": "Motor",
+        "emphasis": "normal",
+        "key": "gear",
+        "line": 6,
+        "side": "left"
+      },
+      {
+        "word": "copper",
+        "label": "Copper",
+        "emphasis": "normal",
+        "key": "plug",
+        "line": 7,
+        "side": "right"
+      },
+      {
+        "word": "sensor",
+        "label": "Sensor",
+        "emphasis": "normal",
+        "key": "chip",
+        "line": 8,
+        "side": "left"
+      },
+      {
+        "word": "friction",
+        "label": "Friction",
+        "emphasis": "normal",
+        "key": "magnet",
+        "line": 11,
+        "side": "right"
+      },
+      {
+        "word": "bones",
+        "label": "Bones",
+        "emphasis": "normal",
+        "key": "",
+        "line": 12,
+        "side": "left"
+      },
+      {
+        "word": "grip",
+        "label": "Grip",
+        "emphasis": "normal",
+        "key": "",
+        "line": 13,
+        "side": "right"
+      }
+    ]
+  },
+  "episode": "e13",
+  "videoFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e13-car-window-grip.mp4",
+  "coverFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e13-cover.jpg",
+  "render": {
+    "episode": "e13",
+    "slug": "car-window-grip",
+    "title": "Can your bare hand stop a closing car window?",
+    "duration": 55.728,
+    "frames": 1672,
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "theme": "rose",
+    "mood": "energetic",
+    "voice": "en-US-BrianMultilingualNeural",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e13-car-window-grip.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e13-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e13-car-window-grip.srt",
+    "previews": [],
+    "captions": 45,
+    "props": [
+      {
+        "key": "emoji:💪",
+        "word": "strength",
+        "at": 1.18
+      },
+      {
+        "key": "car",
+        "word": "car",
+        "at": 2.83
+      },
+      {
+        "key": "emoji:🖐️",
+        "word": "fingers",
+        "at": 14.01
+      },
+      {
+        "key": "brain",
+        "word": "brain",
+        "at": 17.45
+      },
+      {
+        "key": "emoji:🦴",
+        "word": "bones",
+        "at": 48.65
+      }
+    ],
+    "words": 157
+  },
+  "srtFile": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e13-car-window-grip.srt",
+  "propsUsed": [
+    "strength",
+    "car",
+    "fingers",
+    "brain",
+    "bones"
+  ],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why car windows don't actually crush your hand",
+    "description": "We tested human grip strength against a closing car window to see what stops it. The answer is not what you think.\n\n#science #physics #shorts #cars",
+    "tags": [
+      "car window safety",
+      "power windows",
+      "how car windows work",
+      "torque sensor",
+      "physics experiments",
+      "everyday science",
+      "engineering explained",
+      "grip strength test",
+      "car features",
+      "science shorts"
+    ],
+    "coverLine": 3,
+    "pinnedComment": "Have you ever accidentally tested your car window sensor? What happened?"
+  },
+  "approved": true,
+  "youtubeId": "Jcu9EM5xhbw"
+}

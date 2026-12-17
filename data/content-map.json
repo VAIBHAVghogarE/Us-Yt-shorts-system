@@ -643,7 +643,7 @@
     "topic": "Human grip strength versus hydraulic car window",
     "status": "made",
     "added": "2026-12-14",
-    "episode": "e12"
+    "episode": "e13"
   },
   {
     "topic": "Chipotle portion ordering secret",
@@ -704,5 +704,65 @@
     "status": "proven",
     "proof": "The Wildest Camera Robot (3.1x)",
     "added": "2026-12-16"
+  },
+  {
+    "topic": "finding lost aircraft",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (13.2x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "food ordering hack",
+    "status": "proven",
+    "proof": "The Chipotle Bowl Ordering Hack 😏 (11.1x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "dangerous public machinery",
+    "status": "proven",
+    "proof": "The Most Dangerous Escalator In Europe (5.8x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "genius custom invention",
+    "status": "proven",
+    "proof": "My Genius Invention #markrober #invention (5.7x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "gpu chip manufacturing",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "hidden toy science",
+    "status": "proven",
+    "proof": "The Insane Science Hidden in These Toys (5.2x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "skyscraper engineering safety",
+    "status": "proven",
+    "proof": "How To Keep a Skyscraper From Falling Over (5.2x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "display cable differences",
+    "status": "proven",
+    "proof": "Display Ports Explained (4.3x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "crystal lattice structure",
+    "status": "proven",
+    "proof": "What is edge dislocation? (3.5x)",
+    "added": "2026-12-17"
+  },
+  {
+    "topic": "heart rate control challenge",
+    "status": "proven",
+    "proof": "Lowest Heart Rate Wins! (3.3x)",
+    "added": "2026-12-17"
   }
 ]

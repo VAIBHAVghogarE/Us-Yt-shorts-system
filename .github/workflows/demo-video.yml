@@ -116,7 +116,7 @@ jobs:
             "props": {"enabled": true, "max": 14, "cooldown": 7, "hints": []},
             "sfx": true,
             "music": true,
-            "outDir": "video-engine/out",
+            "outDir": "out",
             "width": 1080,
             "height": 1920,
             "fps": 30,

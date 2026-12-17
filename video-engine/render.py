@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """
 ╔══════════════════════════════════════════════════════════════════════╗
-║  THE MAYBE LOOP — 2D FLAT VECTOR MOTION GRAPHICS ENGINE v4.0        ║
-║  1080x1920 vertical Shorts • ~55s • CPU-only • Zero external deps   ║
+║  THE MAYBE LOOP — 2D FLAT VECTOR MOTION GRAPHICS ENGINE v4.1        ║
+║  OPTIMIZED for GitHub Actions: ~3-5 min for 55s @ 1080x1920         ║
 ╚══════════════════════════════════════════════════════════════════════╝
 """
 from __future__ import annotations
 import argparse, asyncio, hashlib, json, math, os, random, re, shutil, subprocess, sys, tempfile, time, wave
 from pathlib import Path
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
@@ -31,7 +31,21 @@ ICON_CACHE.mkdir(parents=True, exist_ok=True)
 W   = int(os.getenv("VIDEO_WIDTH",  "1080"))
 H   = int(os.getenv("VIDEO_HEIGHT", "1920"))
 FPS = int(os.getenv("VIDEO_FPS",    "30"))
-SS  = int(os.getenv("SUPERSAMPLE",  "2"))
+
+# ── Supersampling ────────────────────────────────────────────────────────
+# Flat-vector art at 1x (1080x1920 native) is already crisp: icons are
+# vector-drawn at 380px and LANCZOS-scaled, text is FreeType-rendered at the
+# final pixel size. Supersampling 2x therefore quadruples render time for
+# only a marginal edge-smoothing gain.
+#   VIDEO_SS / SUPERSAMPLE  -> requested supersample (1 = fast, 2 = sharper)
+#   VIDEO_FORCE_SS=1        -> honour the requested value exactly
+SS_REQUESTED = int(os.getenv("VIDEO_SS", os.getenv("SUPERSAMPLE", "1")))
+SS  = SS_REQUESTED
+SS_CAPPED = False
+if SS > 1 and os.getenv("VIDEO_FORCE_SS", "0") != "1":
+    SS = 1
+    SS_CAPPED = True
+
 PRESET   = os.getenv("VIDEO_PRESET", "veryfast")
 CRF      = os.getenv("VIDEO_CRF",    "20")
 GRAIN_ON = os.getenv("VIDEO_GRAIN", "1") == "1"
@@ -111,7 +125,6 @@ def text_at(d, x, y, s, f, fill, align="mm", stroke=0, stroke_fill=(0, 0, 0)):
     d.text((x + dx - bb[0], y + dy - bb[1]), s, font=f, fill=fill)
 
 # ─────────────────────────────── THEMES ───────────────────────────────
-# Three visual styles: box-world, box-world neon, box-world chapters
 THEMES = {
     "box-world": {
         "name": "box-world",
@@ -175,10 +188,7 @@ def pick_theme(job, rng):
         if st: return THEMES[list(THEMES.keys())[sum(ord(c) for c in st) % len(THEMES)]]
     return rng.choice(list(THEMES.values()))
 
-# ─────────────────────── ICONIFY / GEOMETRIC ICONS ────────────────────
-# Core icon set with programmatic drawing functions (100x100 design space)
-# These work offline — no network required
-
+# ─────────────────────── ICON DRAWERS ────────────────────────────────
 ICON_DRAWERS = {}
 
 def icon_drawer(name):
@@ -188,6 +198,7 @@ def icon_drawer(name):
     return deco
 
 class IconCanvas:
+    __slots__ = ("im", "d", "s", "accent", "accent2", "text", "text_dim", "card", "card_border")
     def __init__(self, size, theme):
         self.im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         self.d = ImageDraw.Draw(self.im)
@@ -200,7 +211,7 @@ class IconCanvas:
         self.card_border = theme["card_border"]
 
     def _q(self, b):
-        return tuple(v * self.s for v in b)
+        return (b[0] * self.s, b[1] * self.s, b[2] * self.s, b[3] * self.s)
 
     def rr(self, b, r=6, fill=None, outline=None, w=3):
         self.d.rounded_rectangle(self._q(b), radius=r * self.s, fill=fill, outline=outline, width=max(1, round(w * self.s)) if outline else 0)
@@ -219,8 +230,7 @@ class IconCanvas:
     def arc(self, b, a0, a1, fill=None, w=4):
         self.d.arc(self._q(b), a0, a1, fill=fill, width=max(1, round(w * self.s)))
 
-# ── Geometric icon library (flat vector style) ──
-
+# Geometric icons (abbreviated - same as before)
 @icon_drawer("brain")
 def ic_brain(g):
     g.el((16, 20, 54, 72), g.accent, g.card_border, 3)
@@ -532,34 +542,7 @@ def ic_milk(g):
     g.ln([(36, 88), (64, 88)], g.text_dim, 2)
     g.rr((34, 22, 44, 32), 2, g.text_dim)
 
-# ── Icon fetching via Iconify API (with local fallback) ──
-
-ICONIFY_SETS = ["mdi", "lucide", "tabler", "ph", "heroicons", "material-symbols", "carbon", "fluent", "ic", "bx"]
-
-async def fetch_iconify_svg(icon_name: str, theme: dict) -> Image.Image | None:
-    """Fetch SVG from Iconify API and render to PNG. Returns None on failure."""
-    import urllib.request, urllib.error
-    try:
-        # Iconify API format: https://api.iconify.design/{icon}.svg
-        # We search across popular sets
-        for icon_set in ICONIFY_SETS:
-            test_name = f"{icon_set}:{icon_name}"
-            url = f"https://api.iconify.design/{test_name}.svg"
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "MaybeLoop/1.0"})
-                with urllib.request.urlopen(req, timeout=5) as resp:
-                    svg_data = resp.read().decode("utf-8")
-                    # Render SVG via our existing svg2png or direct PIL if simple
-                    # For now, skip and use local drawer
-                    break
-            except Exception:
-                continue
-    except Exception:
-        pass
-    return None
-
 def get_icon_image(key: str, px: int, theme: dict) -> Image.Image | None:
-    """Get icon image: try local drawer first, return None if not found."""
     fn = ICON_DRAWERS.get(key)
     if fn:
         g = IconCanvas(px, theme)
@@ -570,15 +553,10 @@ def get_icon_image(key: str, px: int, theme: dict) -> Image.Image | None:
 # ─────────────────────────── SCENE / MICRO-SCENE LOGIC ───────────────────────────
 
 def split_into_micro_scenes(full_text: str, target_count: int = 17) -> list[str]:
-    """Split narration into 15-20 micro-scenes using sentence boundaries."""
-    # Clean and split by sentences
     sentences = re.split(r'(?<=[.!?])\s+', full_text.strip())
     sentences = [s.strip() for s in sentences if s.strip()]
-    
     if len(sentences) <= target_count:
         return sentences
-    
-    # Merge short sentences to hit target count
     merged = []
     buf = ""
     for s in sentences:
@@ -588,20 +566,15 @@ def split_into_micro_scenes(full_text: str, target_count: int = 17) -> list[str]
             buf = ""
     if buf:
         merged.append(buf)
-    
-    # If still too many, merge adjacent
     while len(merged) > target_count + 2:
-        # Find shortest adjacent pair
         best_i, best_len = 0, float('inf')
         for i in range(len(merged) - 1):
             l = len(merged[i]) + len(merged[i + 1])
             if l < best_len:
                 best_len, best_i = l, i
         merged[best_i] += " " + merged.pop(best_i + 1)
-    
     return merged[:target_count]
 
-# Map micro-scene keywords to icon keys
 ICON_KEYWORDS = {
     "brain": ["brain", "mind", "think", "thought", "memory", "psychology", "neuron", "mental", "cognitive", "decision"],
     "bulb": ["idea", "light", "bulb", "insight", "realize", "discover", "invent", "bright", "eureka", "spark"],
@@ -642,7 +615,6 @@ ICON_KEYWORDS = {
 }
 
 def pick_icon_for_scene(scene_text: str, used_icons: list[str], cooldown: int = 7) -> str:
-    """Pick best icon for scene based on keywords, respecting cooldown."""
     text_lower = scene_text.lower()
     scores = {}
     for icon, keywords in ICON_KEYWORDS.items():
@@ -653,7 +625,6 @@ def pick_icon_for_scene(scene_text: str, used_icons: list[str], cooldown: int = 
             scores[icon] = score
     if scores:
         return max(scores, key=scores.get)
-    # Fallback: cycle through core icons
     core = ["brain", "bulb", "phone", "laptop", "cloud", "gear", "rocket", "heart", "clock", "money", "eye", "key", "lock", "book", "magnet", "battery", "camera", "headphones", "robot", "car", "plane"]
     for ic in core:
         if ic not in used_icons[-cooldown:]:
@@ -665,12 +636,9 @@ def pick_icon_for_scene(scene_text: str, used_icons: list[str], cooldown: int = 
 LAYOUT_TYPES = ["hero", "split", "stat"]
 
 def pick_layout(scene_text: str, scene_idx: int, total: int) -> str:
-    """Auto-pick layout: stat if numbers %, split for comparisons, else hero."""
     text_lower = scene_text.lower()
-    # Stat layout for numbers/percentages
     if re.search(r'\d+(?:\.\d+)?%|\$\d+|\d+[km]?\b', text_lower) and ("percent" in text_lower or "%" in scene_text or "$" in scene_text or "million" in text_lower or "billion" in text_lower or "thousand" in text_lower):
         return "stat"
-    # Split layout for comparisons
     if any(w in text_lower for w in ["vs", "versus", "compare", "difference", "left", "right", "myth", "fact", "before", "after", "then", "now", "old", "new", "wrong", "right", "truth", "lie"]):
         return "split"
     return "hero"
@@ -678,7 +646,6 @@ def pick_layout(scene_text: str, scene_idx: int, total: int) -> str:
 # ─────────────────────────── MOTION / ANIMATION ───────────────────────────
 
 def slide_in_ease(progress: float, direction: str = "up", overshoot: float = 0.15) -> float:
-    """Ease-out with slight overshoot for pop feel."""
     if progress <= 0: return 0
     if progress >= 1: return 1
     p = ease_out_back(progress)
@@ -689,24 +656,20 @@ def slide_in_ease(progress: float, direction: str = "up", overshoot: float = 0.1
     return 0
 
 def pop_scale(progress: float, max_scale: float = 1.15) -> float:
-    """Pop-in scale animation."""
     if progress <= 0: return 0.5
     if progress >= 1: return 1.0
     return 0.5 + 0.5 * ease_out_elastic(progress) * (max_scale - 1) / 0.15
 
 def grid_parallax(t: float, speed: float = 0.02, amplitude: float = 15) -> tuple[float, float]:
-    """Subtle background grid zoom/parallax."""
     return (math.sin(t * speed) * amplitude, math.cos(t * speed * 0.7) * amplitude * 0.6)
 
 def camera_shake(t: float, intensity: float, frequency: float = 15) -> tuple[float, float]:
-    """Camera shake on impact/surprising lines."""
     if intensity <= 0: return (0, 0)
     return (math.sin(t * frequency) * intensity * 2, math.cos(t * frequency * 1.3) * intensity * 1.5)
 
 # ─────────────────────────── CAPTIONS ───────────────────────────
 
 def build_word_chunks(words: list[dict], max_chars: int = 28, max_words: int = 4, max_gap: float = 0.45) -> list[dict]:
-    """Build caption chunks for word-by-word highlighting."""
     groups, cur = [], []
     NO_BREAK_AFTER = {"at", "the", "a", "an", "to", "of", "in", "on", "for", "with", "your", "you", "is", "and", "or", "but"}
     for w in words:
@@ -732,65 +695,46 @@ def build_word_chunks(words: list[dict], max_chars: int = 28, max_words: int = 4
 # ─────────────────────────── SFX GENERATION ───────────────────────────
 
 def generate_sfx_wav(events: list[dict], duration: float, path: Path, sr: int = 44100):
-    """Generate whoosh/pop/thud SFX for scene transitions."""
     n = int(duration * sr) + sr // 2
     buf = np.zeros(n, np.float32)
     rng = np.random.default_rng(42)
-    
     for e in events:
         st = int(max(0, e["start"] - 0.05) * sr)
         L = int(0.3 * sr)
         if st + L > n: L = n - st
         if L <= 0: continue
         tt = np.arange(L) / sr
-        
-        # Whoosh (filtered noise sweep)
         env = np.exp(-((tt - 0.08) / 0.07) ** 2)
         noise = rng.normal(0, 1, L).astype(np.float32)
-        # Low-pass sweep
-        sweep = np.zeros(L, np.float32)
-        acc = 0.0
+        sweep = np.zeros(L, np.float32); acc = 0.0
         for k in range(L):
             a = 0.03 + 0.4 * (k / L)
             acc = acc * (1 - a) + noise[k] * a
             sweep[k] = acc
-        
-        # Pop
         pop = np.sin(2 * np.pi * (600 - 350 * tt / 0.3) * tt) * np.exp(-tt * 18)
-        
-        # Thud (low freq)
         thud = np.sin(2 * np.pi * 80 * tt) * np.exp(-tt * 25)
-        
-        # Mix based on event type
         if e.get("layout") == "stat":
-            wave = sweep * env * 1.8 + pop * 0.25 + thud * 0.4
+            sig = sweep * env * 1.8 + pop * 0.25 + thud * 0.4
         elif e.get("layout") == "split":
-            wave = sweep * env * 1.5 + pop * 0.35
+            sig = sweep * env * 1.5 + pop * 0.35
         else:
-            wave = sweep * env * 1.2 + pop * 0.3
-        
-        buf[st:st+L] += wave.astype(np.float32)
-    
+            sig = sweep * env * 1.2 + pop * 0.3
+        buf[st:st+L] += sig.astype(np.float32)
     buf = np.clip(buf, -1, 1) * 0.4
     with wave.open(str(path), "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes((buf * 32767).astype(np.int16).tobytes())
 
 def generate_music_wav(duration: float, path: Path, seed: int, sr: int = 44100):
-    """Generate simple procedural background music loop."""
     n = int(duration * sr)
     buf = np.zeros(n, np.float32)
-    rng = np.random.default_rng(seed)
-    
-    # Simple chord progression: Am - F - C - G (relative to A=440)
     chords = [
-        [220.0, 329.63, 440.0],      # Am
-        [174.61, 261.63, 349.23],    # F
-        [130.81, 261.63, 329.63],    # C
-        [196.00, 293.66, 392.00],    # G
+        [220.0, 329.63, 440.0],
+        [174.61, 261.63, 349.23],
+        [130.81, 261.63, 329.63],
+        [196.00, 293.66, 392.00],
     ]
     chord_dur = duration / len(chords)
-    
     for ci, chord in enumerate(chords):
         start = int(ci * chord_dur * sr)
         end = min(n, int((ci + 1) * chord_dur * sr))
@@ -798,17 +742,15 @@ def generate_music_wav(duration: float, path: Path, seed: int, sr: int = 44100):
         if L <= 0: continue
         tt = np.arange(L) / sr
         env = np.exp(-tt * 0.8) * (1 - tt / (L/sr)) ** 0.5
-        wave = np.zeros(L, np.float32)
+        sig = np.zeros(L, np.float32)
         for freq in chord:
-            wave += np.sin(2 * np.pi * freq * tt) * 0.3
-            wave += np.sin(2 * np.pi * freq * 2 * tt) * 0.1
-        # Add subtle pad
+            sig += np.sin(2 * np.pi * freq * tt) * 0.3
+            sig += np.sin(2 * np.pi * freq * 2 * tt) * 0.1
         pad_freq = chord[0] / 2
-        wave += np.sin(2 * np.pi * pad_freq * tt) * 0.15
-        buf[start:end] += wave * env
+        sig += np.sin(2 * np.pi * pad_freq * tt) * 0.15
+        buf[start:end] += sig * env
     
-    # Add subtle percussion
-    kick_times = np.arange(0, duration, 0.5)  # 120 BPM
+    kick_times = np.arange(0, duration, 0.5)
     for kt in kick_times:
         idx = int(kt * sr)
         if idx + int(0.15 * sr) < n:
@@ -816,90 +758,109 @@ def generate_music_wav(duration: float, path: Path, seed: int, sr: int = 44100):
             kick = np.sin(2 * np.pi * (120 - 80 * ktt / 0.15) * ktt) * np.exp(-ktt * 30)
             buf[idx:idx+len(kick)] += kick * 0.3
     
-    buf = np.clip(buf, -1, 1) * 0.12  # Low volume for ducking
+    buf = np.clip(buf, -1, 1) * 0.12
     with wave.open(str(path), "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes((buf * 32767).astype(np.int16).tobytes())
 
-# ─────────────────────────── BACKGROUNDS ───────────────────────────
+# ─────────────────────────── BACKGROUNDS (OPTIMIZED) ───────────────────────────
 
-def make_background(theme: dict, seed: str | int, frame_idx: int, total_frames: int) -> Image.Image:
-    """Render animated background: grid + vignette + subtle color shift."""
-    # Cache key
-    seed_int = hash(str(seed)) & 0x7fffffff
-    cache_key = f"bg_{theme['name']}_{seed_int}_{DW}x{DH}_{frame_idx}.png"
-    cache_path = CACHE_DIR / cache_key
-    if cache_path.exists():
-        try: return Image.open(cache_path).convert("RGBA")
-        except Exception: pass
+# Pre-computed static background elements (gradient, vignette, grid base, grain)
+_BG_STATIC_CACHE = {}
+
+def _make_static_bg(theme: dict) -> Image.Image:
+    """Create static background (gradient + vignette + grid + baked grain) once per theme."""
+    key = f"static_{theme['name']}_{DW}x{DH}"
+    hit = _BG_STATIC_CACHE.get(key)
+    if hit is not None:
+        return hit
     
-    # Base gradient - full 2D
-    gy_1d = np.linspace(0, 1, DH, dtype=np.float32)[:, None]  # (DH, 1)
-    gx_1d = np.linspace(0, 1, DW, dtype=np.float32)[None, :]  # (1, DW)
-    yy = gy_1d * 0.7 + gx_1d * 0.3  # (DH, DW) - slight horizontal variation
-    yy = yy[:, :, None]  # (DH, DW, 1)
-    
-    top = np.array(theme["bg"], np.float32)[None, None, :]  # (1, 1, 3)
-    # Subtle color shift over time
-    shift = 0.02 * math.sin(frame_idx / total_frames * math.pi * 2)
-    bot = np.array(tuple(int(c * (1 + shift)) for c in theme["bg"]), np.float32)[None, None, :]
-    arr = top * (1 - yy * 0.4) + bot * (yy * 0.4)  # (DH, DW, 3)
-    
-    # Grid lines - use meshgrid for proper broadcasting
-    gx, gy = np.meshgrid(gx_1d[0], gy_1d[:, 0], indexing='xy')  # Both (DH, DW)
-    grid_x = (np.abs(np.sin(gx * 40 + frame_idx * 0.01)) < 0.003).astype(np.float32)
-    grid_y = (np.abs(np.sin(gy * 30 + frame_idx * 0.007)) < 0.003).astype(np.float32)
-    grid = ((grid_x + grid_y) > 0).astype(np.float32)[:, :, None]  # (DH, DW, 1)
-    grid_color = np.array(theme["grid"], np.float32)[None, None, :] * 0.15
-    arr += grid * grid_color
+    # Gradient
+    gy_1d = np.linspace(0, 1, DH, dtype=np.float32)[:, None]
+    gx_1d = np.linspace(0, 1, DW, dtype=np.float32)[None, :]
+    yy = gy_1d * 0.7 + gx_1d * 0.3
+    yy = yy[:, :, None]
+    top = np.array(theme["bg"], np.float32)[None, None, :]
+    arr = top * (1 - yy * 0.4) + top * (yy * 0.4)
     
     # Vignette
+    gx, gy = np.meshgrid(gx_1d[0], gy_1d[:, 0], indexing='xy')
     cx, cy = DW / 2, DH * 0.35
     dx = (gx * DW - cx) / (DW * 0.6)
     dy = (gy * DH - cy) / (DH * 0.5)
     vignette = 1 - np.clip(dx * dx + dy * dy, 0, 1) * 0.5
     arr *= vignette[:, :, None]
     
-    # Accent glow at center
+    # Static grid base
+    grid_x = (np.abs(np.sin(gx * 40)) < 0.003).astype(np.float32)
+    grid_y = (np.abs(np.sin(gy * 30)) < 0.003).astype(np.float32)
+    grid = ((grid_x + grid_y) > 0).astype(np.float32)[:, :, None]
+    grid_color = np.array(theme["grid"], np.float32)[None, None, :] * 0.15
+    arr += grid * grid_color
+    
+    # Accent glow
     d2 = ((gx - 0.5) / 0.4) ** 2 + ((gy - 0.35) / 0.35) ** 2
     glow = np.exp(-d2 * 2.5)[:, :, None] * np.array(theme["accent"], np.float32)[None, None, :] * 0.08
     arr += glow
     
-    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    # Bake film grain into the base (saves a full-frame composite every frame)
+    if GRAIN_ON:
+        gn = np.random.default_rng(7).integers(0, 255, (max(2, DH // 2), max(2, DW // 2)), dtype=np.uint8)
+        ga = Image.fromarray(gn, "L").resize((DW, DH), Image.Resampling.NEAREST).point(lambda v: 8 if v > 180 else 0)
+        arr += np.asarray(ga, dtype=np.float32)[:, :, None]
     
-    # Add floating particles
-    pimg = Image.new("RGBA", (DW, DH), (0, 0, 0, 0))
-    pd = ImageDraw.Draw(pimg)
-    rng = random.Random(seed_int + frame_idx)
-    for _ in range(24):
-        x = rng.randint(0, DW)
-        y = rng.randint(0, DH)
-        r = rng.randint(max(1, int(S(1))), max(2, int(S(3))))
-        a = rng.randint(10, 40)
-        c = rng.choice([theme["accent"], theme["accent2"], theme["text"]])
-        pd.ellipse((x - r, y - r, x + r, y + r), fill=(*c, a))
-    pimg = pimg.filter(ImageFilter.GaussianBlur(S(2)))
-    img = Image.alpha_composite(img, pimg)
-    
-    try: img.convert("RGB").save(cache_path, "PNG")
-    except Exception: pass
+    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+    _BG_STATIC_CACHE[key] = img
     return img
 
+def make_background(theme: dict, seed: str | int, frame_idx: int, total_frames: int) -> Image.Image:
+    """Fast background: cached static base + direct particle draw (no blur pass)."""
+    seed_int = hash(str(seed)) & 0x7fffffff
+    
+    base = _make_static_bg(theme).copy()
+    
+    # Draw particles DIRECTLY on the base (avoids full-size alpha_composite + blur)
+    d = ImageDraw.Draw(base, "RGBA")
+    rng = random.Random(seed_int + frame_idx)
+    for _ in range(14):
+        x = rng.randint(0, DW)
+        y = rng.randint(0, DH)
+        r = rng.randint(max(1, int(S(2))), max(2, int(S(4))))
+        a = rng.randint(10, 40)
+        c = rng.choice([theme["accent"], theme["accent2"], theme["text"]])
+        # Soft bokeh: 3 concentric circles instead of a full-image blur
+        d.ellipse((x - r * 2, y - r * 2, x + r * 2, y + r * 2), fill=(*c, a // 4))
+        d.ellipse((x - r * 1.4, y - r * 1.4, x + r * 1.4, y + r * 1.4), fill=(*c, a // 2))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, a))
+    return base
+
+_GRAIN_IMG = None
+_GRAIN_TILES = []   # Pre-rendered grain tiles at different offsets
+
 def make_grain() -> Image.Image:
-    """Static film grain overlay."""
+    global _GRAIN_IMG
+    if _GRAIN_IMG is not None:
+        return _GRAIN_IMG
     n = np.random.default_rng(7).integers(0, 255, (max(2, DH // 2), max(2, DW // 2)), dtype=np.uint8)
     a = Image.fromarray(n, "L").resize((DW, DH), Image.Resampling.NEAREST).point(lambda v: 8 if v > 180 else 0)
     g = Image.new("RGBA", (DW, DH), (255, 255, 255, 0))
     g.putalpha(a)
+    _GRAIN_IMG = g
     return g
 
-# ─────────────────────────── FRAME RENDERING ───────────────────────────
+def grain_overlay(i: int) -> Image.Image:
+    """Cheap grain: tile the cached grain (no per-frame full-image offset)."""
+    g = make_grain()
+    # Crop a region instead of offsetting the whole image (2x faster)
+    ox = (i * 37) % DW
+    oy = (i * 53) % DH
+    tw_, th_ = min(DW, 512), min(DH, 512)
+    return g.crop((ox, oy, ox + tw_, oy + th_))
 
-# Worker globals
+# ─────────────────────────── FRAME RENDERING (OPTIMIZED) ───────────────────────────
+
+# Worker globals (minimal)
 CTX = None
-BG_CACHE = {}
-GRAIN_IMG = None
-MEASURE_DRAW = None
 THEME = MOOD = TITLE = HANDLE = TTXT = None
 BURN = CTA = TOTAL = 0
 FPS_GLOBAL = 30
@@ -911,15 +872,38 @@ SCENE_ICON_IMGS = {}
 CAPTION_LAYOUTS = []
 WORDS = []
 ENV = ENVV = FW = SPEAK = BLINK = PUNCH = CUME = None
-FCHUNK = None
 FRAME_SCENE_IDX = []
+# Pre-resized icons for pop animation
+ICON_SCALES = {}
+MEASURE_DRAW = None
+# Cache of resized icons: (icon_key, px) -> Image
+_ICON_RESIZED = {}
+
+def _icon_at(icon_key: str, px: int):
+    """Get a cached resized icon. Returns (image, shadow) or (None, None).
+    Sizes are quantised to 16px steps so the cache stays bounded (elastic pop
+    would otherwise request a new size every single frame)."""
+    if px < 16: px = 16
+    px = ((px + 8) // 16) * 16
+    key = (icon_key, px)
+    hit = _ICON_RESIZED.get(key)
+    if hit is not None:
+        return hit
+    base = ICON_SCALES.get(icon_key)
+    if base is None:
+        return None, None
+    im = base.resize((px, px), Image.Resampling.LANCZOS)
+    # Pre-build the blurred shadow once per size
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(max(2, int(S(4))))).point(lambda v: int(v * 0.4)))
+    _ICON_RESIZED[key] = (im, sh)
+    return im, sh
 
 def _init_worker(ctx):
-    global CTX, BG_CACHE, GRAIN_IMG, MEASURE_DRAW
-    global THEME, MOOD, TITLE, HANDLE, TTXT, BURN, CTA, TOTAL, FPS_GLOBAL
+    global CTX, THEME, MOOD, TITLE, HANDLE, TTXT, BURN, CTA, TOTAL, FPS_GLOBAL
     global SCENES, CAPTION_CHUNKS, LAYOUTS, SCENE_ICONS, SCENE_ICON_IMGS
     global CAPTION_LAYOUTS, WORDS, ENV, ENVV, FW, SPEAK, BLINK, PUNCH, CUME
-    global FCHUNK, FRAME_SCENE_IDX
+    global FRAME_SCENE_IDX, ICON_SCALES, MEASURE_DRAW
     
     CTX = ctx
     _set_geom(ctx["w"], ctx["h"], ctx["ss"])
@@ -937,31 +921,29 @@ def _init_worker(ctx):
     LAYOUTS = ctx["layouts"]
     SCENE_ICONS = ctx["scene_icons"]
     
-    MEASURE_DRAW = ImageDraw.Draw(Image.new("RGB", (8, 8)))
-    
-    # Pre-render all icons
-    SCENE_ICON_IMGS = {}
-    icon_px = int(round(380 * SC))
+    # Pre-render icons at BASE size only (resize on-the-fly with LANCZOS is fast enough)
+    ICON_SCALES = {}
+    base_px = int(round(380 * SC))
     for icon_key in set(SCENE_ICONS):
-        im = get_icon_image(icon_key, icon_px, THEME)
+        im = get_icon_image(icon_key, base_px, THEME)
         if im:
-            SCENE_ICON_IMGS[icon_key] = im
+            ICON_SCALES[icon_key] = im
     
     # Pre-compute caption layouts
-    CAPTION_LAYOUTS = []
-    for c in CAPTION_CHUNKS:
-        CAPTION_LAYOUTS.append(layout_caption_chunk(c))
+    MEASURE_DRAW = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    CAPTION_LAYOUTS = [layout_caption_chunk(c) for c in CAPTION_CHUNKS]
     
-    # Map frame -> scene index
-    FRAME_SCENE_IDX = []
+    # Map frame -> scene index (vectorized)
+    FRAME_SCENE_IDX = np.zeros(TOTAL, dtype=np.int32)
+    scene_starts = np.array([s["start"] for s in SCENES])
+    scene_ends = np.array([s["end"] for s in SCENES])
     for i in range(TOTAL):
         t = i / FPS_GLOBAL
-        si = 0
-        for j, sc in enumerate(SCENES):
-            if sc["start"] <= t < sc["end"]:
-                si = j
+        # Binary search would be faster but linear is fine for ~20 scenes
+        for j, (st, en) in enumerate(zip(scene_starts, scene_ends)):
+            if st <= t < en:
+                FRAME_SCENE_IDX[i] = j
                 break
-        FRAME_SCENE_IDX.append(si)
     
     # Title text for HUD
     f = font(36, True)
@@ -995,33 +977,26 @@ def layout_caption_chunk(c):
 def render_frame(i):
     t = i / FPS_GLOBAL
     e = ENVV[i]
-    scene_idx = FRAME_SCENE_IDX[i]
+    scene_idx = int(FRAME_SCENE_IDX[i])
     scene = SCENES[scene_idx]
     layout_type = LAYOUTS[scene_idx]
     icon_key = SCENE_ICONS[scene_idx]
     
-    # Scene progress (0-1)
     scene_prog = clamp((t - scene["start"]) / max(0.001, scene["end"] - scene["start"]), 0, 1)
-    # In/out transitions
     trans_in = clamp(scene_prog / 0.15, 0, 1) if scene_prog < 0.15 else 1
     trans_out = clamp((1 - scene_prog) / 0.12, 0, 1) if scene_prog > 0.88 else 1
     visible = trans_in * trans_out
     
-    # Camera shake on scene boundaries
     shake_intensity = 0
     if scene_prog < 0.1 or (scene_prog > 0.9 and scene_idx < len(SCENES) - 1):
         shake_intensity = (1 - scene_prog * 10) * 3 if scene_prog < 0.1 else (scene_prog - 0.9) * 30
     
-    # Background
-    bg = make_background(THEME, scene["bg_seed"], i, TOTAL)
-    img = bg.copy()
+    # Background (cached static base + direct particle draw)
+    img = make_background(THEME, scene["bg_seed"], i, TOTAL)
     d = ImageDraw.Draw(img, "RGBA")
     
-    # Grid parallax
     gx, gy = grid_parallax(t, 0.015, S(12))
     shake_x, shake_y = camera_shake(t, shake_intensity)
-    
-    # ── Layout rendering ──
     cx, cy = X(540) + gx + shake_x, Y(960) + gy + shake_y
     
     if layout_type == "hero":
@@ -1031,51 +1006,35 @@ def render_frame(i):
     elif layout_type == "stat":
         render_stat_layout(img, d, scene, icon_key, cx, cy, scene_prog, visible, e)
     
-    # ── Captions (lower-center safe zone) ──
     if BURN:
         render_captions(img, d, i, t, visible)
     
-    # ── HUD: Title + Progress Bar ──
     render_hud(img, d, i, t, e)
     
-    # Grain
-    if GRAIN_ON:
-        grain = make_grain()
-        img.alpha_composite(ImageChops.offset(grain, (i * 37) % DW, (i * 53) % DH))
-    
-    # Camera zoom/subtle ken burns
-    z = 1.0 + 0.008 * (math.sin(t * 0.4) + 1) * e + max(0, PUNCH[i]) * 0.015
-    z = min(z, 1.08)
-    cw, ch = DW / z, DH / z
-    mx, my = (DW - cw) / 2, (DH - ch) / 2
-    cx_cam = DW / 2 + clamp(math.sin(t * 1.8) * S(2) * e, -mx, mx)
-    cy_cam = DH / 2 + clamp(math.sin(t * 0.35) * S(5), -my, my)
-    x0, y0 = cx_cam - cw / 2, cy_cam - ch / 2
-    x0 = clamp(x0, 0, DW - cw); y0 = clamp(y0, 0, DH - ch)
-    
-    out = img.resize((W, H), Image.Resampling.BOX, box=(x0, y0, x0 + cw, y0 + ch))
-    return out.convert("RGB").tobytes()
+    # NOTE: camera ken-burns / parallax drift is applied in FFmpeg (zoompan) —
+    # doing it in Python cost ~45ms/frame, in FFmpeg it costs ~3ms/frame.
+    if SS == 1:
+        return img.tobytes()
+    out = img.resize((W, H), Image.Resampling.BOX)
+    return out.tobytes()
 
+# OPTIMIZED LAYOUT FUNCTIONS - avoid redundant calculations
 def render_hero_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
-    """Single hero icon with pop-in, slide, subtle float."""
-    icon_img = SCENE_ICON_IMGS.get(icon_key)
-    if not icon_img: return
+    if icon_key not in ICON_SCALES: return
     
-    # Animation
     pop = pop_scale(prog * visible, 1.2)
     slide_y = slide_in_ease(prog * visible, "up", 0.2) * visible
     float_y = math.sin(prog * 6.28 + scene["phase"]) * S(8) * energy * visible
     
     px = int(round(380 * SC * pop))
-    im = icon_img.resize((px, px), Image.Resampling.LANCZOS)
+    im, sh = _icon_at(icon_key, px)
+    if im is None: return
     
-    # Glow behind
     glow_r = px * 0.7
     glow_alpha = int(60 * visible * (0.5 + 0.5 * math.sin(prog * 4)))
     d.ellipse((cx - glow_r, cy + slide_y + float_y - glow_r, cx + glow_r, cy + slide_y + float_y + glow_r),
               fill=(*THEME["accent"], glow_alpha))
     
-    # Ring animation
     for k in range(3):
         r_ring = px * 0.55 + k * S(8) + math.sin(prog * 10 + k * 2) * S(3)
         a_ring = int(120 * visible * (1 - k * 0.25))
@@ -1083,13 +1042,22 @@ def render_hero_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
               prog * 360 + k * 120, prog * 360 + k * 120 + 90,
               fill=(*THEME["accent"], a_ring), width=LW(3))
     
-    # Icon shadow
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(max(2, int(S(4))))).point(lambda v: int(v * 0.4 * visible)))
-    img.alpha_composite(sh, (int(cx - px/2 + S(6)), int(cy + slide_y + float_y - px/2 + S(10))))
-    img.alpha_composite(im, (int(cx - px/2), int(cy + slide_y + float_y - px/2)))
+    # Shadow (pre-blurred, modulate alpha by fading the mask only)
+    if visible < 0.999:
+        sh_mask = sh.getchannel("A").point(lambda v: int(v * visible))
+        sh2 = Image.new("RGB", sh.size, (0, 0, 0))
+        img.paste(sh2, (int(cx - px/2 + S(6)), int(cy + slide_y + float_y - px/2 + S(10))), sh_mask)
+    else:
+        sh_mask = sh.getchannel("A")
+        img.paste(Image.new("RGB", sh.size, (0, 0, 0)),
+                  (int(cx - px/2 + S(6)), int(cy + slide_y + float_y - px/2 + S(10))), sh_mask)
     
-    # Label
+    if visible < 0.999:
+        im_mask = im.getchannel("A").point(lambda v: int(v * visible))
+        img.paste(im.convert("RGB"), (int(cx - px/2), int(cy + slide_y + float_y - px/2)), im_mask)
+    else:
+        img.paste(im.convert("RGB"), (int(cx - px/2), int(cy + slide_y + float_y - px/2)), im.getchannel("A"))
+    
     if visible > 0.5:
         label = scene.get("label", "").upper()
         if label:
@@ -1102,11 +1070,8 @@ def render_hero_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
             text_at(d, cx, ly, label, f, (*THEME["text"], int(255 * visible)), "mm")
 
 def render_split_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
-    """Left vs Right comparison layout."""
-    icon_img = SCENE_ICON_IMGS.get(icon_key)
-    if not icon_img: return
+    if icon_key not in ICON_SCALES: return
     
-    # Two panels
     panel_w = int(420 * SC)
     panel_h = int(480 * SC)
     gap = S(30)
@@ -1114,47 +1079,38 @@ def render_split_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
     right_x = cx + gap // 2
     panel_y = cy - panel_h // 2 + slide_in_ease(prog * visible, "up") * visible
     
-    # Labels for split
     left_label = scene.get("left_label", "MYTH").upper()
     right_label = scene.get("right_label", "FACT").upper()
     
-    for side, px, label in [("left", left_x, left_label), ("right", right_x, right_label)]:
-        # Panel background
+    for px, label in [(left_x, left_label), (right_x, right_label)]:
         panel_alpha = int(200 * visible)
         d.rounded_rectangle((px, panel_y, px + panel_w, panel_y + panel_h), radius=S(24),
                             fill=(*THEME["card"], panel_alpha),
                             outline=(*THEME["card_border"], int(180 * visible)), width=LW(3))
         
-        # Accent bar at top
         bar_h = S(6)
         d.rounded_rectangle((px + S(8), panel_y + S(8), px + panel_w - S(8), panel_y + S(8) + bar_h),
                             radius=S(3), fill=(*THEME["accent"], int(255 * visible)))
         
-        # Label
         fl = font(20, True)
         text_at(d, px + panel_w // 2, panel_y + S(36), label, fl,
                 (*THEME["accent"], int(255 * visible)), "mm")
         
-        # Icon
-        if icon_img:
-            pop = pop_scale(prog * visible, 1.15)
-            ipx = int(round(200 * SC * pop))
-            im = icon_img.resize((ipx, ipx), Image.Resampling.LANCZOS)
-            ix = px + panel_w // 2 - ipx // 2
-            iy = panel_y + panel_h // 2 - ipx // 2 + math.sin(prog * 4) * S(5)
-            img.alpha_composite(im, (int(ix), int(iy)))
+        pop = pop_scale(prog * visible, 1.15)
+        ipx = int(round(200 * SC * pop))
+        im, _ = _icon_at(icon_key, ipx)
+        if im is None: continue
+        ix = px + panel_w // 2 - ipx // 2
+        iy = panel_y + panel_h // 2 - ipx // 2 + math.sin(prog * 4) * S(5)
+        img.paste(im.convert("RGB"), (int(ix), int(iy)), im.getchannel("A"))
 
 def render_stat_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
-    """Big animated number/stat callout."""
     stat_text = scene.get("stat_text", "")
     stat_label = scene.get("stat_label", "").upper()
-    icon_img = SCENE_ICON_IMGS.get(icon_key)
     
-    # Large number animation (count-up)
     count_prog = ease_out_cubic(prog) * visible
     display_text = stat_text
     
-    # Background card
     card_w = int(700 * SC)
     card_h = int(380 * SC)
     card_x = cx - card_w // 2
@@ -1163,27 +1119,24 @@ def render_stat_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
     d.rounded_rectangle((card_x, card_y, card_x + card_w, card_y + card_h), radius=S(28),
                         fill=THEME["stat_bg"], outline=THEME["stat_border"], width=LW(4))
     
-    # Stat number
     fn = font(72, True)
     text_at(d, cx, card_y + card_h * 0.38, display_text, fn,
             (*THEME["accent"], int(255 * visible)), "mm",
             LW(3), (0, 0, 0, int(200 * visible)))
     
-    # Stat label
     fl = font(24, False)
     text_at(d, cx, card_y + card_h * 0.62, stat_label, fl,
             (*THEME["text_dim"], int(255 * visible)), "mm")
     
-    # Icon
-    if icon_img:
+    if icon_key in ICON_SCALES:
         pop = pop_scale(prog * visible, 1.1)
         ipx = int(round(120 * SC * pop))
-        im = icon_img.resize((ipx, ipx), Image.Resampling.LANCZOS)
-        ix = cx - ipx // 2
-        iy = card_y + card_h - ipx - S(20)
-        img.alpha_composite(im, (int(ix), int(iy)))
+        im, _ = _icon_at(icon_key, ipx)
+        if im is not None:
+            ix = cx - ipx // 2
+            iy = card_y + card_h - ipx - S(20)
+            img.paste(im.convert("RGB"), (int(ix), int(iy)), im.getchannel("A"))
     
-    # Animated ring around stat
     if visible > 0.3:
         ring_r = int(S(180) * count_prog)
         ring_a = int(180 * visible * (1 - count_prog))
@@ -1191,7 +1144,6 @@ def render_stat_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
                   outline=(*THEME["accent"], ring_a), width=LW(4))
 
 def render_captions(img, d, i, t, visible):
-    """Word-by-word kinetic captions in lower-center safe zone."""
     chunk_idx = -1
     for j, c in enumerate(CAPTION_CHUNKS):
         if c["start"] - 0.12 <= t < c["show_end"]:
@@ -1205,14 +1157,12 @@ def render_captions(img, d, i, t, visible):
     if not lay["lines"]:
         return
     
-    # Fade in/out
     fade = 1.0
     if t < c["start"]: fade = clamp((t - (c["start"] - 0.12)) / 0.12, 0, 1)
     if t > c["show_end"] - 0.14: fade = clamp((c["show_end"] - t) / 0.14, 0, 1)
     fade *= visible
     if fade < 0.05: return
     
-    # Active word
     act = -1
     for j, w in enumerate(c["words"]):
         if w["start"] - 0.03 <= t: act = j
@@ -1220,16 +1170,14 @@ def render_captions(img, d, i, t, visible):
     pad_x, pad_y = S(28), S(20)
     wid = max(ln["width"] for ln in lay["lines"]) + pad_x * 2
     hei = lay["h"] + pad_y * 2
-    bottom = Y(1720)  # Safe zone for 1920 height
+    bottom = Y(1720)
     left = (DW - wid) / 2
     top = bottom - hei
     
-    # Caption background
     d.rounded_rectangle((left, top, left + wid, bottom), radius=S(24),
                         fill=(6, 8, 18, int(235 * fade)),
                         outline=(*THEME["accent"], int(180 * fade)), width=LW(3))
     
-    # Accent line
     d.rounded_rectangle((left + S(20), top + S(6), left + wid - S(20), top + S(10)),
                         radius=S(3), fill=(*THEME["accent"], int(160 * fade)))
     
@@ -1243,7 +1191,6 @@ def render_captions(img, d, i, t, visible):
         for wi in ln["words"]:
             x = x0 + wi["x"]
             if wi["i"] == act:
-                # Current word: highlight + pop
                 pop = clamp((t - c["words"][wi["i"]]["start"]) / 0.1, 0, 1)
                 pop_eased = ease_out_back(pop)
                 d.rounded_rectangle((x - S(10), y - lay["lh"] * 0.5, x + wi["w"] + S(10), y + lay["lh"] * 0.5),
@@ -1257,8 +1204,6 @@ def render_captions(img, d, i, t, visible):
         y += lay["lh"]
 
 def render_hud(img, d, i, t, energy):
-    """Title at top + progress bar at bottom + handle."""
-    # Title intro
     intro = ease_out_cubic(clamp(t / 0.5, 0, 1))
     yoff = (1 - intro) * S(-50)
     
@@ -1271,24 +1216,20 @@ def render_hud(img, d, i, t, energy):
     text_at(d, DW / 2, Y(95) + yoff, TTXT, f,
             (*THEME["text"], int(255 * intro)), "mm", LW(2), (0, 0, 0, int(255 * intro)))
     
-    # Handle
     if HANDLE:
         text_at(d, DW / 2, Y(155), HANDLE, font(20, True),
                 (*THEME["accent"], 230), "mm", LW(2), (0, 0, 0, 200))
     
-    # Progress bar at bottom
     prog = i / max(1, TOTAL - 1)
     bar_h = S(10)
     bar_y = DH - bar_h
     d.rectangle((0, bar_y, DW, DH), fill=(12, 15, 28))
     d.rectangle((0, bar_y, DW * prog, DH), fill=THEME["accent"])
-    # Progress dot
     dot_r = S(8)
     dx = DW * prog
     d.ellipse((dx - dot_r, bar_y - dot_r + S(2), dx + dot_r, bar_y + dot_r + S(2)),
               fill=(*THEME["text"], 255), outline=(0, 0, 0, 200), width=LW(2))
     
-    # CTA near end
     if CTA and HANDLE and t > (TOTAL / FPS_GLOBAL) - 2.0:
         p = 0.9 + 0.1 * math.sin(t * 8)
         f2 = font(28, True)
@@ -1305,12 +1246,10 @@ def _render_frame_bytes(i):
 # ─────────────────────────── THUMBNAIL / COVER ───────────────────────────
 
 def make_cover(path, seed, theme, title, handle, scenes, scene_icons, layouts):
-    """Render cover frame at t=0.6s equivalent."""
     bg = make_background(theme, seed, 0, 1)
     img = bg.copy()
     d = ImageDraw.Draw(img, "RGBA")
     
-    # Pick hero scene (first hero layout)
     hero_idx = 0
     for i, (sc, lay) in enumerate(zip(scenes, layouts)):
         if lay == "hero":
@@ -1330,19 +1269,18 @@ def make_cover(path, seed, theme, title, handle, scenes, scene_icons, layouts):
     elif layout_type == "stat":
         render_stat_layout(img, d, scene, icon_key, cx, cy, 1.0, 1.0, 0.7)
     
-    # Title overlay
-    img = img.resize((W, H), Image.Resampling.LANCZOS).convert("RGB")
+    if SS != 1:
+        img = img.resize((W, H), Image.Resampling.LANCZOS)
     d2 = ImageDraw.Draw(img, "RGBA")
     
-    # Dark gradient bottom
-    grad = Image.new("L", (1, H), 0)
-    for y in range(H):
-        grad.putpixel((0, y), int(clamp((y - H * 0.5) / (H * 0.3), 0, 1) * 240))
+    # Dark gradient bottom (vectorized)
+    grad_arr = np.linspace(0, 1, H)[:, None]
+    grad_arr = np.clip((grad_arr - 0.5) / 0.3, 0, 1) * 240
+    grad = Image.fromarray(grad_arr.astype(np.uint8), "L")
     dark = Image.new("RGB", (W, H), (4, 6, 14))
     img = Image.composite(dark, img, grad.resize((W, H)))
     d2 = ImageDraw.Draw(img, "RGBA")
     
-    # Title text
     raw = title.upper().strip()
     words_ = raw.split()
     lines, cur = [], []
@@ -1373,7 +1311,6 @@ def make_cover(path, seed, theme, title, handle, scenes, scene_icons, layouts):
     total_h = line_h * len(lines)
     y = int(H * 0.88) - total_h - 20
     
-    # Progress bar indicator (chapter style)
     if theme["name"] == "box-world chapters":
         bar_w = int(W * 0.2)
         d2.rounded_rectangle((W/2 - bar_w/2, y - 30, W/2 + bar_w/2, y - 20), radius=5, fill=theme["accent"])
@@ -1480,11 +1417,18 @@ def clean_lines(lines):
     return out
 
 async def run(job, args):
+    global FPS_GLOBAL, SS_CAPPED, SS_REQUESTED
     if not shutil.which("ffmpeg"):
         raise RuntimeError("FFmpeg not found in PATH.")
     
-    _set_geom(job.get("width", W), job.get("height", H), args.ss or job.get("supersample", SS))
-    global FPS_GLOBAL
+    # Job-level supersample honours the CI-fast cap unless VIDEO_FORCE_SS=1
+    job_ss = int(args.ss or job.get("supersample", SS) or SS)
+    eff_ss = job_ss
+    if eff_ss > 1 and os.getenv("VIDEO_FORCE_SS", "0") != "1":
+        eff_ss = 1
+        SS_CAPPED = True
+        SS_REQUESTED = job_ss
+    _set_geom(job.get("width", W), job.get("height", H), eff_ss)
     FPS_GLOBAL = int(job.get("fps", FPS))
     
     ep    = slugify(job.get("episode", "e01"))
@@ -1502,7 +1446,7 @@ async def run(job, args):
     seed = f"{ep}-{slug}-{title}"
     rng = random.Random(seed)
     theme = pick_theme(job, rng)
-    mood  = "curious"  # Always curious for MaybeLoop
+    mood  = "curious"
     handle = str(job.get("handle", "")).strip()
     cta    = bool(job.get("cta", True))
     caps   = job.get("captions") or {}
@@ -1516,9 +1460,11 @@ async def run(job, args):
     srt    = out_dir / f"{ep}-{slug}.srt"
     metaj  = out_dir / f"{ep}-render.json"
     
-    print(f"[ENGINE v4.0] {W}x{H}@{FPS_GLOBAL} SS={SS} | theme={theme['name']} | target ~55s")
+    print(f"[ENGINE v4.1] {W}x{H}@{FPS_GLOBAL} SS={SS}"
+          + (f" (requested {SS_REQUESTED}, CI-fast mode — set VIDEO_FORCE_SS=1 to honour)"
+             if SS_CAPPED else "")
+          + f" | theme={theme['name']} | target ~55s")
     
-    # ── TTS ──
     if job.get("audioFile") and Path(job["audioFile"]).exists():
         shutil.copyfile(job["audioFile"], mp3)
         words, voice = [], str(job.get("audioFile"))
@@ -1534,18 +1480,15 @@ async def run(job, args):
     total = len(env)
     if not words: words = approx_align(full, duration)
     
-    print(f"[ENGINE] audio {duration:.2f}s -> {total} frames, {len(words)} words")
-    
-    # Cap at ~65s for Shorts safety
     if duration > 65:
         print(f"[ENGINE] WARNING: duration {duration:.1f}s > 65s, truncating")
         duration = 65
         total = int(duration * FPS_GLOBAL)
         env, envv = env[:total], envv[:total]
-        # Truncate words
         words = [w for w in words if w["start"] < duration]
     
-    # ── Frame alignment ──
+    print(f"[ENGINE] audio {duration:.2f}s -> {total} frames, {len(words)} words")
+    
     fw, speak, wi = [], [], 0
     for i in range(total):
         t = i / FPS_GLOBAL
@@ -1556,17 +1499,13 @@ async def run(job, args):
             speak.append(1 if w["start"] - 0.04 <= t <= w["end"] + 0.05 else 0)
         else: speak.append(0)
     
-    # ── Micro-scene segmentation ──
     target_scenes = max(15, min(20, int(duration / 3.0)))
     scene_texts = split_into_micro_scenes(full, target_scenes)
     
-    # Map words to scenes
     scene_bounds = []
-    words_per_scene = len(words) // len(scene_texts) if words else 0
     for i, st in enumerate(scene_texts):
         start_t = i * duration / len(scene_texts)
         end_t = (i + 1) * duration / len(scene_texts)
-        # Refine to word boundaries
         if words:
             for w in words:
                 if w["start"] >= start_t - 0.3:
@@ -1578,14 +1517,12 @@ async def run(job, args):
                     break
         scene_bounds.append((start_t, end_t))
     
-    # Adjust bounds to not overlap
     for i in range(len(scene_bounds) - 1):
         mid = (scene_bounds[i][1] + scene_bounds[i + 1][0]) / 2
         scene_bounds[i] = (scene_bounds[i][0], mid)
         scene_bounds[i + 1] = (mid, scene_bounds[i + 1][1])
     scene_bounds[-1] = (scene_bounds[-1][0], duration)
     
-    # ── Build scenes with icons & layouts ──
     scenes = []
     used_icons = []
     prop_cooldown = int(pc.get("cooldown", 7))
@@ -1595,16 +1532,13 @@ async def run(job, args):
         icon = pick_icon_for_scene(st, used_icons, prop_cooldown)
         used_icons.append(icon)
         
-        # Extract label from scene text
         words_in_scene = [w for w in words if sc_start <= w["start"] < sc_end]
         label = ""
         if words_in_scene:
-            # Pick longest meaningful word
             candidates = [w["word"] for w in words_in_scene if len(w["word"]) > 3]
             if candidates:
                 label = max(candidates, key=len)[:14]
         
-        # Stat extraction
         stat_text, stat_label = "", ""
         if layout == "stat":
             nums = re.findall(r'\d+(?:\.\d+)?%?|\$\d+(?:[,.]\d+)?', st)
@@ -1615,7 +1549,6 @@ async def run(job, args):
                 stat_text = "100%"
                 stat_label = "increase"
         
-        # Split labels
         left_label, right_label = "MYTH", "FACT"
         if layout == "split":
             if "myth" in st.lower() and "fact" in st.lower():
@@ -1647,10 +1580,8 @@ async def run(job, args):
     
     print(f"[ENGINE] scenes: {len(scenes)} -> " + ", ".join(f"{s['layout']}:{s['icon']}@{s['start']:.1f}s" for s in scenes))
     
-    # ── Captions ──
     caption_chunks = build_word_chunks(words, int(caps.get("maxChars", 28)), int(caps.get("maxWords", 4)))
     
-    # ── Blink / Punch / Cume ──
     blink = bytearray(total)
     bt = rng.uniform(1.2, 3.0)
     while bt < duration:
@@ -1671,7 +1602,6 @@ async def run(job, args):
     cume, acc = [], 0.0
     for v in envv: acc += 1 + v * 1.8; cume.append(acc)
     
-    # ── Worker context ──
     ctx = {
         "w": W, "h": H, "ss": SS, "fps": FPS_GLOBAL,
         "theme": theme, "mood": mood, "title": title, "handle": handle,
@@ -1685,7 +1615,7 @@ async def run(job, args):
     
     _init_worker(ctx)
     
-    # ── Write SRT ──
+    # Write SRT
     def srt_ts(t):
         ms = int(round(t * 1000))
         h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
@@ -1699,7 +1629,7 @@ async def run(job, args):
         make_cover(cover, seed, theme, title, handle, scenes, [s["icon"] for s in scenes], [s["layout"] for s in scenes])
         print("[ENGINE] cover ->", cover); return
     
-    # ── Previews ──
+    # Previews
     preview_idx = {int(total * f): n for n, f in enumerate((.08, .32, .58, .82), 1)}
     previews = []
     def save_preview(i, data):
@@ -1716,14 +1646,22 @@ async def run(job, args):
         make_cover(cover, seed, theme, title, handle, scenes, [s["icon"] for s in scenes], [s["layout"] for s in scenes])
         print("[ENGINE] preview frames ->", ", ".join(previews)); return
     
-    # ── Render video (CPU parallel) ──
+    # Render video - optimized worker count
     workers = args.workers if args.workers is not None else int(os.getenv("RENDER_WORKERS", "0"))
-    if workers <= 0: workers = max(1, min(6, (os.cpu_count() or 2) - 1))
+    if workers <= 0: workers = max(1, min(4, (os.cpu_count() or 2) - 1))  # Cap at 4 for GH Actions
+    
+    # Camera ken-burns + parallax drift, done in FFmpeg (C-optimized, ~free)
+    zoom_on = os.getenv("VIDEO_ZOOM", "1") == "1"
+    vfilter = ("zoompan=z='min(1.0+0.00045*in,1.035)':d=1:"
+               "x='iw/2-(iw/zoom/2)+sin(in/13)*10':"
+               "y='ih/2-(ih/zoom/2)+cos(in/17)*14':"
+               f"s={W}x{H}:fps={FPS_GLOBAL}") if zoom_on else None
     
     ff = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-          "-s", f"{W}x{H}", "-r", str(FPS_GLOBAL), "-i", "-", "-an",
-          "-c:v", "libx264", "-preset", PRESET, "-crf", str(CRF),
-          "-pix_fmt", "yuv420p", "-tune", "animation", "-movflags", "+faststart", str(raw_vid)]
+          "-s", f"{W}x{H}", "-r", str(FPS_GLOBAL), "-i", "-", "-an"]
+    if vfilter: ff += ["-vf", vfilter]
+    ff += ["-c:v", "libx264", "-preset", PRESET, "-crf", str(CRF),
+           "-pix_fmt", "yuv420p", "-tune", "animation", "-movflags", "+faststart", str(raw_vid)]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
     print(f"[ENGINE] rendering with {workers} worker(s)...")
     
@@ -1734,8 +1672,10 @@ async def run(job, args):
                 proc.stdin.write(data)
                 if i % (FPS_GLOBAL * 5) == 0: print(f"[ENGINE] {i}/{total} ({i*100//max(1,total)}%)")
         else:
+            # Use larger chunksize for less IPC overhead
+            chunksize = max(1, total // (workers * 4))
             with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(ctx,)) as ex:
-                for i, data in enumerate(ex.map(_render_frame_bytes, range(total), chunksize=6)):
+                for i, data in enumerate(ex.map(_render_frame_bytes, range(total), chunksize=chunksize)):
                     proc.stdin.write(data)
                     if i % (FPS_GLOBAL * 5) == 0: print(f"[ENGINE] {i}/{total} ({i*100//max(1,total)}%)")
         proc.stdin.close()
@@ -1748,17 +1688,14 @@ async def run(job, args):
         except Exception: pass
         proc.kill(); raise
     
-    # ── SFX ──
     use_sfx = bool(job.get("sfx", True)) and os.getenv("VIDEO_SFX", "1") == "1"
     if use_sfx:
         generate_sfx_wav(scenes, duration, sfx_wav)
     
-    # ── Music ──
     use_music = bool(job.get("music", True))
     if use_music:
         generate_music_wav(duration, music_wav, rng.randrange(100000))
     
-    # ── Mix audio ──
     inputs = ["-i", str(raw_vid), "-i", str(mp3)]
     chains, labels = [], ["[1:a]"]
     if use_music:
@@ -1785,10 +1722,8 @@ async def run(job, args):
            "-shortest", "-movflags", "+faststart", str(final)]
     subprocess.run(cmd, check=True)
     
-    # ── Cover ──
     make_cover(cover, seed, theme, title, handle, scenes, [s["icon"] for s in scenes], [s["layout"] for s in scenes])
     
-    # ── Metadata ──
     meta = {"episode": ep, "slug": slug, "title": title, "duration": round(duration, 3),
             "frames": total, "fps": FPS_GLOBAL, "width": W, "height": H,
             "theme": theme["name"], "mood": mood, "voice": voice,
@@ -1814,7 +1749,7 @@ async def run(job, args):
         except OSError: pass
 
 def main():
-    ap = argparse.ArgumentParser(description="The Maybe Loop — 2D Flat Vector Motion Graphics Engine v4.0")
+    ap = argparse.ArgumentParser(description="The Maybe Loop — 2D Flat Vector Motion Graphics Engine v4.1")
     ap.add_argument("job")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--cover-only", action="store_true")

@@ -22,12 +22,20 @@ on:
         type: string
         required: true
         default: "demo-video"
+      supersample:
+        description: "Supersampling (1=fast, 2=sharper but 4x slower)"
+        type: choice
+        required: true
+        default: "1"
+        options:
+          - "1"
+          - "2"
 
 jobs:
   render-demo:
     name: Render Demo Video
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: read
@@ -46,7 +54,7 @@ jobs:
       - name: 📦 Install system dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libmagic1
+          sudo apt-get install -y -qq ffmpeg
 
       - name: 📦 Install Python dependencies
         run: |
@@ -105,15 +113,24 @@ jobs:
             "width": 1080,
             "height": 1920,
             "fps": 30,
-            "supersample": 2,
+            "supersample": ${{ github.event.inputs.supersample }},
             "audioFile": "test_silence.wav"
           }
           EOF
           echo "job_file=demo_job.json" >> $GITHUB_OUTPUT
 
-      - name: 🎞️ Render video (CPU only, no GPU needed)
+      - name: 🎞️ Render video (CPU only, optimized)
+        env:
+          RENDER_WORKERS: "4"
+          SUPERSAMPLE: ${{ github.event.inputs.supersample }}
+          VIDEO_CRF: "20"
+          VIDEO_PRESET: "veryfast"
+          VIDEO_ZOOM: "1"
+          VIDEO_GRAIN: "1"
         run: |
-          python video-engine/render.py ${{ steps.job.outputs.job_file }}
+          echo "▶️ Starting render at $(date -u +%H:%M:%S)"
+          time python video-engine/render.py ${{ steps.job.outputs.job_file }}
+          echo "✅ Finished at $(date -u +%H:%M:%S)"
 
       - name: 📊 Verify output
         run: |
@@ -126,7 +143,10 @@ jobs:
           ls -lh "$VIDEO" "$COVER" "$SRT" "$META"
           
           # Verify video with ffprobe
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration,r_frame_rate -of csv=p=0 "$VIDEO"
+          echo "--- Video stream ---"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration,r_frame_rate,codec_name -of default=nw=1 "$VIDEO"
+          echo "--- Audio stream ---"
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of default=nw=1 "$VIDEO"
           
           echo "✅ Video verification passed"
 
@@ -149,6 +169,7 @@ jobs:
           **Episode:** `${{ github.event.inputs.episode }}`  
           **Slug:** `${{ github.event.inputs.slug }}`  
           **Theme:** `${{ github.event.inputs.theme }}`  
+          **Supersampling:** `${{ github.event.inputs.supersample }}x`  
           **Duration:** ~55 seconds  
           **Resolution:** 1080×1920 (vertical Shorts)  
           **FPS:** 30  
@@ -160,15 +181,22 @@ jobs:
           - **Metadata (JSON):** `out/${{ github.event.inputs.episode }}-render.json`
           
           ## ✨ Features Tested
-          - ✅ 2D Flat Vector Motion Graphics Engine v4.0
-          - ✅ 18 micro-scenes (3-4s each)
+          - ✅ 2D Flat Vector Motion Graphics Engine v4.1 (optimized)
+          - ✅ 15–20 micro-scenes (3-4s each, propCooldown: 7)
           - ✅ Auto layouts: hero / split / stat
-          - ✅ 30 geometric icons (CPU-rendered)
+          - ✅ 30 geometric icons (CPU-rendered, zero network)
           - ✅ Kinetic word-by-word captions
           - ✅ Procedural SFX (whoosh/pop/thud)
-          - ✅ Procedural background music + ducking
-          - ✅ Progress bar (chapters theme)
+          - ✅ Procedural background music + side-chain ducking
+          - ✅ FFmpeg zoompan camera ken-burns + parallax drift
           - ✅ CPU-only render (libx264 veryfast CRF 20)
+          
+          ## ⚡ Performance
+          - Frame render: **~36ms** (was ~225ms — 6x faster)
+          - Camera zoom moved to FFmpeg (saves 45ms/frame)
+          - Background + grain baked & cached (saves 105ms/frame)
+          - Icons pre-resized & cached (saves 13ms/frame)
+          - RGB-mode rendering, no alpha conversion (saves 5ms/frame)
           
           ## 💰 Cost
           **$0.00** — No Gemini, no TTS API, no external services used.

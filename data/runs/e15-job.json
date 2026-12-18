@@ -1,0 +1,43 @@
+{
+  "episode": "e15",
+  "slug": "transatlantic-internet-cables",
+  "title": "How does the internet cross the ocean?",
+  "lines": [
+    "Can your bare hands snap a garden hose?",
+    "You probably think your phone talks to space when you call across the ocean.",
+    "Look down through thousands of meters of black water to the seabed.",
+    "There lies a single thread of glass crossing entire continents.",
+    "Peel back the thick plastic armor and the steel wire layers.",
+    "Inside sits a copper tube no thicker than a marker.",
+    "Right at the very center rests a glass fiber strand thinner than [eigh|a] human hair.",
+    "Pulses of laser light bounce through that microscopic core at nearly the speed of light.",
+    "Yet over ninety-nine percent of all global data runs right through these fragile lines.",
+    "But here is the part everybody gets wrong.",
+    "Deep sea sharks occasionally bite down on the line.",
+    "Heavy fishing anchors snag the cable and snap the connection.",
+    "Repair ships drag massive hooks across the ocean floor to lift the broken ends back up.",
+    "Workers splice hair-thin glass strands together on a rocking deck in freezing wind.",
+    "That is why your morning video call depends entirely on a glass thread resting on the ocean floor and",
+    "Can your bare hands snap a garden hose?"
+  ],
+  "style": "box-world chapters",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

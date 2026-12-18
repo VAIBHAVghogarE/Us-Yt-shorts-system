@@ -6,7 +6,10 @@
     "strategy",
     "script",
     "factcheck",
-    "style"
+    "style",
+    "video",
+    "framecheck",
+    "cover"
   ],
   "log": [
     "11:25:51 PM research: Zack D. Films: 29 videos, normal 3,141,788 views",
@@ -23,7 +26,12 @@
     "11:26:30 PM strategy: \"Undersea internet cables\" because It leverages an outperforming proven topic (8.3M views) with a shocking visual contrast between massive global infrastructure and the surprising physical fragility of the cables.",
     "11:26:44 PM script: \"How does the internet cross the ocean?\", 16 lines, 194 words (hook type Challenge)",
     "11:26:50 PM factcheck: passed (8 sources, provider nvidia-nim:nvidia/nemotron-3.5-bolt-e4b)",
-    "11:26:50 PM style: box-world chapters"
+    "11:26:50 PM style: box-world chapters",
+    "11:28:19 PM props: auto keyword mode (no LLM call)",
+    "11:28:19 PM video: rendering e15 (engine v3, auto-props)...",
+    "11:33:18 PM video: e15 ready (8.7 MB, props: none)",
+    "11:33:19 PM framecheck: passed — 480x854, 63.7s, audio aac, cover ready, 22 scenes, planner nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
+    "11:33:25 PM cover+caption: \"Why the internet relies on hair-thin ocean glass\" (cover: attached)"
   ],
   "current": null,
   "failed": null,
@@ -249,5 +257,395 @@
       "progress": true,
       "chapters": true
     }
+  },
+  "propPlan": null,
+  "episode": "e15",
+  "videoFile": "out/e15-transatlantic-internet-cables.mp4",
+  "coverFile": "out/e15-cover.jpg",
+  "render": {
+    "engine": "v9-3d-remotion-three",
+    "episode": "e15",
+    "slug": "transatlantic-internet-cables",
+    "title": "How does the internet cross the ocean?",
+    "handle": "@TheMaybeLoop",
+    "duration": 63.744,
+    "frames": 1912,
+    "fps": 30,
+    "width": 480,
+    "height": 854,
+    "theme": "box-world chapters",
+    "planner": "nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
+    "voice": "en-US-BrianMultilingualNeural",
+    "gl": "swangle",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e15-transatlantic-internet-cables.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e15-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e15-transatlantic-internet-cables.srt",
+    "captions": 57,
+    "words": 192,
+    "scenes": [
+      {
+        "idx": 0,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "curious",
+        "keyword": "SNAP",
+        "number": null,
+        "pair": null,
+        "start": 0,
+        "end": 3.13,
+        "text": "Can your bare hands snap a garden hose? You probably"
+      },
+      {
+        "idx": 1,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "mysterious",
+        "keyword": "SPACE",
+        "number": null,
+        "pair": null,
+        "start": 3.17,
+        "end": 5.85,
+        "text": "think your phone talks to space when you call"
+      },
+      {
+        "idx": 2,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "dolly-in",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "THOUSANDS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 5.89,
+        "end": 8.68,
+        "text": "across the ocean. Look down through thousands of"
+      },
+      {
+        "idx": 3,
+        "template": "comparison",
+        "objectType": "cube",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "mysterious",
+        "keyword": "METERS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 8.72,
+        "end": 11.5,
+        "text": "meters of black water to the seabed. There lies"
+      },
+      {
+        "idx": 4,
+        "template": "object",
+        "objectType": "door",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "CONTINENTS",
+        "number": null,
+        "pair": null,
+        "start": 11.54,
+        "end": 14.52,
+        "text": "a single thread of glass crossing entire continents."
+      },
+      {
+        "idx": 5,
+        "template": "object",
+        "objectType": "door",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "PLASTIC",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 14.56,
+        "end": 17.34,
+        "text": "Peel back the thick plastic armor and the steel"
+      },
+      {
+        "idx": 6,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "TUBE",
+        "number": null,
+        "pair": null,
+        "start": 17.39,
+        "end": 20.27,
+        "text": "wire layers. Inside sits a copper tube no thicker"
+      },
+      {
+        "idx": 7,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "CENTER",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 20.31,
+        "end": 22.99,
+        "text": "than a marker. Right at the very center rests"
+      },
+      {
+        "idx": 8,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "mysterious",
+        "keyword": "STRAND",
+        "number": null,
+        "pair": null,
+        "start": 23.03,
+        "end": 25.96,
+        "text": "a glass fiber strand thinner than eigh human hair."
+      },
+      {
+        "idx": 9,
+        "template": "comparison",
+        "objectType": "orb",
+        "camera": "dolly-in",
+        "colorTheme": "box-world chapters",
+        "mood": "energizing",
+        "keyword": "LIGHT",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 26,
+        "end": 29.03,
+        "text": "Pulses of laser light bounce through that microscopic"
+      },
+      {
+        "idx": 10,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "energizing",
+        "keyword": "SPEED",
+        "number": null,
+        "pair": null,
+        "start": 29.07,
+        "end": 32.01,
+        "text": "core at nearly the speed of light. Yet over ninety"
+      },
+      {
+        "idx": 11,
+        "template": "object",
+        "objectType": "chart",
+        "camera": "top-down",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "PERCENT",
+        "number": "99",
+        "pair": null,
+        "start": 32.05,
+        "end": 34.98,
+        "text": "nine percent of all global data runs right through"
+      },
+      {
+        "idx": 12,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "curious",
+        "keyword": "EVERYBODY",
+        "number": null,
+        "pair": null,
+        "start": 35.02,
+        "end": 38,
+        "text": "these fragile lines. But here is the part everybody"
+      },
+      {
+        "idx": 13,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "SHARKS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 38.04,
+        "end": 40.92,
+        "text": "gets wrong. Deep sea sharks occasionally bite down"
+      },
+      {
+        "idx": 14,
+        "template": "object",
+        "objectType": "gear",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "ANCHORS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 40.96,
+        "end": 43.84,
+        "text": "on the line. Heavy fishing anchors snag the cable"
+      },
+      {
+        "idx": 15,
+        "template": "comparison",
+        "objectType": "gear",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "SHIPS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 43.88,
+        "end": 46.76,
+        "text": "and snap the connection. Repair ships drag massive"
+      },
+      {
+        "idx": 16,
+        "template": "object",
+        "objectType": "gear",
+        "camera": "dolly-in",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "HOOKS",
+        "number": null,
+        "pair": null,
+        "start": 46.8,
+        "end": 49.59,
+        "text": "hooks across the ocean floor to lift the broken"
+      },
+      {
+        "idx": 17,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "SPLICE",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 49.63,
+        "end": 52.61,
+        "text": "ends back up. Workers splice hair thin glass strands"
+      },
+      {
+        "idx": 18,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "WIND",
+        "number": null,
+        "pair": null,
+        "start": 52.65,
+        "end": 55.23,
+        "text": "together on a rocking deck in freezing wind."
+      },
+      {
+        "idx": 19,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "CALL",
+        "number": null,
+        "pair": null,
+        "start": 55.27,
+        "end": 58.3,
+        "text": "That is why your morning video call depends entirely"
+      },
+      {
+        "idx": 20,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "THREAD",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 58.34,
+        "end": 60.98,
+        "text": "on a glass thread resting on the ocean floor"
+      },
+      {
+        "idx": 21,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "curious",
+        "keyword": "SNAP",
+        "number": null,
+        "pair": null,
+        "start": 61.02,
+        "end": 63.74,
+        "text": "and Can your bare hands snap a garden hose?"
+      }
+    ]
+  },
+  "srtFile": "out/e15-transatlantic-internet-cables.srt",
+  "propsUsed": [],
+  "previews": [],
+  "frameChecked": true,
+  "meta": {
+    "title": "Why the internet relies on hair-thin ocean glass",
+    "description": "The unseen glass threads holding the entire internet together across the ocean floor. #shorts #technology #deepsea #internet",
+    "tags": [
+      "submarine cables",
+      "internet cables underwater",
+      "how the internet works",
+      "fiber optic cables",
+      "deep sea cables",
+      "global internet",
+      "undersea cables",
+      "tech history",
+      "engineering wonders",
+      "shorts"
+    ],
+    "coverLine": 6,
+    "pinnedComment": "Would you trust your entire internet connection to a glass thread on the ocean floor?",
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "gemini:gemini-3.5-flash-lite"
   }
 }

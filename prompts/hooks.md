@@ -4,6 +4,12 @@ Hook types: Story ("I let ChatGPT text my girlfriend"), Myth ("Stop saying pleas
 
 Rewrite each hook so it is reusable as a TEMPLATE for our niche ({{niche}}), keeping what made it work. Keep it under 18 words, spoken English.
 
+REALITY RULES:
+- The outlier creator performed their experiment; our channel did not. Never copy a first-person claim such as "we tested", "we pitted", "I spent months", or "we stole/found" unless the research explicitly says our channel did it.
+- Prefer a safe question, surprising fact, or hypothetical comparison that still carries the original curiosity.
+- Never ask the viewer to perform a dangerous stunt or suggest that the creator did one.
+- The hook must be visually stageable as a walking person, a simple mechanism, or a clear two-sided comparison.
+
 Outliers:
 {{outliers}}
 

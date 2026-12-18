@@ -60,7 +60,7 @@
     }
   ],
   "video": {
-    "project": "../tech-shorts",
+    "project": ".",
     "maxFixRounds": 2,
     "supersample": 2,
     "crf": 20,

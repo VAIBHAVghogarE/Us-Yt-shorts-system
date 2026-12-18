@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Bitsnlogic content agent. Usage:
 //   node agent.mjs run              daily pipeline (6 AM task): research -> ... -> asks you to approve
+//   node agent.mjs produce          research -> fact-checked script -> rendered video + cover (no publish)
 //   node agent.mjs tick             every 30 min: approval -> publish, replies, analytics
 //   node agent.mjs step <name>      run one agent on today's run (research hooks strategy script factcheck style video framecheck cover approval publish)
 //   node agent.mjs plan             only research -> fact-checked script, no video (cheap test)
@@ -16,6 +17,7 @@ import * as tg from "./lib/telegram.mjs";
 
 const PIPE = [ "research", "hooks", "strategy", "script", "factcheck", "style", "video", "framecheck", "cover", "approval", "publish" ];
 const PLAN = PIPE.slice(0, 6);
+const PRODUCE = PIPE.slice(0, 9); // through cover; deliberately stops before approval/publish
 
 async function pipeline(steps, id = currentRunId()) {
   const s = runState(id);
@@ -42,7 +44,7 @@ async function pipeline(steps, id = currentRunId()) {
     }
     s.mark(step);
   }
-  console.log(`Done. Claude usage this run: ~$${costSoFar().toFixed(2)} at API list price (covered by your Claude plan when using Claude Code login).`);
+  console.log(`Done. Gemini usage this run: ~$${costSoFar().toFixed(2)} at API list price.`);
   return s;
 }
 
@@ -60,6 +62,7 @@ Apply it in src/ep/${s.episode}.tsx (and in src/scripts.json only if they asked 
 const [ cmd, arg ] = process.argv.slice(2);
 switch (cmd) {
   case "run": await pipeline(PIPE, arg === "--new" ? newRunId() : currentRunId()); break;
+  case "produce": await pipeline(PRODUCE, arg === "--new" ? newRunId() : currentRunId()); break;
   case "plan": { const s = await pipeline(PLAN, arg === "--new" ? newRunId() : currentRunId()); if (s.script) console.log("\n" + s.script.title + "\n" + s.script.lines.map((l, i) => `${i}: ${l}`).join("\n")); break; }
   case "tick": {
     // Any run from the last 3 days that is waiting for approval or publish.
@@ -82,7 +85,7 @@ switch (cmd) {
     break;
   }
   case "dashboard": (await import("./lib/dashboard.mjs")).serve(Number(arg) || 4777); break;
-  case "approve": tg.approveLocal(arg); console.log(`Approved ${arg}. The next tick (or: node agent.mjs tick) will publish it.`); break;
+  case "approve": { const s = runState(arg); s.approved = true; s.save(); console.log(`Approved ${arg}.`); break; }
   case "replies": await A.replies(); break;
   case "analytics": await A.analytics(); break;
   case "seed": A.seed(); break;
@@ -111,4 +114,4 @@ switch (cmd) {
   }
   default: console.log(readFileSyncHelp());
 }
-function readFileSyncHelp() { return "Commands: run | plan | tick | dashboard | step <name> | approve <eNN> | replies | analytics | seed | status | login | telegram-id | schedule"; }
+function readFileSyncHelp() { return "Commands: run | produce | plan | tick | dashboard | step <name> | approve <eNN> | replies | analytics | seed | status | login | telegram-id | schedule"; }

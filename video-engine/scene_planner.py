@@ -39,6 +39,7 @@ GEMINI_API_BASE = os.getenv(
 )
 REQUEST_TIMEOUT = int(os.getenv("GEMINI_TIMEOUT", "45"))
 MAX_LINES_PER_LLM_CALL = int(os.getenv("GEMINI_MAX_LINES", "40"))
+PLANNER_MODE = os.getenv("PLANNER", "gemini").strip().lower()
 
 TEMPLATES = ("human", "object", "comparison")
 OBJECT_TYPES = (
@@ -150,15 +151,15 @@ STOPWORDS = {
 
 # object type → trigger words (first match wins, longest phrase first)
 OBJECT_TRIGGERS = [
-    ("switch", ["door switch", "switch", "lever", "plunger", "button", "trigger", "contact"]),
+    ("switch", ["door switch", "switch", "lever", "plunger", "button", "trigger", "contact", "circuit", "wire"]),
     ("door", ["door", "hatch", "lid", "flap", "gate"]),
-    ("gear", ["gear", "gears", "cog", "cogs", "gearbox", "transmission", "clutch"]),
+    ("gear", ["gearbox", "transmission", "clutch", "motor", "rotor", "piston", "engine", "gear", "gears", "cog", "cogs"]),
     ("brain", ["brain", "neural", "neurons", "neuron", "mind", "dopamine", "amygdala"]),
     ("chart", ["chart", "charts", "graph", "graphs", "bar chart", "data", "statistics", "stats"]),
-    ("bulb", ["bulb", "lightbulb", "lamp", "led", "filament", "backlight"]),
+    ("bulb", ["lightbulb", "filament", "backlight", "bulb", "lamp", "led", "light"]),
     ("lock", ["lock", "padlock", "latch", "keyhole"]),
-    ("phone", ["phone", "smartphone", "laptop", "tablet", "computer", "screen"]),
-    ("cube", ["cube", "block", "blocks", "brick", "package", "parcel", "box"]),
+    ("orb", ["magnet", "sphere", "ball", "wave", "signal", "energy", "radiation", "frequency"]),
+    ("cube", ["sensor", "detector", "chip", "screen", "window", "glass", "panel", "cube", "block", "blocks", "brick", "package", "parcel", "box", "phone", "smartphone", "laptop", "tablet", "computer"]),
 ]
 
 
@@ -502,6 +503,17 @@ def extract_number(text: str):
     return raw
 
 
+def has_explicit_comparison(text: str) -> bool:
+    """True only when the line itself contains two comparable sides."""
+    tl = text.lower()
+    if extract_pair(text):
+        return True
+    return bool(re.search(
+        r"\b(before|after|myth|fact|versus| vs\.?|expected|actual|instead)\b",
+        tl,
+    ))
+
+
 def extract_pair(text: str):
     tl = text.lower()
     if "myth" in tl and ("fact" in tl or "truth" in tl):
@@ -559,7 +571,7 @@ def _score_line(text: str) -> dict:
         if w in COMPARISON_KEYWORDS:
             counts["comparison"] += 2
     # phrase bonuses
-    if re.search(r"\b(walk|walking|habit|routine|your brain|you always|people|human)\b", tl):
+    if re.search(r"\b(walk|walking|habit|routine|you always|people|human)\b", tl):
         counts["human"] += 3
     if re.search(r"\b(switch|circuit|button|lever|plunger|door|bulb|light|power|mechanism)\b", tl):
         counts["object"] += 5
@@ -568,8 +580,10 @@ def _score_line(text: str) -> dict:
     # explicit myth/fact framing is a very strong comparison signal
     if re.search(r"\b(myth|fact|before|after)\b", tl):
         counts["comparison"] += 4
-    if re.search(r"\d", tl):
-        counts["comparison"] += 2
+    # "not X, but Y" is a genuine two-sided reveal. A bare number is not: a
+    # measurement can still belong to the mechanism that produces it.
+    if re.search(r"\bnot\b[^.]{1,60}\bbut\b", tl):
+        counts["comparison"] += 5
     return counts
 
 
@@ -591,7 +605,7 @@ def fallback_plan(lines: list, theme_name: str) -> list:
         number = extract_number(text)
         pair = extract_pair(text) if best == "comparison" else None
         if best == "comparison" and not pair:
-            pair = ["BEFORE", "AFTER"]
+            pair = ["EXPECTED", "ACTUAL"]
 
         if best == "human":
             camera = "orbit-low" if i % 2 == 0 else "wide"
@@ -647,29 +661,50 @@ Remotion + Three.js to render glossy 3D motion-graphics explainers (viral style:
 Rick's Clips / Ifverse / Capital Case).
 
 For EVERY narration line you must choose:
-  template     : "human"      -> a stylized 3D humanoid walking on a lit road / grid
-                                (use for walking, habits, human behaviour, daily life)
-                 "object"     -> a single procedural 3D mechanism (box, door, switch,
-                                gear, brain, chart…) that opens / clicks / glows / pulses
-                                (use for how something works, gadgets, physics, tech)
-                 "comparison" -> two floating 3D pedestals with animated 3D bars and
-                                number callouts (use for before/after, myth/fact, data)
+  template     : "human"      -> a stylized 3D humanoid walking on a lit road / grid.
+                                Use only when the line describes a person performing
+                                or reacting to an everyday action.
+                 "object"     -> one procedural 3D mechanism that visibly opens, clicks,
+                                rotates, glows, or pulses. Use for how things work.
+                 "comparison" -> two floating 3D pedestals with animated bars and number
+                                callouts. Use ONLY for an explicit expected-vs-actual,
+                                myth-vs-fact, before-vs-after, or measured A-vs-B contrast.
   object_type  : one of box, door, switch, gear, brain, chart, bulb, orb, cube, lock
+                box   = generic container/enclosure
+                door  = door, lid, hatch, flap
+                switch= button, lever, plunger, contact, circuit, wire
+                gear  = gears, motor, rotor, piston, transmission
+                brain = brain, neural activity, memory, dopamine
+                chart = graph, statistics, measured comparison
+                bulb  = bulb, lamp, light, filament
+                orb   = ball, magnet, wave, signal, energy, radiation
+                cube  = solid block, window, glass panel, sensor, chip, screen
+                lock  = lock, latch, keyhole
   camera       : orbit-low, orbit-high, close-up, wide, top-down, side, dolly-in
-  color_theme  : box-world | box-world neon | box-world chapters
+  color_theme  : use the exact theme supplied in the prompt for every scene
   mood         : curious, dramatic, energizing, calm, mysterious, playful
-  keyword      : ONE punchy all-caps word (max 16 chars) that will be animated huge
+  keyword      : ONE concrete all-caps word (max 16 chars) copied from that line
   number       : the statistic in the line as a short string, or "" when there is none
-  pair         : exactly 2 short labels for a comparison scene, or []
+  pair         : exactly 2 short labels for a real comparison scene, or []
 
-Keep visual variety: never use the same template more than twice in a row.
-Always keep the original narration meaning intact — you are only staging it."""
+DIRECTING RULES:
+- The visual must depict what the narration says. Never stage a generic chart for
+  a mechanism line merely because the line contains a number.
+- Never use "human" for a line that only discusses a mechanism or an abstract idea.
+- Never use "comparison" unless the line itself contains two comparable sides.
+- Use the most specific supported object_type. Use box only as a true fallback.
+- The keyword must occur in the line so the label and spoken words agree.
+- Keep visual variety: never use the same template more than twice in a row.
+- Keep one stable colour theme for the whole video.
+- Always keep the original narration meaning intact — you are only staging it."""
 
 PROMPT_TEMPLATE = """Plan these {n} narration lines for a 3D explainer video.
 
+Video title: "{title}"
 Theme of the whole video: "{theme}".
 
 Return one JSON object per line, in the SAME order, with "line_index" = 0..{last}.
+Stage the literal action or mechanism in each line; do not invent another story.
 
 LINES:
 {lines}"""
@@ -724,11 +759,12 @@ def _gemini_call(prompt: str, api_key: str, model: str) -> str:
     return out
 
 
-def gemini_plan(lines: list, theme_name: str, api_key: str) -> list:
+def gemini_plan(lines: list, theme_name: str, api_key: str, title: str = "") -> list:
     """Ask Gemini 3.5 Flash Lite to stage every line. Raises on failure."""
     prompt = PROMPT_TEMPLATE.format(
         n=len(lines),
         last=len(lines) - 1,
+        title=title or "Untitled",
         theme=theme_name,
         lines="\n".join(f"{i}. {t}" for i, t in enumerate(lines)),
     )
@@ -785,19 +821,38 @@ def merge_plan(lines: list, llm_plan: list, theme_name: str) -> list:
             base["template"] = _norm_enum(item.get("template"), TEMPLATES, base["template"])
             base["object_type"] = _norm_enum(item.get("object_type"), OBJECT_TYPES, base["object_type"])
             base["camera"] = _norm_enum(item.get("camera"), CAMERA_ANGLES, base["camera"])
-            base["color_theme"] = _norm_theme(item.get("color_theme"), base["color_theme"])
+            # One episode uses one visual identity. A per-scene theme switch
+            # makes the result look randomly assembled instead of directed.
+            base["color_theme"] = theme_name
             base["mood"] = _norm_enum(item.get("mood"), MOODS, base["mood"])
             kw = str(item.get("keyword") or "").strip().upper()
-            if kw:
+            keyword_pattern = re.escape(kw)
+            if kw and re.search(r"(?i)(?<![a-z0-9])" + keyword_pattern + r"(?![a-z0-9])", text):
                 base["keyword"] = kw[:16]
+            else:
+                base["keyword"] = extract_keyword(text, base.get("number"), base["object_type"])
             num = item.get("number")
             if num is not None and str(num).strip():
                 base["number"] = str(num).strip()[:18]
             pair = item.get("pair")
             if isinstance(pair, (list, tuple)) and len(pair) >= 2:
                 base["pair"] = [str(pair[0]).strip().upper()[:14], str(pair[1]).strip().upper()[:14]]
+
+        # Enforce the semantic contract even when Gemini ignores it: a
+        # comparison needs two sides in the line, and a mechanism line must
+        # not become a generic chart just because it contains a measurement.
+        explicit_pair = extract_pair(text)
+        explicit_comparison = has_explicit_comparison(text)
+        if explicit_comparison:
+            base["template"] = "comparison"
+            base["pair"] = explicit_pair or ["EXPECTED", "ACTUAL"]
+        elif base["template"] == "comparison":
+            base["template"] = "object" if fb[i]["template"] != "human" else "human"
+            base["pair"] = None
+
         # keep the video visually varied: break up 3 identical templates in a row
-        if len(out) >= 2 and out[-1]["template"] == base["template"] == out[-2]["template"]:
+        if (not explicit_comparison and len(out) >= 2
+                and out[-1]["template"] == base["template"] == out[-2]["template"]):
             alts = [t for t in TEMPLATES if t != base["template"]]
             base["template"] = alts[i % len(alts)]
         out.append(base)
@@ -1058,9 +1113,9 @@ def build_props(spec: dict) -> dict:
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     plan = None
     planner_used = "fallback"
-    if api_key and len(expanded) <= MAX_LINES_PER_LLM_CALL:
+    if PLANNER_MODE != "fallback" and api_key and len(expanded) <= MAX_LINES_PER_LLM_CALL:
         try:
-            raw = gemini_plan(expanded, theme_name, api_key)
+            raw = gemini_plan(expanded, theme_name, api_key, title)
             plan = merge_plan(expanded, raw, theme_name)
             planner_used = f"gemini:{GEMINI_MODEL}"
         except Exception as ex:
@@ -1090,7 +1145,7 @@ def build_props(spec: dict) -> dict:
         number = p.get("number") or extract_number(text)
         pair = p.get("pair")
         if p["template"] == "comparison" and not pair:
-            pair = ["BEFORE", "AFTER"]
+            pair = ["EXPECTED", "ACTUAL"]
         scenes.append({
             "id": i,
             "index": i,

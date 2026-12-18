@@ -4,6 +4,7 @@
  "type": "module",
  "scripts": {
   "run": "node agent.mjs run",
+  "produce": "node agent.mjs produce",
   "plan": "node agent.mjs plan",
   "tick": "node agent.mjs tick",
   "status": "node agent.mjs status"

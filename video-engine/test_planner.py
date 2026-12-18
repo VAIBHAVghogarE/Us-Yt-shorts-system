@@ -14,10 +14,12 @@ Covers the pieces that are easy to break silently:
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ["PLANNER"] = "fallback"
 
 import scene_planner as SP  # noqa: E402
 
@@ -169,6 +171,18 @@ check("every scene has a camera",
       all(s["camera"] for s in props["scenes"]))
 check("transitions between scenes",
       len(props["transitions"]) == len(props["scenes"]) - 1)
+
+# ── contract: comparison scenes only where the line has two sides ──
+comp_scenes = [s for s in props["scenes"] if s["template"] == "comparison"]
+check("comparison scenes carry a two-label pair",
+      all(len(s.get("pair") or []) >= 2 for s in comp_scenes),
+      [s["text"][:40] for s in comp_scenes[:5]])
+
+# ── contract: a line with only a measurement must not become a chart ──
+plain_scene = [s for s in props["scenes"] if "muscle" in s["text"].lower() and s["template"] == "comparison"]
+check("measurement-only lines are not forced into comparison",
+      not plain_scene,
+      [s["text"][:40] for s in plain_scene])
 
 # ─────────────────────── 4. SRT ───────────────────────
 srt_path = Path("/tmp/_planner_test.srt")

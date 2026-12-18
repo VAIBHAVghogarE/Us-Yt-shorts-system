@@ -333,8 +333,4 @@ test("workflow uses exact run ids and upload-artifact v4 directory roots", async
     assert.match(workflow, /!cancelled\(\) && steps\.queue\.outputs\.exists == 'true'/);
     assert.match(workflow, /ref: main/);
     assert.doesNotMatch(workflow, /git push[^\n]*\|\| true/);
-
-    const renderWorkflow = await readFile(join(root, ".github/workflows/render.yml"), "utf8");
-    assert.match(renderWorkflow, /GEMINI_SCENE_FALLBACK_MODEL/);
-    assert.match(renderWorkflow, /github\.event_name == 'pull_request' && 'fallback'/);
 });

@@ -145,10 +145,10 @@ jobs:
         with:
           name: video-${{ needs.plan.outputs.date }}
           path: |
-            out/*-${{ needs.plan.outputs.date }}-*.mp4
-            out/*-${{ needs.plan.outputs.date }}-cover.jpg
-            out/*-${{ needs.plan.outputs.date }}-*.srt
-            out/*-${{ needs.plan.outputs.date }}-render.json
+            out/*.mp4
+            out/*-cover.jpg
+            out/*.srt
+            out/*-render.json
           retention-days: 14
           if-no-files-found: error
 

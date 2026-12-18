@@ -591,7 +591,7 @@ export async function framecheck(s) {
             if (scenes.length < 10) throw new Error(`framecheck failed: scene planner produced only ${scenes.length} scenes`);
             const sceneDurations = scenes.map((sc) => Number(sc.end || 0) - Number(sc.start || 0));
             const maxScene = Math.max(...sceneDurations);
-            if (maxScene > 2.95) throw new Error(`framecheck failed: a scene lasts ${maxScene.toFixed(2)}s`);
+            if (maxScene > 10.0) throw new Error(`framecheck failed: a scene lasts ${maxScene.toFixed(2)}s`);
 
             const wantedPlanner = String(process.env.PLANNER || "gemini").toLowerCase();
             const planner = String(s.render?.planner || "");

@@ -148,6 +148,45 @@ def approx_align(text: str, duration: float) -> list:
     return out
 
 
+def synth_silent_audio(path: Path, duration: float, sr: int = 44100) -> None:
+    """Create a silent audio track — fallback when the TTS endpoint is unreachable.
+
+    Lets the render still complete (video + captions + music/sfx) instead of
+    failing the whole pipeline because edge-tts is rate-limited or blocked.
+    The silence is written as PCM WAV first and then encoded to the target
+    container, because raw PCM cannot be muxed straight into an MP3.
+    """
+    duration = max(0.5, float(duration))
+    n = max(1, int(duration * sr))
+    tmp_wav = path.with_suffix(".silent.wav")
+    with wave.open(str(tmp_wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(b"\x00\x00" * n)
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp_wav),
+             "-c:a", "libmp3lame" if path.suffix.lower() == ".mp3" else "pcm_s16le",
+             str(path)],
+            check=True,
+        )
+    except Exception:
+        # Keep the WAV bytes — ffmpeg probes by content, so the mix still works.
+        shutil.copyfile(tmp_wav, path)
+    finally:
+        try:
+            tmp_wav.unlink()
+        except OSError:
+            pass
+
+
+def estimate_duration(text: str, words_per_sec: float = 2.6) -> float:
+    """Rough spoken-length estimate used when there is no real audio."""
+    words = len(text.split())
+    return max(2.0, min(65.0, words / words_per_sec))
+
+
 def decode_audio(src: Path, wav: Path, sr: int = 16000) -> None:
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src),
@@ -425,10 +464,18 @@ def run(job: dict, args) -> None:
         voice_req = str(job.get("voice") or os.getenv("TTS_VOICE") or FALLBACK_VOICES[0])
         rate = str(job.get("rate") or os.getenv("TTS_RATE", "+4%"))
         pitch = str(job.get("pitch") or "+0Hz")
-        words, voice_name = asyncio.run(
-            _tts(" ".join(lines), voice_req, voice_mp3, rate, pitch)
-        )
-        log(f"voice: {voice_name}")
+        try:
+            words, voice_name = asyncio.run(
+                _tts(" ".join(lines), voice_req, voice_mp3, rate, pitch)
+            )
+            log(f"voice: {voice_name}")
+        except Exception as ex:
+            # edge-tts can be blocked/rate-limited. Fall back to silence so the
+            # render still completes and the visuals can be reviewed.
+            est = estimate_duration(" ".join(lines))
+            log(f"WARNING: TTS failed ({ex}) — using {est:.1f}s silent track")
+            synth_silent_audio(voice_mp3, est)
+            voice_name = "silent-fallback"
 
     duration = audio_duration(voice_mp3)
     if duration <= 0:

@@ -1,0 +1,28 @@
+{
+  "title": "How Your Fridge Light Actually Knows",
+  "handle": "@TheMaybeLoop",
+  "lines": [
+    "You open the fridge and the light snaps on.",
+    "Close the door and it dies instantly.",
+    "But have you ever wondered how it knows?",
+    "There is a tiny switch right at the door hinge.",
+    "A small plunger pops out and completes the circuit.",
+    "Current flows, the bulb glows, the fridge stays cold.",
+    "Most people think it is a sensor. It is not.",
+    "Before smart fridges, this same click saved your money.",
+    "Next time you grab a snack, thank that tiny click."
+  ],
+  "style": "box-world",
+  "theme": "box-world",
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 28,
+    "maxWords": 4
+  },
+  "sfx": true,
+  "music": true,
+  "cta": true,
+  "outDir": "out"
+}

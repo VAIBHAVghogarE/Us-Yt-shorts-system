@@ -13,6 +13,13 @@ video-engine/.cache/
 video-engine/out/
 video-engine/_tmp_*/
 
+# Remotion (3D explainer app)
+video-engine/remotion-app/node_modules/
+video-engine/remotion-app/out/
+video-engine/remotion-app/build/
+video-engine/remotion-app/.remotion/
+video-engine/remotion-app/public/_render_*
+
 # IDE / OS
 .DS_Store
 .idea/

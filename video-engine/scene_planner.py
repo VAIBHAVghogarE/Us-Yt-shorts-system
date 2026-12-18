@@ -1,0 +1,1033 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+╔══════════════════════════════════════════════════════════════════════╗
+║  THE MAYBE LOOP — SCENE PLANNER  (Remotion + Three.js)               ║
+║                                                                      ║
+║  Maps every narration line to a 3D scene template, 3D object type,   ║
+║  camera angle, colour theme and mood.                                ║
+║                                                                      ║
+║  Primary planner : Gemini 3.5 Flash Lite  (GEMINI_API_KEY)           ║
+║  Fallback planner: deterministic smart keyword scoring (offline)     ║
+║                                                                      ║
+║  Output: props.json — the Remotion input-props document consumed by  ║
+║  `npx remotion render src/index.ts ExplainerVideo out.mp4            ║
+║                    --props=props.json --gl=swangle`                   ║
+║                                                                      ║
+║  CLI                                                                    ║
+║    python scene_planner.py <spec.json> --out props.json               ║
+║    python scene_planner.py --job <job.json> --out props.json           ║
+╚══════════════════════════════════════════════════════════════════════╝
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+# ─────────────────────────── CONFIG ───────────────────────────
+GEMINI_MODEL = os.getenv("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_SCENE_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+GEMINI_API_BASE = os.getenv(
+    "GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/models"
+)
+REQUEST_TIMEOUT = int(os.getenv("GEMINI_TIMEOUT", "45"))
+MAX_LINES_PER_LLM_CALL = int(os.getenv("GEMINI_MAX_LINES", "40"))
+
+TEMPLATES = ("human", "object", "comparison")
+OBJECT_TYPES = (
+    "box", "door", "switch", "gear", "brain", "chart",
+    "bulb", "orb", "cube", "lock",
+)
+CAMERA_ANGLES = (
+    "orbit-low", "orbit-high", "close-up", "wide", "top-down", "side", "dolly-in",
+)
+COLOR_THEMES = ("box-world", "box-world neon", "box-world chapters")
+MOODS = ("curious", "dramatic", "energizing", "calm", "mysterious", "playful")
+
+# ─────────────────────────── 3D COLOUR PALETTES ───────────────────────────
+# Mirrors src/theme.ts in remotion-app — keep the two in sync.
+THEME_PALETTES = {
+    "box-world": {
+        "bgTop": "#0A0C18",
+        "bgBottom": "#060710",
+        "grid": "#425AA0",
+        "glow": "#3CA0FF",
+        "accents": ["#46CDFF", "#7D8CFF", "#3CE6C8"],
+        "accent2": "#FFBE46",
+        "text": "#F2F6FF",
+        "dim": "#98A4C0",
+        "floor": "#0E1426",
+        "fog": "#0A0C18",
+    },
+    "box-world neon": {
+        "bgTop": "#12071E",
+        "bgBottom": "#08030F",
+        "grid": "#8C46DC",
+        "glow": "#E13CE1",
+        "accents": ["#FF4BD2", "#965FFF", "#FF7D5F"],
+        "accent2": "#46FFD2",
+        "text": "#FFFAFF",
+        "dim": "#CDAFF0",
+        "floor": "#1A0B28",
+        "fog": "#12071E",
+    },
+    "box-world chapters": {
+        "bgTop": "#081113",
+        "bgBottom": "#040A0C",
+        "grid": "#3C9678",
+        "glow": "#32D296",
+        "accents": ["#4BE6A0", "#7DDC5F", "#55C8FF"],
+        "accent2": "#FFB43C",
+        "text": "#F0FCF6",
+        "dim": "#98BCAC",
+        "floor": "#0C1A1A",
+        "fog": "#081113",
+    },
+}
+DEFAULT_THEME = "box-world"
+
+# ─────────────────────────── KEYWORD TABLES ───────────────────────────
+HUMAN_KEYWORDS = {
+    "you", "your", "we", "us", "our", "i", "me", "my", "he", "she", "they", "them",
+    "person", "people", "human", "humans", "someone", "somebody", "everyone",
+    "walk", "walking", "walked", "walks", "stride", "step", "steps", "running",
+    "habit", "habits", "routine", "routines", "behavior", "behaviour",
+    "brain", "mind", "head", "body", "hand", "hands", "eyes", "face", "feet",
+    "feel", "feels", "feeling", "feelings", "think", "thinks", "thought",
+    "sleep", "eat", "eats", "eating", "drink", "cook", "read", "study",
+    "morning", "night", "daily", "everyday", "life", "work", "school", "home",
+    "friend", "friends", "family", "child", "kids", "student", "employees",
+    "emotion", "stress", "anxiety", "lazy", "tired", "hungry", "bored",
+    "emotionally", "psychology", "psychological", "instinct", "reflex",
+}
+
+OBJECT_KEYWORDS = {
+    "switch", "button", "lever", "plunger", "circuit", "wire", "wires", "fuse",
+    "door", "doors", "light", "lights", "bulb", "lamp", "power", "electricity",
+    "battery", "motor", "engine", "machine", "mechanism", "mechanisms", "gear",
+    "gears", "cog", "spring", "springs", "box", "boxes", "container", "valve",
+    "pipe", "pipes", "lock", "padlock", "phone", "laptop", "computer", "tv",
+    "fridge", "refrigerator", "microwave", "oven", "stove", "car", "cars",
+    "watch", "clock", "thermostat", "sensor", "chip", "screen", "keyboard",
+    "remote", "key", "keys", "radio", "speaker", "headphones", "battery",
+    "electric", "electronic", "electronics", "gadget", "device", "appliance",
+    "appliances", "hardware", "software", "code", "server", "robot",
+    "feeder", "boiler", "furnace", "fan", "pump", "sensor", "detector",
+}
+
+COMPARISON_KEYWORDS = {
+    "before", "after", "myth", "fact", "facts", "versus", "vs", "instead",
+    "compared", "compare", "comparison", "difference", "differences",
+    "than", "twice", "double", "half", "percent", "%", "million", "billion",
+    "trillion", "times", "faster", "slower", "more", "less", "better", "worse",
+    "old", "new", "old-school", "modern", "past", "future", "true", "false",
+    "wrong", "right", "actually", "really", "bigger", "smaller", "higher",
+    "lower", "cheaper", "pricier", "without", "versary", "rather",
+}
+
+NUMBER_RE = re.compile(
+    r"(?:\$|€|£)?\d[\d,]*(?:\.\d+)?\s*(?:%|percent|x|×|k|m|bn|million|billion|trillion|hours?|hrs?|minutes?|mins?|seconds?|secs?|days?|weeks?|months?|years?|dollars?|usd)?",
+    re.IGNORECASE,
+)
+
+STOPWORDS = {
+    "the", "a", "an", "and", "or", "but", "if", "of", "to", "in", "on", "at",
+    "for", "with", "from", "by", "as", "is", "are", "was", "were", "be", "been",
+    "being", "it", "its", "this", "that", "these", "those", "there", "here",
+    "you", "your", "yours", "we", "our", "they", "them", "their", "he", "she",
+    "his", "her", "i", "me", "my", "not", "no", "so", "just", "very", "really",
+    "actually", "when", "what", "why", "how", "then", "than", "now", "one",
+    "two", "do", "does", "did", "can", "could", "will", "would", "should",
+    "have", "has", "had", "get", "gets", "got", "make", "makes", "made",
+}
+
+# object type → trigger words (first match wins, longest phrase first)
+OBJECT_TRIGGERS = [
+    ("switch", ["door switch", "switch", "lever", "plunger", "button", "trigger", "contact"]),
+    ("door", ["door", "hatch", "lid", "flap", "gate"]),
+    ("gear", ["gear", "gears", "cog", "cogs", "gearbox", "transmission", "clutch"]),
+    ("brain", ["brain", "neural", "neurons", "neuron", "mind", "dopamine", "amygdala"]),
+    ("chart", ["chart", "charts", "graph", "graphs", "bar chart", "data", "statistics", "stats"]),
+    ("bulb", ["bulb", "lightbulb", "lamp", "led", "filament", "backlight"]),
+    ("lock", ["lock", "padlock", "latch", "keyhole"]),
+    ("phone", ["phone", "smartphone", "laptop", "tablet", "computer", "screen"]),
+    ("cube", ["cube", "block", "blocks", "brick", "package", "parcel", "box"]),
+]
+
+
+# ─────────────────────────── SMALL HELPERS ───────────────────────────
+def slugify(s: str) -> str:
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", str(s)).strip("-").lower()
+    return s[:48] or "short"
+
+
+# Words that legitimately begin with one of the common words we try to split
+# ("we", "she", "the", "an", "it", "i", "a", ...). Without this list the repair
+# would turn "Weird" into "We ird".
+_WORD_SPLIT_BLOCKLIST = set("""
+again against agree ahead alarm album alert alike alive allow alone along aloud alter among ample anchor
+android andrew anger angle animal ankle answer ancient another ant any apart apple apply april arena arise
+arm armor around array arrow aside asset atlas avoid award aware
+beard began begin behalf belief belong below beneath beside besides better between beyond big blood board
+body book both bottle bought bound box boy brain bread break breath bridge bright bring broad brother budget
+building business buy
+calm came camp can candle canvas cap capital captain card care career carry case cash catch cause cell
+center central century chair chance change channel chapter charge chart cheap check chest chief child
+children choose city civil claim class clean clear climb clock close cloth cloud coast coat code coffee
+cold collect color column combine come comfort common company complete complex concern condition confirm
+connect consider contact contain content continue contract control cook cool copy corner cost could count
+country couple course court cover crack create crowd culture cup current cut
+daily damage dance danger dark data date daughter dawn deal dear death decide deep degree design desk detail
+develop die difference different difficult dinner direct direction dirty discover discuss dish distance
+doctor does dog done door double doubt down draw dream dress drink drive drop dry during dust duty
+each early earth east easy eat edge education effect effort eight either electric else email empty end
+energy engine english enjoy enough enter environment equal error escape especially even evening event ever
+every everyone everything exact example except exist expect experience explain express extra eye
+face fact fail fair fall family famous far farm fast father favor fear feature feed feel few field fight
+figure file fill film final finally financial find fine finger finish fire first fish fit five fix flag
+flat flesh flight floor flow flower fly focus follow food foot for force foreign forest forget form former
+forward found four frame free french fresh friend from front full fun future
+game garden gas gate general gentle get gift girl give glad glass global goal god gold gone good govern
+government grade grand great green ground group grow growth guard guess guide
+hair half hall hand handle hang happen happy hard hat have he head health hear heart heat heavy hello help
+here high hill him himself his history hit hold hole holiday home honest hope horse hospital hot hotel hour
+house how however huge human hundred hunt hurry hurt husband
+ice idea ideal if image imagine impact important improve in include indeed index indoor industry influence
+inside instead integer interest international interview into introduce invest involve issue item items it
+itself
+job join joint journey judge jump just
+keep kept key kick kid kill kind king kitchen knee knew know
+lab lack lady land language large last late later laugh launch law lay layer lead leader learn least
+leave left leg legal length less lesson let letter level library lie life lift light like likely limit line
+link list listen little live load local lock long look lose loss lost lot loud love low luck
+machine magazine mail main maintain major make male man manage many map march mark market marriage master
+match material matter may maybe me mean measure meat media medical meet member memory mention message metal
+method middle might mile milk million mind mine minute miss mission mistake mix model modern moment money
+monitor month moon more morning most mother motion motor mountain mouse mouth move movement movie much music
+must my
+name nation natural nature near necessary neck need needle neighbor neither net network never new news
+next nice night nine no none nor normal north nose not note nothing notice now number nurse
+object obtain occur ocean odd of off offer office often oil old on once one only onto open operate opinion
+opportunity option or orange order organic origin other our out outside over own owner
+pace pack page pain paint pair palm panel paper parent park part particular party pass past path patient
+pattern pause pay peace people per perfect perform perhaps period person phase phone photo pick picture piece
+place plan plant plastic plate play please plenty plot plus pocket point police policy political poor
+popular population port position possible post pound power practice prepare present president press pressure
+pretty price private probably problem process produce product program project property protect prove provide
+public pull purpose push put
+quality quarter question quick quiet quite
+race radio rain raise range rate rather reach read ready real reality realize really reason receive recent
+recently recognize record reduce refer reflect refuse regard region relate release remain remember remove
+repeat replace reply report represent require research resource respond response responsible rest result
+return reveal rich ride right ring rise risk road rock role room rule run
+safe sail sale salt same sand save say scale scene schedule school science score sea season seat second
+secret section security see seed seek seem sell send sense sentence separate series serious serve service
+set settle seven several shake share sharp she sheet shell shift ship shirt shock shoe shoot shop shore
+short should shoulder shout show shower shut sick side sight sign signal silence silent silver similar simple
+since sing singer single sister sit site situation six size skill skin sky sleep slice slide slight slim slip
+slow small smart smell smile smoke smooth snake snow social soft software soil solar solid solution solve
+some song soon sorry sort soul sound soup source south space speak special specific speech speed spell spend
+spirit split spoke sport spot spread spring square stand standard star start state statement station stay
+steady steel step stick still stock stone stop store storm story straight strange street strength stress
+stretch strike string strong structure struggle student studio study stuff stupid style subject success
+sudden suffer sugar suggest summer sun super suppose sure surface surprise survive suspect swallow swear
+sweat sweep sweet swim swing switch symbol system
+table take talk tall taste tax tea teach team tear technology tell temperature ten tend term test text than
+thank that the theater their them theme theory then there these they thick thin thing think third this those
+though thought thousand three through throw thus ticket tie tight till time tiny title to today together
+told tone tonight too tool top total touch toward town toy track trade train travel treat tree trial trip
+trouble true trust truth try turn twelve twenty twice two type
+ugly under understand union unit unless until upon use useful user usually
+value various very view village visit voice volume vote
+wait wake walk wall want war warm warn wash watch water wave way we weak weird wear weather week weight welcome
+well west wet what whatever wheel when where whether which while white who whole why wide wife wild will
+win wind window wine wing winter wire wise wish with within without witness woman wonder wood word work world
+worry worth would wound wrap wrist write
+yard year yes yesterday yet you young your yourself youth
+""".split())
+
+
+def ensure_word_spacing(text: str) -> str:
+    """Repair missing spaces that TTS engines sometimes emit.
+
+    Only splits a leading common word when the combined token is not itself a
+    real word (see `_WORD_SPLIT_BLOCKLIST`), so "Weird" never becomes
+    "We ird".
+    """
+    text = re.sub(r"([.!?])([A-Za-z])", r"\1 \2", text)
+    text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text)
+
+    common = ["These", "Those", "They", "This", "That", "You", "We", "She", "The", "An", "It"]
+
+    def _split(match):
+        lead, word, rest = match.group(1), match.group(2), match.group(3)
+        if (word + rest).lower() in _WORD_SPLIT_BLOCKLIST:
+            return match.group(0)
+        return f"{lead}{word} {rest}"
+
+    text = re.sub(
+        r"(^|\s)(" + "|".join(re.escape(w) for w in common) + r")([a-z]{3,})\b",
+        _split,
+        text,
+    )
+    text = re.sub(r"(^|\s)([AI])([a-z]{4,})\b", _split, text)
+    text = re.sub(r"\b(\w+)([\'’])(s|re|ve|ll|d|t|m)\b", r"\1\2\3", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def clean_lines(lines) -> list:
+    if isinstance(lines, str):
+        lines = [lines]
+    out = []
+    for x in lines or []:
+        s = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", str(x)).strip()
+        s = re.sub(r"\s+", " ", s)
+        if s:
+            out.append(s)
+    return out
+
+
+def tokens(text: str) -> list:
+    return re.findall(r"[A-Za-z0-9$%°.,'’]+", text)
+
+
+def _hex_to_rgb(h: str) -> list:
+    h = str(h).lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    try:
+        return [int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)]
+    except Exception:
+        return [255, 255, 255]
+
+
+def _pick(theme_name: str, index: int) -> str:
+    palette = THEME_PALETTES.get(theme_name, THEME_PALETTES[DEFAULT_THEME])
+    return palette["accents"][index % len(palette["accents"])]
+
+
+def _norm_theme(name: str, fallback: str = DEFAULT_THEME) -> str:
+    n = str(name or "").strip().lower()
+    if n in THEME_PALETTES:
+        return n
+    if "neon" in n:
+        return "box-world neon"
+    if "chapter" in n:
+        return "box-world chapters"
+    return fallback
+
+
+def _norm_enum(value: str, allowed, fallback: str) -> str:
+    v = str(value or "").strip().lower().replace("_", "-").replace(" ", "-")
+    if v in allowed:
+        return v
+    for a in allowed:
+        if v and (v in a or a in v):
+            return a
+    return fallback
+
+
+# ─────────────────────────── VISUAL EXTRACTION ───────────────────────────
+def extract_number(text: str):
+    m = NUMBER_RE.search(text)
+    if not m:
+        return None
+    raw = m.group(0).strip()
+    if not any(ch.isdigit() for ch in raw):
+        return None
+    if len(raw) > 18:
+        return None
+    return raw
+
+
+def extract_pair(text: str):
+    tl = text.lower()
+    if "myth" in tl and ("fact" in tl or "truth" in tl):
+        return ["MYTH", "FACT"]
+    if "before" in tl and "after" in tl:
+        return ["BEFORE", "AFTER"]
+    m = re.search(r"\b([a-z][a-z \-]{2,18}?)\s+(?:vs\.?|versus)\s+([a-z][a-z \-]{2,18}?)\b", tl)
+    if m:
+        left = m.group(1).strip().split()[-1].upper()
+        right = m.group(2).strip().split()[-1].upper()
+        return [left[:14], right[:14]]
+    m = re.search(r"\bnot\s+([a-z][a-z\-]{2,12})\s+but\s+([a-z][a-z\-]{2,12})\b", tl)
+    if m:
+        return [m.group(1).upper()[:14], m.group(2).upper()[:14]]
+    return None
+
+
+def extract_object_type(text: str) -> str:
+    tl = " " + text.lower() + " "
+    best = None
+    best_len = 0
+    for otype, triggers in OBJECT_TRIGGERS:
+        for trig in triggers:
+            if re.search(r"(?<![a-z])" + re.escape(trig) + r"(?![a-z])", tl):
+                if len(trig) > best_len:
+                    best, best_len = otype, len(trig)
+    return best or "box"
+
+
+def extract_keyword(text: str, number=None, object_type="box") -> str:
+    if number:
+        return str(number).upper()[:16]
+    words = [w.strip(".,'’\"") for w in tokens(text)]
+    cands = [w for w in words if w and w.lower() not in STOPWORDS and len(w) >= 3 and w.isalpha()]
+    if cands:
+        # prefer the word that matches the object type, else the longest
+        for w in cands:
+            if object_type and object_type.lower() in w.lower():
+                return w.upper()[:16]
+        cands.sort(key=len, reverse=True)
+        return cands[0].upper()[:16]
+    return (object_type or "3D").upper()[:16]
+
+
+# ─────────────────────────── FALLBACK PLANNER ───────────────────────────
+def _score_line(text: str) -> dict:
+    tl = text.lower()
+    words = re.findall(r"[a-z']+", tl)
+    counts = {k: 0 for k in ("human", "object", "comparison")}
+    for w in words:
+        if w in HUMAN_KEYWORDS:
+            counts["human"] += 2
+        if w in OBJECT_KEYWORDS:
+            counts["object"] += 3
+        if w in COMPARISON_KEYWORDS:
+            counts["comparison"] += 2
+    # phrase bonuses
+    if re.search(r"\b(walk|walking|habit|routine|your brain|you always|people|human)\b", tl):
+        counts["human"] += 3
+    if re.search(r"\b(switch|circuit|button|lever|plunger|door|bulb|light|power|mechanism)\b", tl):
+        counts["object"] += 5
+    if re.search(r"\b(before|after|myth|fact|versus| vs |instead|percent|%|million|times)\b", tl):
+        counts["comparison"] += 4
+    # explicit myth/fact framing is a very strong comparison signal
+    if re.search(r"\b(myth|fact|before|after)\b", tl):
+        counts["comparison"] += 4
+    if re.search(r"\d", tl):
+        counts["comparison"] += 2
+    return counts
+
+
+def fallback_plan(lines: list, theme_name: str) -> list:
+    """Deterministic keyword planner — used when GEMINI_API_KEY is absent."""
+    plan = []
+    total = len(lines) or 1
+    for i, text in enumerate(lines):
+        scores = _score_line(text)
+        best = max(scores, key=lambda k: (scores[k], -abs(TEMPLATES.index(k))))
+        # gentle rhythm: never let one template own the whole video
+        if scores[best] == 0:
+            best = TEMPLATES[i % len(TEMPLATES)]
+        elif i > 0 and plan and plan[-1]["template"] == best and scores[best] < 4:
+            alt = [t for t in TEMPLATES if t != best]
+            best = alt[i % len(alt)]
+
+        otype = extract_object_type(text) if best == "object" else ("chart" if best == "comparison" else "cube")
+        number = extract_number(text)
+        pair = extract_pair(text) if best == "comparison" else None
+        if best == "comparison" and not pair:
+            pair = ["BEFORE", "AFTER"]
+
+        if best == "human":
+            camera = "orbit-low" if i % 2 == 0 else "wide"
+            mood = "curious" if i % 2 == 0 else "calm"
+        elif best == "object":
+            camera = "close-up" if i % 2 == 0 else "orbit-high"
+            mood = "dramatic" if i % 2 == 0 else "energizing"
+        else:
+            camera = "wide" if i % 2 == 0 else "top-down"
+            mood = "energizing" if i % 2 == 0 else "playful"
+
+        accent = _pick(theme_name, i)
+        plan.append({
+            "line_index": i,
+            "template": best,
+            "object_type": otype,
+            "camera": camera,
+            "color_theme": theme_name,
+            "mood": mood,
+            "keyword": extract_keyword(text, number, otype),
+            "number": number,
+            "pair": pair,
+            "accent": accent,
+        })
+    return plan
+
+
+# ─────────────────────────── GEMINI PLANNER ───────────────────────────
+RESPONSE_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "line_index": {"type": "INTEGER"},
+            "template": {"type": "STRING", "enum": list(TEMPLATES)},
+            "object_type": {"type": "STRING", "enum": list(OBJECT_TYPES)},
+            "camera": {"type": "STRING", "enum": list(CAMERA_ANGLES)},
+            "color_theme": {"type": "STRING", "enum": list(COLOR_THEMES)},
+            "mood": {"type": "STRING", "enum": list(MOODS)},
+            "keyword": {"type": "STRING"},
+            "number": {"type": "STRING"},
+            "pair": {"type": "ARRAY", "items": {"type": "STRING"}},
+        },
+        "required": [
+            "line_index", "template", "object_type", "camera",
+            "color_theme", "mood", "keyword",
+        ],
+    },
+}
+
+SYSTEM_PROMPT = """You are the scene director for a vertical 9:16 short-form video that uses
+Remotion + Three.js to render glossy 3D motion-graphics explainers (viral style:
+Rick's Clips / Ifverse / Capital Case).
+
+For EVERY narration line you must choose:
+  template     : "human"      -> a stylized 3D humanoid walking on a lit road / grid
+                                (use for walking, habits, human behaviour, daily life)
+                 "object"     -> a single procedural 3D mechanism (box, door, switch,
+                                gear, brain, chart…) that opens / clicks / glows / pulses
+                                (use for how something works, gadgets, physics, tech)
+                 "comparison" -> two floating 3D pedestals with animated 3D bars and
+                                number callouts (use for before/after, myth/fact, data)
+  object_type  : one of box, door, switch, gear, brain, chart, bulb, orb, cube, lock
+  camera       : orbit-low, orbit-high, close-up, wide, top-down, side, dolly-in
+  color_theme  : box-world | box-world neon | box-world chapters
+  mood         : curious, dramatic, energizing, calm, mysterious, playful
+  keyword      : ONE punchy all-caps word (max 16 chars) that will be animated huge
+  number       : the statistic in the line as a short string, or "" when there is none
+  pair         : exactly 2 short labels for a comparison scene, or []
+
+Keep visual variety: never use the same template more than twice in a row.
+Always keep the original narration meaning intact — you are only staging it."""
+
+PROMPT_TEMPLATE = """Plan these {n} narration lines for a 3D explainer video.
+
+Theme of the whole video: "{theme}".
+
+Return one JSON object per line, in the SAME order, with "line_index" = 0..{last}.
+
+LINES:
+{lines}"""
+
+
+def _extract_json(raw: str):
+    text = str(raw or "").strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except Exception:
+        pass
+    start = text.find("[")
+    end = text.rfind("]")
+    if start != -1 and end > start:
+        try:
+            return json.loads(text[start:end + 1])
+        except Exception:
+            pass
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end > start:
+        try:
+            return json.loads(text[start:end + 1])
+        except Exception:
+            pass
+    raise ValueError("Gemini returned non-JSON payload")
+
+
+def _gemini_call(prompt: str, api_key: str, model: str) -> str:
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "generationConfig": {
+            "temperature": 0.6,
+            "responseMimeType": "application/json",
+            "responseSchema": RESPONSE_SCHEMA,
+        },
+    }
+    url = f"{GEMINI_API_BASE}/{model}:generateContent?key={api_key}"
+    data = json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=data, headers={"Content-Type": "application/json"}, method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    parts = (payload.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+    out = "".join(p.get("text", "") for p in parts).strip()
+    if not out:
+        raise ValueError("Gemini returned an empty payload")
+    return out
+
+
+def gemini_plan(lines: list, theme_name: str, api_key: str) -> list:
+    """Ask Gemini 3.5 Flash Lite to stage every line. Raises on failure."""
+    prompt = PROMPT_TEMPLATE.format(
+        n=len(lines),
+        last=len(lines) - 1,
+        theme=theme_name,
+        lines="\n".join(f"{i}. {t}" for i, t in enumerate(lines)),
+    )
+    models = []
+    for m in (GEMINI_MODEL, GEMINI_FALLBACK_MODEL):
+        if m and m not in models:
+            models.append(m)
+    last_err = None
+    for model in models:
+        for attempt in range(3):
+            try:
+                raw = _gemini_call(prompt, api_key, model)
+                data = _extract_json(raw)
+                if isinstance(data, dict):
+                    data = data.get("scenes") or data.get("plan") or [data]
+                if not isinstance(data, list):
+                    raise ValueError("Gemini plan is not a list")
+                return data
+            except urllib.error.HTTPError as ex:
+                last_err = ex
+                if ex.code in (429, 500, 502, 503, 504) and attempt < 2:
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                break
+            except Exception as ex:
+                last_err = ex
+                if attempt < 2:
+                    time.sleep(1.0 * (attempt + 1))
+                    continue
+                break
+    raise RuntimeError(f"Gemini scene planning failed: {last_err}")
+
+
+# ─────────────────────────── PLAN MERGE / VALIDATION ───────────────────────────
+def merge_plan(lines: list, llm_plan: list, theme_name: str) -> list:
+    """Combine LLM staging with heuristic fallbacks; guarantee one entry per line."""
+    fb = fallback_plan(lines, theme_name)
+    by_index = {}
+    for item in llm_plan or []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            idx = int(item.get("line_index", -1))
+        except Exception:
+            continue
+        if 0 <= idx < len(lines):
+            by_index[idx] = item
+
+    out = []
+    for i, text in enumerate(lines):
+        base = dict(fb[i])
+        item = by_index.get(i)
+        if item:
+            base["template"] = _norm_enum(item.get("template"), TEMPLATES, base["template"])
+            base["object_type"] = _norm_enum(item.get("object_type"), OBJECT_TYPES, base["object_type"])
+            base["camera"] = _norm_enum(item.get("camera"), CAMERA_ANGLES, base["camera"])
+            base["color_theme"] = _norm_theme(item.get("color_theme"), base["color_theme"])
+            base["mood"] = _norm_enum(item.get("mood"), MOODS, base["mood"])
+            kw = str(item.get("keyword") or "").strip().upper()
+            if kw:
+                base["keyword"] = kw[:16]
+            num = item.get("number")
+            if num is not None and str(num).strip():
+                base["number"] = str(num).strip()[:18]
+            pair = item.get("pair")
+            if isinstance(pair, (list, tuple)) and len(pair) >= 2:
+                base["pair"] = [str(pair[0]).strip().upper()[:14], str(pair[1]).strip().upper()[:14]]
+        # keep the video visually varied: break up 3 identical templates in a row
+        if len(out) >= 2 and out[-1]["template"] == base["template"] == out[-2]["template"]:
+            alts = [t for t in TEMPLATES if t != base["template"]]
+            base["template"] = alts[i % len(alts)]
+        out.append(base)
+    return out
+
+
+# ─────────────────────────── TIMING ───────────────────────────
+def split_long_lines(lines: list, max_words: int = 16) -> list:
+    expanded = []
+    for ln in lines:
+        if len(ln.split()) > max_words:
+            parts = [p.strip() for p in ln.split(",") if p.strip()]
+            if len(parts) > 1:
+                expanded.extend(parts)
+            else:
+                expanded.append(ln)
+        else:
+            expanded.append(ln)
+    return expanded
+
+
+def assign_words(lines: list, words: list) -> list:
+    """Distribute timed words over lines proportionally to token count."""
+    n = len(lines) or 1
+    counts = [max(1, len(re.findall(r"[A-Za-z0-9']+", ln))) for ln in lines]
+    buckets = [[] for _ in range(n)]
+    if words:
+        wi = 0
+        for li in range(n):
+            need = counts[li]
+            taken = 0
+            while wi < len(words) and taken < need:
+                buckets[li].append(words[wi])
+                wi += 1
+                taken += 1
+        if wi < len(words):
+            buckets[-1].extend(words[wi:])
+    return buckets
+
+
+def compute_scene_bounds(lines: list, buckets: list, duration: float, fps: int) -> list:
+    n = len(lines)
+    bounds = []
+    for i in range(n):
+        ws = buckets[i]
+        if ws:
+            start = float(ws[0]["start"])
+            end = float(ws[-1]["end"])
+        else:
+            start = i * duration / n
+            end = (i + 1) * duration / n
+        bounds.append({"start": max(0.0, start), "end": end})
+
+    for i in range(n):
+        if i + 1 < n:
+            nxt_start = bounds[i + 1]["start"]
+            bounds[i]["end"] = max(bounds[i]["start"] + 0.6, nxt_start - 0.04)
+        else:
+            bounds[i]["end"] = max(bounds[i]["start"] + 0.6, duration)
+        bounds[i]["end"] = min(bounds[i]["end"], max(duration, bounds[i]["start"] + 0.2))
+    # resolve any overlap
+    for i in range(n - 1):
+        if bounds[i]["end"] > bounds[i + 1]["start"]:
+            mid = (bounds[i]["end"] + bounds[i + 1]["start"]) / 2
+            bounds[i]["end"] = mid
+            bounds[i + 1]["start"] = mid
+    bounds[0]["start"] = 0.0
+    return bounds
+
+
+def build_caption_chunks(words: list, max_chars: int = 28, max_words: int = 4, max_gap: float = 0.45) -> list:
+    """Hormozi-style chunks: short, punchy, never orphaned prepositions."""
+    groups, cur = [], []
+    no_break = {"at", "the", "a", "an", "to", "of", "in", "on", "for", "with",
+                "your", "you", "is", "and", "or", "but", "that", "this"}
+    for w in words:
+        if cur:
+            gap = w["start"] - cur[-1]["end"]
+            joined = " ".join([c["word"] for c in cur] + [w["word"]])
+            last = cur[-1]["word"].strip(".,!?").lower()
+            if last in no_break and len(cur) < max_words:
+                pass
+            elif gap > max_gap or len(cur) >= max_words or len(joined) > max_chars:
+                groups.append(cur)
+                cur = []
+        cur.append(w)
+        if re.search(r"[.!?]$", w["word"]) and len(cur) >= 2:
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+
+    out = []
+    for k, g in enumerate(groups):
+        st, en = g[0]["start"], g[-1]["end"]
+        nxt = groups[k + 1][0]["start"] if k + 1 < len(groups) else en + 0.8
+        out.append({
+            "words": g,
+            "start": st,
+            "end": en,
+            "show_end": min(nxt, en + 0.9),
+        })
+    return out
+
+
+# ─────────────────────────── PROPS BUILDER ───────────────────────────
+def build_props(spec: dict) -> dict:
+    """Turn a planner spec into the Remotion input-props document."""
+    lines = clean_lines(spec.get("lines") or [])
+    if not lines:
+        raise ValueError("Scene planner needs at least one narration line.")
+
+    fps = int(spec.get("fps") or 30)
+    width = int(spec.get("width") or 1080)
+    height = int(spec.get("height") or 1920)
+    duration = float(spec.get("duration") or 0.0)
+    if duration <= 0:
+        words = spec.get("words") or []
+        duration = float(words[-1]["end"]) if words else 6.0
+        duration = max(1.0, duration)
+
+    theme_name = _norm_theme(spec.get("theme") or DEFAULT_THEME)
+    title = str(spec.get("title") or "Untitled").strip()
+    handle = str(spec.get("handle") or "").strip()
+
+    words = []
+    for w in spec.get("words") or []:
+        txt = ensure_word_spacing(str(w.get("word", "")))
+        if not txt:
+            continue
+        words.append({
+            "word": txt,
+            "start": round(float(w.get("start", 0.0)), 3),
+            "end": round(float(w.get("end", 0.0)), 3),
+        })
+    if not words:
+        # approximate alignment so captions still work without TTS timings
+        tokens_all = " ".join(lines).split()
+        span = max(1.0, duration - 0.2)
+        step = span / max(1, len(tokens_all))
+        for i, t in enumerate(tokens_all):
+            words.append({
+                "word": ensure_word_spacing(t),
+                "start": round(0.05 + i * step, 3),
+                "end": round(0.05 + i * step + step * 0.9, 3),
+            })
+
+    # ── LLM or fallback staging ──
+    # Long lines are split first so the planner and the Gemini call always
+    # work on exactly the same list of lines.
+    expanded = split_long_lines(lines)
+    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    plan = None
+    planner_used = "fallback"
+    if api_key and len(expanded) <= MAX_LINES_PER_LLM_CALL:
+        try:
+            raw = gemini_plan(expanded, theme_name, api_key)
+            plan = merge_plan(expanded, raw, theme_name)
+            planner_used = f"gemini:{GEMINI_MODEL}"
+        except Exception as ex:
+            print(f"[PLANNER] Gemini failed ({ex}); using keyword fallback", file=sys.stderr)
+            plan = None
+    if plan is None:
+        plan = merge_plan(expanded, [], theme_name)
+        planner_used = "fallback:keywords"
+
+    # ── timings ──
+    buckets = assign_words(expanded, words)
+    bounds = compute_scene_bounds(expanded, buckets, duration, fps)
+
+    total_frames = max(1, int(round(duration * fps)))
+
+    scenes = []
+    for i, text in enumerate(expanded):
+        p = plan[i] if i < len(plan) else fallback_plan([text], theme_name)[0]
+        ws = buckets[i]
+        b = bounds[i]
+        start_frame = max(0, min(total_frames - 1, int(round(b["start"] * fps))))
+        end_frame = max(start_frame + 1, min(total_frames, int(round(b["end"] * fps))))
+        accent = _pick(theme_name, i)
+        scene_theme = _norm_theme(p.get("color_theme"), theme_name)
+        accent = _pick(scene_theme, i)
+        number = p.get("number") or extract_number(text)
+        pair = p.get("pair")
+        if p["template"] == "comparison" and not pair:
+            pair = ["BEFORE", "AFTER"]
+        scenes.append({
+            "id": i,
+            "index": i,
+            "text": text,
+            "startFrame": start_frame,
+            "endFrame": end_frame,
+            "start": round(b["start"], 3),
+            "end": round(b["end"], 3),
+            "template": p["template"],
+            "objectType": p["object_type"],
+            "camera": p["camera"],
+            "colorTheme": scene_theme,
+            "mood": p["mood"],
+            "keyword": p.get("keyword") or extract_keyword(text, number, p["object_type"]),
+            "number": number,
+            "pair": pair,
+            "accent": accent,
+            "accentRgb": _hex_to_rgb(accent),
+            "words": [
+                {
+                    "text": w["word"],
+                    "start": w["start"],
+                    "end": w["end"],
+                    "startFrame": int(round(w["start"] * fps)),
+                    "endFrame": int(round(w["end"] * fps)),
+                }
+                for w in ws
+            ],
+        })
+
+    # ── captions ──
+    caps_cfg = spec.get("captions") or {}
+    captions = []
+    if caps_cfg.get("burn", True):
+        chunks = build_caption_chunks(
+            words,
+            int(caps_cfg.get("maxChars", 28)),
+            int(caps_cfg.get("maxWords", 4)),
+        )
+        for k, c in enumerate(chunks):
+            captions.append({
+                "id": k,
+                "start": round(c["start"], 3),
+                "end": round(c["end"], 3),
+                "showEnd": round(c["show_end"], 3),
+                "startFrame": max(0, int(round(c["start"] * fps))),
+                "endFrame": min(total_frames, int(round(c["show_end"] * fps))),
+                "words": [
+                    {
+                        "text": w["word"],
+                        "start": round(w["start"], 3),
+                        "end": round(w["end"], 3),
+                        "startFrame": int(round(w["start"] * fps)),
+                        "endFrame": int(round(w["end"] * fps)),
+                    }
+                    for w in c["words"]
+                ],
+            })
+
+    # ── transitions between scenes ──
+    trans_frames = max(6, int(round(fps * 0.28)))
+    transitions = []
+    for i in range(len(scenes) - 1):
+        boundary = scenes[i + 1]["startFrame"]
+        transitions.append({
+            "from": i,
+            "to": i + 1,
+            "style": ["whip", "zoom", "flash", "rise"][i % 4],
+            "startFrame": max(0, boundary - trans_frames // 2),
+            "endFrame": min(total_frames, boundary + trans_frames // 2),
+            "durationInFrames": trans_frames,
+        })
+
+    props = {
+        "width": width,
+        "height": height,
+        "fps": fps,
+        "durationInFrames": total_frames,
+        "durationSeconds": round(duration, 3),
+        "title": title,
+        "handle": handle,
+        "theme": theme_name,
+        "seed": int(spec.get("seed") or 0),
+        "cta": bool(spec.get("cta", True)),
+        "audioSrc": spec.get("audioSrc") or "",
+        "mixAudioInRemotion": bool(spec.get("mixAudioInRemotion", False)),
+        "captionsEnabled": bool(caps_cfg.get("burn", True)),
+        "planner": planner_used,
+        "scenes": scenes,
+        "captions": captions,
+        "transitions": transitions,
+    }
+    return props
+
+
+# ─────────────────────────── SRT ───────────────────────────
+def srt_timestamp(tt: float) -> str:
+    ms = int(round(max(0.0, tt) * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def write_srt(props: dict, path: Path) -> None:
+    """Write an SRT from the planner's caption chunks (one cue per caption)."""
+    lines_out = []
+    idx = 1
+    for cap in props.get("captions") or []:
+        text = " ".join(w["text"] for w in cap["words"]).strip()
+        if not text:
+            continue
+        start = cap["start"]
+        end = max(cap["end"], start + 0.4)
+        lines_out.append(f"{idx}\n{srt_timestamp(start)} --> {srt_timestamp(end)}\n{text}\n")
+        idx += 1
+    if not lines_out:
+        for sc in props.get("scenes") or []:
+            text = str(sc.get("text", "")).strip()
+            if not text:
+                continue
+            start = float(sc.get("start", 0.0))
+            end = max(float(sc.get("end", 0.0)), start + 0.4)
+            lines_out.append(f"{idx}\n{srt_timestamp(start)} --> {srt_timestamp(end)}\n{text}\n")
+            idx += 1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines_out), encoding="utf-8")
+
+
+# ─────────────────────────── CLI ───────────────────────────
+def _load_job_as_spec(job: dict) -> dict:
+    lines = clean_lines(job.get("lines") or [])
+    fps = int(job.get("fps") or 30)
+    duration = float(job.get("duration") or job.get("durationSeconds") or 0.0)
+    words = []
+    for w in job.get("words") or []:
+        words.append({
+            "word": ensure_word_spacing(str(w.get("word", ""))),
+            "start": float(w.get("start", 0.0)),
+            "end": float(w.get("end", 0.0)),
+        })
+    return {
+        "lines": lines,
+        "fps": fps,
+        "width": int(job.get("width") or 1080),
+        "height": int(job.get("height") or 1920),
+        "duration": duration,
+        "theme": job.get("theme") or job.get("style") or DEFAULT_THEME,
+        "title": job.get("title") or "",
+        "handle": job.get("handle") or "",
+        "cta": job.get("cta", True),
+        "seed": job.get("seed") or 0,
+        "captions": job.get("captions") or {},
+        "words": words,
+        "audioSrc": job.get("audioSrc") or "",
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description="Plan 3D Remotion scenes for a narration script.",
+    )
+    ap.add_argument("spec", nargs="?", help="Planner spec JSON produced by render.py")
+    ap.add_argument("--spec", dest="spec_opt", help="Planner spec JSON produced by render.py")
+    ap.add_argument("--job", help="Raw job JSON (approximate word alignment)")
+    ap.add_argument("--out", default="props.json", help="Where to write props.json")
+    ap.add_argument("--srt", default="", help="Optional: also write an SRT here")
+    ap.add_argument("--print", dest="do_print", action="store_true", help="Print the props JSON")
+    args = ap.parse_args(argv)
+
+    source = args.spec_opt or args.spec
+    if source:
+        spec = json.loads(Path(source).read_text(encoding="utf-8"))
+    elif args.job:
+        spec = _load_job_as_spec(json.loads(Path(args.job).read_text(encoding="utf-8")))
+    else:
+        ap.error("either a spec path or --job is required")
+
+    props = build_props(spec)
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    if args.srt:
+        write_srt(props, Path(args.srt))
+
+    print(f"[PLANNER] {len(props['scenes'])} scenes, "
+          f"{len(props['captions'])} caption chunks, "
+          f"planner={props['planner']} -> {out_path}")
+    for sc in props["scenes"]:
+        print(f"  [{sc['id']:02d}] {sc['template']:10s} {sc['objectType']:7s} "
+              f"{sc['camera']:10s} {sc['colorTheme']:20s} {sc['mood']:9s} "
+              f"kw={sc['keyword']!r} :: {sc['text'][:44]}")
+
+    if args.do_print:
+        print(json.dumps(props, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

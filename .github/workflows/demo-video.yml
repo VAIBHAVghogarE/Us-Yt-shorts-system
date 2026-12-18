@@ -1,4 +1,4 @@
-name: 🎬 Demo Video Render (No Gemini/API)
+name: 🎬 Demo Video Render — 3D Explainer (No Gemini/API)
 
 on:
   workflow_dispatch:
@@ -22,20 +22,25 @@ on:
         type: string
         required: true
         default: "demo-video"
-      supersample:
-        description: "Supersampling (1=fast, 2=sharper but 4x slower)"
+      duration:
+        description: "Demo length in seconds (short = faster CPU render)"
+        type: string
+        required: true
+        default: "18"
+      quality:
+        description: "Render quality"
         type: choice
         required: true
-        default: "1"
+        default: "low"
         options:
-          - "1"
-          - "2"
+          - low
+          - high
 
 jobs:
   render-demo:
-    name: Render Demo Video
+    name: Render Demo 3D Explainer
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     permissions:
       contents: write
       actions: read
@@ -51,22 +56,45 @@ jobs:
           cache: "pip"
           cache-dependency-path: "video-engine/requirements.txt"
 
-      - name: 📦 Install system dependencies
+      - name: 🟢 Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: video-engine/remotion-app/package-lock.json
+
+      - name: 📦 Install system dependencies (incl. headless Chrome libs)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          . /etc/os-release
+          if [[ "$VERSION_ID" == "24.04" ]]; then
+            ATK="libatk1.0-0t64"; ASOUND="libasound2t64"; CUPS="libcups2t64"
+          else
+            ATK="libatk1.0-0"; ASOUND="libasound2"; CUPS="libcups2"
+          fi
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 "$ATK" libgbm1 "$ASOUND" "$CUPS" \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libpango-1.0-0 libcairo2 libdrm2 \
+            fonts-liberation fonts-dejavu-core
 
       - name: 📦 Install Python dependencies
         run: |
           pip install --upgrade pip
           pip install -r video-engine/requirements.txt
 
+      - name: 📦 Install Node dependencies (Remotion + Three.js)
+        run: |
+          cd video-engine/remotion-app
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
       - name: 🔇 Generate silent audio (no TTS/API needed)
         run: |
           python -c "
           import wave, numpy as np
           sr = 16000
-          duration = 55
+          duration = float('${{ github.event.inputs.duration }}' or 18)
           n = int(duration * sr)
           audio = np.zeros(n, dtype=np.int16)
           with wave.open('test_silence.wav', 'wb') as wf:
@@ -74,7 +102,7 @@ jobs:
               wf.setsampwidth(2)
               wf.setframerate(sr)
               wf.writeframes(audio.tobytes())
-          print('✅ Created test_silence.wav (55s silence)')
+          print('✅ Created test_silence.wav (%.1fs silence)' % duration)
           "
 
       - name: 📝 Create demo job JSON
@@ -120,23 +148,25 @@ jobs:
             "width": 1080,
             "height": 1920,
             "fps": 30,
-            "supersample": ${{ github.event.inputs.supersample }},
+            "supersample": 1,
             "audioFile": "test_silence.wav"
           }
           EOF
           echo "job_file=demo_job.json" >> $GITHUB_OUTPUT
 
-      - name: 🎞️ Render video (CPU only, optimized)
+      - name: 🎞️ Render 3D video (Remotion + Three.js, CPU WebGL)
         env:
-          RENDER_WORKERS: "4"
-          SUPERSAMPLE: ${{ github.event.inputs.supersample }}
-          VIDEO_CRF: "20"
-          VIDEO_PRESET: "veryfast"
-          VIDEO_ZOOM: "1"
-          VIDEO_GRAIN: "1"
+          VIDEO_QUALITY: ${{ github.event.inputs.quality }}
+          VIDEO_WIDTH: ${{ github.event.inputs.quality == 'high' && '1080' || '540' }}
+          VIDEO_HEIGHT: ${{ github.event.inputs.quality == 'high' && '1920' || '960' }}
+          VIDEO_FPS: ${{ github.event.inputs.quality == 'high' && '30' || '24' }}
+          VIDEO_CRF: ${{ github.event.inputs.quality == 'high' && '20' || '28' }}
+          REMOTION_CONCURRENCY: ${{ github.event.inputs.quality == 'high' && '2' || '1' }}
+          REMOTION_TIMEOUT: "180000"
+          REMOTION_GL: "swangle"
         run: |
           echo "▶️ Starting render at $(date -u +%H:%M:%S)"
-          time python video-engine/render.py ${{ steps.job.outputs.job_file }}
+          time python3 video-engine/render.py ${{ steps.job.outputs.job_file }}
           echo "✅ Finished at $(date -u +%H:%M:%S)"
 
       - name: 📊 Verify output
@@ -145,15 +175,15 @@ jobs:
           COVER="video-engine/out/${{ steps.job.outputs.ep }}-cover.jpg"
           SRT="video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.srt"
           META="video-engine/out/${{ steps.job.outputs.ep }}-render.json"
-          
+
           echo "📁 Checking outputs..."
           ls -lh "$VIDEO" "$COVER" "$SRT" "$META"
-          
+
           echo "--- Video stream ---"
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration,r_frame_rate,codec_name -of default=nw=1 "$VIDEO"
           echo "--- Audio stream ---"
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of default=nw=1 "$VIDEO"
-          
+
           echo "✅ Video verification passed"
 
       - name: 📤 Upload artifacts
@@ -170,21 +200,20 @@ jobs:
       - name: 📝 Summary
         run: |
           cat << 'EOF' >> $GITHUB_STEP_SUMMARY
-          # 🎬 Demo Video Render Complete
-          
-          **Episode:** `${{ steps.job.outputs.ep }}`  
-          **Slug:** `${{ steps.job.outputs.slug }}`  
-          **Theme:** `${{ github.event.inputs.theme }}`  
-          **Supersampling:** `${{ github.event.inputs.supersample }}x`  
-          **Duration:** ~55 seconds  
-          **Resolution:** 1080×1920 (vertical Shorts)  
-          **FPS:** 30  
-          
+          # 🎬 Demo 3D Explainer Render Complete
+
+          **Engine:** Remotion + `@remotion/three` (Three.js) — `--gl=swangle` CPU WebGL
+          **Episode:** `${{ steps.job.outputs.ep }}`
+          **Slug:** `${{ steps.job.outputs.slug }}`
+          **Theme:** `${{ github.event.inputs.theme }}`
+          **Quality:** `${{ github.event.inputs.quality }}`
+          **Duration:** ~${{ github.event.inputs.duration }} seconds
+
           ## 📦 Outputs
           - **MP4 Video:** `video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.mp4`
           - **Cover/Thumbnail:** `video-engine/out/${{ steps.job.outputs.ep }}-cover.jpg`
           - **Captions (SRT):** `video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.srt`
           - **Metadata (JSON):** `video-engine/out/${{ steps.job.outputs.ep }}-render.json`
-          
+
           Artifacts available for download above ▶️
           EOF

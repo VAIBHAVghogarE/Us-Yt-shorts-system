@@ -1,4 +1,4 @@
-name: Video Render v7
+name: Video Render v9 — 3D Explainer (Remotion + Three.js)
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
         required: false
         default: "video-engine/test_job.json"
       quality:
-        description: "Render quality (low = fast CI, high = production 1080p)"
+        description: "Render quality (low = fast CI, high = production 1080x1920)"
         required: false
         default: "low"
         type: choice
@@ -32,18 +32,18 @@ on:
 
 env:
   VIDEO_FORCE_SS: "0"
-  RENDER_WORKERS: "1"
   KEEP_TMP: "0"
   TTS_VOICE: "en-US-BrianMultilingualNeural"
   TTS_RATE: "+4%"
   ICONIFY_OFFLINE: "1"
   ICONIFY_TIMEOUT: "6"
+  REMOTION_GL: "swangle"
 
 jobs:
   test:
-    name: Unit Tests (offline)
+    name: Typecheck + Unit Tests (offline)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -57,11 +57,28 @@ jobs:
           cache-dependency-path: |
             video-engine/requirements.txt
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: video-engine/remotion-app/package-lock.json
+
       - name: Install system dependencies
         run: |
-          sudo apt-get update
+          sudo apt-get update -qq
+          . /etc/os-release
+          if [[ "$VERSION_ID" == "24.04" ]]; then
+            ATK="libatk1.0-0t64"; ASOUND="libasound2t64"; CUPS="libcups2t64"
+          else
+            ATK="libatk1.0-0"; ASOUND="libasound2"; CUPS="libcups2"
+          fi
           sudo apt-get install -y --no-install-recommends \
-            ffmpeg libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libffi-dev shared-mime-info fonts-dejavu-core fonts-liberation2
+            ffmpeg \
+            libnss3 "$ATK" libgbm1 "$ASOUND" "$CUPS" \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libpango-1.0-0 libcairo2 libdrm2 \
+            fonts-liberation fonts-dejavu-core
 
       - name: Install Python dependencies
         run: |
@@ -69,16 +86,31 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run v7 smoke test suite
+      - name: Install Node dependencies (Remotion + Three.js)
+        run: |
+          cd video-engine/remotion-app
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Typecheck Remotion app
+        run: |
+          cd video-engine/remotion-app
+          npx tsc --noEmit
+
+      - name: Run offline smoke test suite
         run: |
           cd video-engine
           ICONIFY_OFFLINE=1 VIDEO_QUALITY=low VIDEO_WIDTH=540 VIDEO_HEIGHT=960 VIDEO_FPS=24 python3 test_v7.py
 
+      - name: Run scene planner smoke test
+        run: |
+          cd video-engine
+          python3 scene_planner.py --job test_job.json --out /tmp/planner_props.json
+
   render:
-    name: Render Video
+    name: Render 3D Explainer Video
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -94,17 +126,39 @@ jobs:
           cache-dependency-path: |
             video-engine/requirements.txt
 
-      - name: Install system dependencies
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: video-engine/remotion-app/package-lock.json
+
+      - name: Install system dependencies (incl. headless Chrome libs)
         run: |
-          sudo apt-get update
+          sudo apt-get update -qq
+          . /etc/os-release
+          if [[ "$VERSION_ID" == "24.04" ]]; then
+            ATK="libatk1.0-0t64"; ASOUND="libasound2t64"; CUPS="libcups2t64"
+          else
+            ATK="libatk1.0-0"; ASOUND="libasound2"; CUPS="libcups2"
+          fi
           sudo apt-get install -y --no-install-recommends \
-            ffmpeg libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libffi-dev shared-mime-info fonts-dejavu-core fonts-liberation2
+            ffmpeg \
+            libnss3 "$ATK" libgbm1 "$ASOUND" "$CUPS" \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libpango-1.0-0 libcairo2 libdrm2 \
+            fonts-liberation fonts-dejavu-core
 
       - name: Install Python dependencies
         run: |
           cd video-engine
           pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Install Node dependencies (Remotion + Three.js)
+        run: |
+          cd video-engine/remotion-app
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
       - name: Prepare job file
         id: job
@@ -121,35 +175,34 @@ jobs:
       - name: Render video (low quality - fast CI mode)
         if: steps.job.outputs.quality == 'low'
         run: |
-          cd video-engine
-          python3 render_v2.py "${{ steps.job.outputs.job_file }}" --workers 1
+          time python3 video-engine/render.py "video-engine/${{ steps.job.outputs.job_file }}"
         env:
           VIDEO_QUALITY: low
           VIDEO_WIDTH: 540
           VIDEO_HEIGHT: 960
           VIDEO_FPS: 24
-          VIDEO_PRESET: veryfast
-          VIDEO_CRF: 28
+          VIDEO_CRF: "28"
+          REMOTION_CONCURRENCY: "1"
+          REMOTION_TIMEOUT: "180000"
+          REMOTION_GL: swangle
           ICONIFY_OFFLINE: "1"
-          ICONIFY_TIMEOUT: "6"
           TTS_VOICE: "en-US-BrianMultilingualNeural"
           TTS_RATE: "+4%"
 
-      - name: Render video (high quality - production)
+      - name: Render video (high quality - production 1080x1920)
         if: steps.job.outputs.quality == 'high'
         run: |
-          cd video-engine
-          python3 render_v2.py "${{ steps.job.outputs.job_file }}" --workers 2
+          time python3 video-engine/render.py "video-engine/${{ steps.job.outputs.job_file }}"
         env:
           VIDEO_QUALITY: high
           VIDEO_WIDTH: 1080
           VIDEO_HEIGHT: 1920
           VIDEO_FPS: 30
-          VIDEO_PRESET: medium
-          VIDEO_CRF: 20
-          VIDEO_FORCE_SS: "1"
+          VIDEO_CRF: "20"
+          REMOTION_CONCURRENCY: "2"
+          REMOTION_TIMEOUT: "240000"
+          REMOTION_GL: swangle
           ICONIFY_OFFLINE: "0"
-          ICONIFY_TIMEOUT: "15"
           TTS_VOICE: "en-US-BrianMultilingualNeural"
           TTS_RATE: "+4%"
 
@@ -171,5 +224,5 @@ jobs:
           name: render-logs-${{ github.run_id }}
           path: |
             video-engine/out/*.log
-            video-engine/out/_tmp_*/*.log
+            video-engine/out/_tmp_*/*
           retention-days: 3

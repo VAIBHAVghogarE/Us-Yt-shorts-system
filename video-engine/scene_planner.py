@@ -283,6 +283,160 @@ def ensure_word_spacing(text: str) -> str:
     return text.strip()
 
 
+# ─────────────────────── GLUED-TOKEN REPAIR ───────────────────────
+# Words that can appear at the start of a glued token. Used only as a
+# fallback when the script itself cannot explain the token.
+_COMMON_SPLIT_WORDS = set("""
+a an the this that these those they them we us you your i me my our ours
+is are was were be been being am do does did doing done have has had having
+will would shall should can could may might must not no nor so but and or
+if then than because as of at by for from in into on onto over under up down
+out off about above below between during before after again once here there
+when where why how what which who whom whose all any both each few more most
+other some such only own same too very just also now still yet ever never
+always often sometimes usually rarely well far near close deep high low long
+short wide narrow big small large little great tiny huge giant fast slow
+new old good bad right wrong true false real fake first last next best worst
+open shut start stop begin end keep make take get give put
+light lights lit glow glows bright dark darkness shade shadow
+switch switches circuit circuits power current electricity
+fridge door doors hinge plunger bulb click clicks sound
+money savings save saves saved cost costs cheap expensive free
+wonder wonders wondered know knows known think thinks thought
+people person persons human humans like likes liked unlike want wants wanted
+need needs needed
+""".split())
+
+
+def _norm_key(text: str) -> str:
+    """Lowercase, strip everything but letters/digits — the matching key."""
+    return re.sub(r"[^a-z0-9]", "", str(text).lower())
+
+
+def _segment_key(key: str, vocab: set, max_words: int = 4, max_piece: int = 16) -> list:
+    """Split a glued token back into its words using dynamic programming.
+
+    Picks the segmentation with the fewest pieces, so "closethe" becomes
+    ["close", "the"] rather than ["c", "lo", "set", "he"].
+    """
+    n = len(key)
+    if n < 4:
+        return [key]
+    best: list = [None] * (n + 1)
+    best[n] = []
+    for i in range(n - 1, -1, -1):
+        hi = min(n, i + max_piece)
+        for j in range(i + 1, hi + 1):
+            piece = key[i:j]
+            if piece not in vocab:
+                continue
+            tail = best[j]
+            if tail is None:
+                continue
+            cand = [piece] + tail
+            if len(cand) > max_words:
+                continue
+            if best[i] is None or len(cand) < len(best[i]):
+                best[i] = cand
+    return best[0] or [key]
+
+
+def repair_word_spacing(words: list, script_text: str = "") -> list:
+    """Repair TTS word boundaries that lost their spaces.
+
+    Some TTS engines occasionally hand back a whole phrase as a single word
+    boundary ("Close the" -> "Closethe"), which then renders as "CLOSETHE"
+    in the captions. The script is the authoritative vocabulary, so the
+    glued token is segmented against the script first and the original
+    timing is split proportionally between the recovered words. A dictionary
+    pass is used only when the script cannot explain the token.
+    """
+    script_tokens = re.findall(r"[A-Za-z0-9'’]+", script_text or "")
+
+    # lowercase key -> the script's own spelling, so "Close" stays capitalised
+    spell: dict = {}
+    for tok in script_tokens:
+        k = _norm_key(tok)
+        if k and k not in spell:
+            spell[k] = tok
+
+    vocab = (set(_COMMON_SPLIT_WORDS) | set(spell.keys())) - _WORD_SPLIT_BLOCKLIST
+
+    out: list = []
+    si = 0
+    for w in words:
+        raw = str(w.get("word", ""))
+        if not raw:
+            continue
+        key = _norm_key(raw)
+        if not key:
+            out.append(w)
+            continue
+
+        pieces: list = []
+        matched = 0
+        # ── 1. script-aligned split ──
+        for offset in range(0, 4):
+            base = si + offset
+            if base >= len(script_tokens):
+                break
+            for k in range(1, 5):
+                if base + k > len(script_tokens):
+                    break
+                grp = script_tokens[base:base + k]
+                if _norm_key("".join(grp)) == key:
+                    pieces = grp
+                    matched = k
+                    si = base + k
+                    break
+            if pieces:
+                break
+
+        if matched == 1:
+            # a clean one-to-one match — keep the TTS token exactly as it is
+            out.append(w)
+            continue
+
+        if not pieces:
+            # ── 2. dictionary fallback ──
+            if key in vocab or key in spell or len(key) < 5:
+                out.append(w)
+                if si < len(script_tokens):
+                    si += 1
+                continue
+            seg = _segment_key(key, vocab)
+            if len(seg) < 2:
+                out.append(w)
+                if si < len(script_tokens):
+                    si += 1
+                continue
+            pieces = [spell.get(p, p) for p in seg]
+
+        if len(pieces) == 1:
+            out.append(w)
+            continue
+
+        # ── 3. split the timing proportionally to the character count ──
+        weights = [max(1, len(_norm_key(p))) for p in pieces]
+        total = sum(weights) or 1
+        st = float(w.get("start", 0.0))
+        en = float(w.get("end", 0.0))
+        span = max(0.05, en - st)
+        cur = st
+        for idx, piece in enumerate(pieces):
+            last = idx == len(pieces) - 1
+            end = en if last else cur + span * (weights[idx] / total)
+            text = piece
+            if last:
+                # keep the punctuation that was attached to the glued token
+                m = re.search(r"[.,!?;:]+$", raw)
+                if m:
+                    text = piece + m.group(0)
+            out.append({"word": text, "start": round(cur, 3), "end": round(end, 3)})
+            cur = end
+    return out
+
+
 def clean_lines(lines) -> list:
     if isinstance(lines, str):
         lines = [lines]
@@ -651,6 +805,16 @@ def merge_plan(lines: list, llm_plan: list, theme_name: str) -> list:
 
 
 # ─────────────────────────── TIMING ───────────────────────────
+# Fast micro-scenes: the visuals change on every new thought instead of
+# lingering on one line for five seconds.
+MICRO_SCENE_MIN = 2.0        # shortest scene we aim for (seconds)
+MICRO_SCENE_MAX = 2.8        # longest scene before it is forced closed
+MICRO_SCENE_TARGET = 2.1     # preferred scene length
+SHORT_MAX_SECONDS = 45.0     # anything longer is a long-form cut
+MICRO_COUNT_MIN = 14         # scenes per Short
+MICRO_COUNT_MAX = 18
+
+
 def split_long_lines(lines: list, max_words: int = 16) -> list:
     expanded = []
     for ln in lines:
@@ -663,6 +827,95 @@ def split_long_lines(lines: list, max_words: int = 16) -> list:
         else:
             expanded.append(ln)
     return expanded
+
+
+def _bucket_span(bucket: list) -> float:
+    if not bucket:
+        return 0.0
+    return float(bucket[-1]["end"]) - float(bucket[0]["start"])
+
+
+def plan_micro_scenes(lines: list, words: list, duration: float) -> tuple:
+    """Split the narration into fast micro-scenes.
+
+    Returns `(scene_texts, buckets)` where each bucket holds the timed words
+    that belong to that scene. The word timings drive the split, so every
+    scene actually covers the narration it displays — nothing is estimated
+    proportionally any more.
+
+    The scenes are spread evenly across the narration: the cut points are
+    placed at the word boundary closest to each ideal split, which keeps the
+    pacing regular instead of producing a few very long scenes next to a
+    couple of very short ones.
+    """
+    if not words:
+        return split_long_lines(lines), []
+
+    total = float(duration or 0.0)
+    if total <= 0:
+        total = float(words[-1]["end"])
+
+    # ── 1. how many micro-scenes ──
+    # A scene can never be shorter than the pacing floor, so a very short
+    # clip cannot be forced into 14 scenes.
+    max_possible = max(1, int(total / (MICRO_SCENE_MIN * 0.9)))
+    if total <= SHORT_MAX_SECONDS:
+        lo, hi = min(MICRO_COUNT_MIN, max_possible), MICRO_COUNT_MAX
+    else:
+        hi = max(MICRO_COUNT_MAX, int(total / MICRO_SCENE_MAX))
+        lo = min(MICRO_COUNT_MIN, hi)
+    n = int(round(total / MICRO_SCENE_TARGET))
+    n = max(lo, min(hi, n))
+    n = max(1, min(n, len(words)))
+
+    # ── 2. cut the words into n evenly-paced scenes ──
+    # The target for each cut is recomputed from the time that is left, so a
+    # single long word cannot make every later scene drift.
+    start_t = float(words[0]["start"])
+    end_t = float(words[-1]["end"])
+
+    buckets: list = []
+    cur: list = []
+    scenes_left = n
+    for idx, w in enumerate(words):
+        cur.append(w)
+        scenes_after = scenes_left - 1
+        words_after = len(words) - (idx + 1)
+        if scenes_after <= 0 or words_after < scenes_after:
+            continue
+        cur_dur = float(w["end"]) - float(cur[0]["start"])
+        remaining = end_t - float(w["end"])
+        desired = remaining / scenes_after if scenes_after else 0.0
+        # close the scene once it has covered its share (a little early is
+        # allowed so the following scenes can catch up)
+        if cur_dur >= desired * 0.92:
+            buckets.append(cur)
+            cur = []
+            scenes_left -= 1
+    if cur:
+        buckets.append(cur)
+
+    # ── 3. fold away a pathologically short scene ──
+    i = 0
+    while i < len(buckets) - 1 and len(buckets) > MICRO_COUNT_MIN:
+        if _bucket_span(buckets[i]) < MICRO_SCENE_MIN * 0.8:
+            buckets[i:i + 2] = [buckets[i] + buckets[i + 1]]
+            continue
+        i += 1
+
+    if not buckets:
+        return split_long_lines(lines), []
+
+    texts = []
+    for bucket in buckets:
+        text = " ".join(str(w.get("word", "")).strip() for w in bucket).strip()
+        if text:
+            texts.append(text)
+
+    if len(texts) != len(buckets):  # pragma: no cover - defensive
+        return split_long_lines(lines), []
+
+    return texts, buckets
 
 
 def assign_words(lines: list, words: list) -> list:
@@ -791,10 +1044,17 @@ def build_props(spec: dict) -> dict:
                 "end": round(0.05 + i * step + step * 0.9, 3),
             })
 
+    # TTS engines sometimes hand back a whole phrase as one word boundary
+    # ("Close the" -> "Closethe"). Recover the missing spaces against the
+    # script before anything else looks at the words.
+    words = repair_word_spacing(words, " ".join(lines))
+
     # ── LLM or fallback staging ──
-    # Long lines are split first so the planner and the Gemini call always
-    # work on exactly the same list of lines.
-    expanded = split_long_lines(lines)
+    # The narration is cut into fast micro-scenes first, so the planner and
+    # the Gemini call always work on exactly the same list of scenes.
+    expanded, buckets = plan_micro_scenes(lines, words, duration)
+    if not expanded:
+        expanded = split_long_lines(lines)
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     plan = None
     planner_used = "fallback"
@@ -811,7 +1071,8 @@ def build_props(spec: dict) -> dict:
         planner_used = "fallback:keywords"
 
     # ── timings ──
-    buckets = assign_words(expanded, words)
+    if not buckets:
+        buckets = assign_words(expanded, words)
     bounds = compute_scene_bounds(expanded, buckets, duration, fps)
 
     total_frames = max(1, int(round(duration * fps)))
@@ -971,6 +1232,11 @@ def _load_job_as_spec(job: dict) -> dict:
             "start": float(w.get("start", 0.0)),
             "end": float(w.get("end", 0.0)),
         })
+    if duration <= 0:
+        # No timing information in the job file — estimate it from the script
+        # so the scene pacing is still sensible (≈2.6 words per second).
+        total_words = sum(len(ln.split()) for ln in lines)
+        duration = max(2.0, min(65.0, total_words / 2.6)) if total_words else 6.0
     return {
         "lines": lines,
         "fps": fps,

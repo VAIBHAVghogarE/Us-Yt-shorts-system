@@ -84,6 +84,13 @@ type Props = {
   localFrame: number;
   sceneDurationFrames: number;
   seed: number;
+  /**
+   * Minimum height of the subject that must stay inside the frame. When it
+   * is set the camera pulls back far enough to fit the whole subject and
+   * re-centres on it, so a full-body character is never cropped by a tight
+   * preset like `close-up`.
+   */
+  fitHeight?: number;
 };
 
 /**
@@ -97,6 +104,7 @@ export const CameraRig: React.FC<Props> = ({
   localFrame,
   sceneDurationFrames,
   seed,
+  fitHeight,
 }) => {
   const camera = useThree((state) => state.camera) as THREE.PerspectiveCamera;
   const {fps} = useVideoConfig();
@@ -124,6 +132,17 @@ export const CameraRig: React.FC<Props> = ({
     radius = radius * (1 - 0.34 * push);
   }
 
+  // Keep the whole subject in frame: pull back far enough for the requested
+  // height and look at the middle of it.
+  let targetY = rig.target[1];
+  if (fitHeight && fitHeight > 0) {
+    const halfFov = ((rig.fov * Math.PI) / 180) / 2;
+    const margin = fitHeight * 0.1;
+    const needed = (fitHeight / 2 + margin) / Math.tan(halfFov);
+    radius = Math.max(radius, needed);
+    targetY = fitHeight / 2;
+  }
+
   const orbit =
     Math.sin(t * tuning.cameraSpeed * 0.32 + seed * 0.7) * rig.orbit +
     Math.sin(t * tuning.cameraSpeed * 0.13 + seed * 1.9) * rig.orbit * 0.22;
@@ -139,7 +158,7 @@ export const CameraRig: React.FC<Props> = ({
   camera.updateProjectionMatrix();
   camera.lookAt(
     rig.target[0] + wobble * 0.4,
-    rig.target[1] + Math.sin(t * 0.4 + seed) * 0.06,
+    targetY + Math.sin(t * 0.4 + seed) * 0.06,
     rig.target[2],
   );
 

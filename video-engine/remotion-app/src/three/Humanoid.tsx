@@ -55,30 +55,57 @@ export const Humanoid: React.FC<Props> = ({palette, accent, phase, walk, seed}) 
 
         {/* ── head ─────────────────────────────────────────────── */}
         <group position={[0, 1.12, 0]}>
+          {/* cranium — one clean sphere */}
           <mesh>
-            <sphereGeometry args={[0.26, 26, 20]} />
-            <meshStandardMaterial color={skin} roughness={0.45} metalness={0.05} />
+            <sphereGeometry args={[0.235, 32, 24]} />
+            <meshStandardMaterial color={skin} roughness={0.34} metalness={0.12} />
           </mesh>
-          {/* visor */}
-          <mesh position={[0, 0.02, 0.2]} rotation={[0.12, 0, 0]}>
-            <boxGeometry args={[0.36, 0.11, 0.1]} />
-            <meshStandardMaterial
-              color={accent}
-              emissive={accent}
-              emissiveIntensity={2.4}
-              roughness={0.15}
-              metalness={0.6}
-            />
+
+          {/* jaw shell — breaks the plain-ball silhouette */}
+          <mesh position={[0, -0.105, 0.025]} scale={[1, 0.7, 1]}>
+            <sphereGeometry args={[0.185, 24, 18]} />
+            <meshStandardMaterial color={skin} roughness={0.42} metalness={0.1} />
           </mesh>
-          {/* hair cap */}
-          <mesh position={[0, 0.13, -0.02]} rotation={[0.1, 0, 0]}>
-            <sphereGeometry args={[0.245, 22, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color={palette.dim} roughness={0.75} metalness={0.05} />
+
+          {/* sleek visor — a slim dark band across the face */}
+          <mesh position={[0, 0.015, 0.205]} rotation={[0, 0, Math.PI / 2]}>
+            <capsuleGeometry args={[0.05, 0.26, 8, 20]} />
+            <meshStandardMaterial color="#0A0D16" roughness={0.1} metalness={0.9} />
           </mesh>
+
+          {/* glowing eyes */}
+          {[-0.078, 0.078].map((x) => (
+            <mesh key={x} position={[x, 0.015, 0.262]} rotation={[0, 0, Math.PI / 2]}>
+              <capsuleGeometry args={[0.016, 0.045, 4, 12]} />
+              <meshStandardMaterial
+                color={accent}
+                emissive={accent}
+                emissiveIntensity={3.4}
+                roughness={0.12}
+                toneMapped={false}
+              />
+            </mesh>
+          ))}
+
+          {/* a soft accent glow so the face reads as lit */}
+          <pointLight
+            position={[0, 0.02, 0.34]}
+            intensity={1.8}
+            distance={1.5}
+            decay={2}
+            color={accent}
+          />
+
           {/* neck */}
-          <mesh position={[0, -0.24, 0]}>
-            <cylinderGeometry args={[0.09, 0.11, 0.16, 12]} />
-            <meshStandardMaterial color={skin} roughness={0.6} />
+          <mesh position={[0, -0.245, 0]}>
+            <cylinderGeometry args={[0.085, 0.105, 0.17, 14]} />
+            <meshStandardMaterial color={skin} roughness={0.55} />
+          </mesh>
+
+          {/* collar ring */}
+          <mesh position={[0, -0.305, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.115, 0.022, 10, 24]} />
+            <meshStandardMaterial color={palette.dim} roughness={0.4} metalness={0.65} />
           </mesh>
         </group>
 

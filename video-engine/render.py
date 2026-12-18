@@ -354,7 +354,8 @@ def generate_soft_transition_sfx(events: list, duration: float, path: Path, sr: 
         if length <= 0:
             continue
         tt = np.arange(length) / sr
-        env = np.exp(-((tt - 0.15) / 0.12) ** 2)
+        # a wide, smooth Gaussian envelope — a soft whoosh rather than a hit
+        env = np.exp(-((tt - 0.17) / 0.16) ** 2)
         noise = rng.normal(0, 1, length).astype(np.float32)
         hp = np.zeros(length, np.float32)
         hp[0] = noise[0]
@@ -362,7 +363,7 @@ def generate_soft_transition_sfx(events: list, duration: float, path: Path, sr: 
             hp[i] = 0.95 * (hp[i - 1] + noise[i] - noise[i - 1])
         sweep = 2000 - 1500 * (tt / 0.4)
         phase = np.cumsum(2 * np.pi * sweep / sr)
-        sig = (hp * 0.7 + np.sin(phase) * 0.3) * env * 0.1
+        sig = (hp * 0.7 + np.sin(phase) * 0.3) * env * 0.08
         buf[st:st + length] += sig
     amb = int(min(duration, 10.0) * sr)
     tt = np.arange(amb) / sr
@@ -464,6 +465,19 @@ def render_still(props_path: Path, out_path: Path, frame: int) -> None:
 
 
 # ─────────────────────────── AUDIO MIX ───────────────────────────
+SFX_TARGET_DB = -22.0   # peak level the transition whoosh/pop is mixed at
+
+
+def _audio_peak_db(path: Path) -> float:
+    """Peak level of an audio file in dBFS (via ffmpeg's volumedetect)."""
+    res = subprocess.run(
+        ["ffmpeg", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    match = re.search(r"max_volume:\s*(-?\d+(?:\.\d+)?) dB", res.stderr or "")
+    return float(match.group(1)) if match else 0.0
+
+
 def mix_audio(video: Path, voice: Path, out_path: Path, scenes: list,
               music_path: Path | None, sfx_path: Path | None) -> None:
     """Mux the rendered video with voice + music + sfx.
@@ -515,7 +529,11 @@ def mix_audio(video: Path, voice: Path, out_path: Path, scenes: list,
     if has_sfx:
         idx = 3 if has_music else 2
         inputs += ["-i", str(sfx_path)]
-        chains.append(f"[{idx}:a]{fmt},volume=0.25[sfx]")
+        # Normalise the whoosh/pop to a -22 dBFS peak so it stays a soft
+        # punctuation under the narration instead of cutting through it.
+        peak_db = _audio_peak_db(sfx_path)
+        gain_db = SFX_TARGET_DB - peak_db
+        chains.append(f"[{idx}:a]{fmt},volume={gain_db:.2f}dB[sfx]")
         mix_labels.append("[sfx]")
 
     # ── mix everything, then normalise ──

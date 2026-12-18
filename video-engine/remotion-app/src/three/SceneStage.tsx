@@ -20,6 +20,14 @@ type Props = {
  * Only one WebGL context exists for the whole video — scenes swap inside it,
  * which keeps CPU (swangle) rendering fast enough for CI.
  */
+
+/**
+ * The walking character is ~2.45 units tall (feet at y≈0, crown at y≈2.45).
+ * The camera pulls back to keep that whole height inside the frame, so a
+ * tight preset never crops the legs off.
+ */
+const HUMAN_FIT_HEIGHT = 3.1;
+
 export const SceneStage: React.FC<Props> = ({props, scene, localFrame}) => {
   const palette = getTheme(scene.colorTheme);
   const seed = (props.seed || 1) + scene.index * 17;
@@ -36,6 +44,7 @@ export const SceneStage: React.FC<Props> = ({props, scene, localFrame}) => {
         localFrame={localFrame}
         sceneDurationFrames={duration}
         seed={seed}
+        fitHeight={scene.template === 'human' ? HUMAN_FIT_HEIGHT : undefined}
       />
 
       {scene.template === 'human' ? (

@@ -6,10 +6,14 @@ import {rgba} from '../theme';
 import {FONT_BLACK} from '../fonts';
 
 /**
- * Big designed typography layered over the 3D stage:
- *  • the scene KEYWORD (huge, springy, outlined)
- *  • a counting STAT number
- *  • BEFORE/AFTER (or MYTH/FACT) comparison labels + a VS badge
+ * Scene chrome layered over the 3D stage.
+ *
+ * The middle of the frame belongs to the 3D scene — the character's face and
+ * the objects must never be covered. So there is deliberately NO big centre
+ * keyword here any more: the only things that live above the 3D are the
+ * BEFORE/AFTER comparison labels, the VS badge and a compact stat pill that
+ * sits in the top-left corner next to the CTA. The narration lives in the
+ * bottom kinetic captions.
  */
 
 type Props = {
@@ -51,9 +55,7 @@ export const SceneCallout: React.FC<Props> = ({
   if (!visible || pop <= 0.001) return null;
 
   const isComparison = scene.template === 'comparison';
-  const keywordSize = Math.round(width * (isComparison ? 0.072 : 0.13));
   const showNumber = Boolean(scene.number);
-  const showKeyword = Boolean(scene.keyword) && !showNumber;
 
   const pair = scene.pair && scene.pair.length >= 2 ? scene.pair : ['BEFORE', 'AFTER'];
   const pairDelay = 10;
@@ -132,20 +134,22 @@ export const SceneCallout: React.FC<Props> = ({
         </>
       ) : null}
 
-      {/* ── Big keyword ───────────────────────────────────────── */}
-      {showKeyword ? (
+      {/* ── Stat pill (top-left, clear of the 3D subject) ───────── */}
+      {showNumber ? (
         <div
           style={{
             position: 'absolute',
-            left: 0,
-            right: 0,
-            top: Math.round(height * 0.34),
-            textAlign: 'center',
-            fontSize: keywordSize,
-            fontWeight: 900,
-            letterSpacing: '-0.02em',
-            color: theme.text,
-            transform: `scale(${0.55 + 0.45 * pop}) translateY(${interpolate(pop, [0, 1], [40, 0], {
+            top: Math.round(height * 0.108),
+            left: Math.round(width * 0.055),
+            display: 'flex',
+            alignItems: 'baseline',
+            gap: Math.round(width * 0.014),
+            padding: `${Math.round(width * 0.008)}px ${Math.round(width * 0.028)}px`,
+            borderRadius: 999,
+            background: 'rgba(6,8,16,0.6)',
+            border: `2px solid ${rgba(accent, 0.5)}`,
+            boxShadow: `0 0 ${Math.round(width * 0.03)}px ${rgba(accent, 0.28)}`,
+            transform: `scale(${0.7 + 0.3 * pop}) translateY(${interpolate(pop, [0, 1], [-14, 0], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             })}px)`,
@@ -153,38 +157,30 @@ export const SceneCallout: React.FC<Props> = ({
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             }),
-            textShadow: `0 0 ${Math.round(width * 0.05)}px ${rgba(accent, 0.55)}, ${Math.round(width * 0.006)}px ${Math.round(width * 0.008)}px 0 #000, 0 ${Math.round(width * 0.014)}px ${Math.round(width * 0.02)}px rgba(0,0,0,0.6)`,
-            padding: '0 4%',
-            wordBreak: 'break-word',
           }}
         >
-          {scene.keyword}
-        </div>
-      ) : null}
-
-      {/* ── Counting number ───────────────────────────────────── */}
-      {showNumber ? (
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            top: Math.round(height * 0.3),
-            textAlign: 'center',
-            fontSize: Math.round(width * 0.17),
-            fontWeight: 900,
-            letterSpacing: '-0.03em',
-            color: accent,
-            transform: `scale(${0.6 + 0.4 * pop})`,
-            opacity: interpolate(pop, [0, 1], [0, 1], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            }),
-            textShadow: `0 0 ${Math.round(width * 0.06)}px ${rgba(accent, 0.6)}, ${Math.round(width * 0.007)}px ${Math.round(width * 0.009)}px 0 #000`,
-            padding: '0 5%',
-          }}
-        >
-          {countUp(String(scene.number), Math.min(1, Math.max(0, (localFrame - 6) / (fps * 0.9))))}
+          <span
+            style={{
+              fontSize: Math.round(width * 0.058),
+              fontWeight: 900,
+              letterSpacing: '-0.02em',
+              color: accent,
+              lineHeight: 1,
+              textShadow: `0 0 ${Math.round(width * 0.03)}px ${rgba(accent, 0.55)}, ${Math.round(width * 0.004)}px ${Math.round(width * 0.006)}px 0 #000`,
+            }}
+          >
+            {countUp(String(scene.number), Math.min(1, Math.max(0, (localFrame - 6) / (fps * 0.9))))}
+          </span>
+          <span
+            style={{
+              fontSize: Math.round(width * 0.024),
+              fontWeight: 800,
+              letterSpacing: '0.12em',
+              color: theme.dim,
+            }}
+          >
+            DATA
+          </span>
         </div>
       ) : null}
     </div>

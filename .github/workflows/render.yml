@@ -65,6 +65,14 @@ on:
           - en-US-GuyNeural
           - en-US-AndrewMultilingualNeural
           - en-GB-RyanNeural
+      planner:
+        description: "Scene planner (Gemini = AI staging, fallback = keyword rules)"
+        type: choice
+        required: false
+        default: "gemini"
+        options:
+          - gemini
+          - fallback
       title:
         description: "Video title (blank = keep the script's own title)"
         type: string
@@ -144,6 +152,11 @@ jobs:
         run: |
           cd video-engine
           python3 scene_planner.py --job test_job.json --out /tmp/planner_props.json
+
+      - name: 🧪 Run planner regression tests
+        run: |
+          cd video-engine
+          python3 test_planner.py
 
       - name: 🧪 Self-test the audio verification gate
         run: |
@@ -237,6 +250,63 @@ jobs:
           pip install -r video-engine/requirements.txt
           python3 -c "import edge_tts; print('edge-tts', edge_tts.__version__)"
 
+      - name: 🤖 Check the Gemini connection
+        env:
+          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SCENE_MODEL: ${{ vars.GEMINI_SCENE_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          if [ "$PLANNER" != "gemini" ]; then
+            echo "ℹ️ Planner set to 'fallback' — Gemini will not be called."
+            exit 0
+          fi
+
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "❌ The planner is set to 'gemini' but the GEMINI_API_KEY secret is empty."
+            echo "   Add it under Settings → Secrets and variables → Actions → Secrets."
+            exit 1
+          fi
+
+          python3 - << 'PY'
+          import json, os, sys, urllib.error, urllib.request
+
+          key = os.environ["GEMINI_API_KEY"]
+          model = os.environ.get("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+          body = {
+              "contents": [{"role": "user", "parts": [{"text":
+                  "Reply with the single word: connected"}]}],
+              "generationConfig": {"temperature": 0.1, "maxOutputTokens": 32},
+          }
+          req = urllib.request.Request(
+              url, data=json.dumps(body).encode(),
+              headers={"Content-Type": "application/json"}, method="POST")
+
+          print(f"🤖 model: {model}")
+          try:
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  payload = json.loads(resp.read().decode())
+          except urllib.error.HTTPError as ex:
+              detail = ex.read().decode(errors="replace")[:500]
+              print(f"❌ Gemini rejected the request (HTTP {ex.code})\n{detail}")
+              sys.exit(1)
+          except Exception as ex:
+              print(f"❌ Could not reach Gemini: {ex}")
+              sys.exit(1)
+
+          parts = (payload.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+          text = "".join(p.get("text", "") for p in parts).strip()
+          if not text:
+              print("❌ Gemini returned an empty response")
+              sys.exit(1)
+
+          usage = payload.get("usageMetadata") or {}
+          print(f"✅ Gemini connected — replied: {text!r}")
+          if usage:
+              print(f"   tokens: {usage.get('promptTokenCount', '?')} in / "
+                    f"{usage.get('candidatesTokenCount', '?')} out")
+          PY
+
       - name: 📦 Install Node dependencies (Remotion + Three.js)
         run: |
           cd video-engine/remotion-app
@@ -325,7 +395,13 @@ jobs:
           TTS_VOICE: ${{ github.event.inputs.voice || 'en-US-BrianMultilingualNeural' }}
           TTS_RATE: "+4%"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SCENE_MODEL: ${{ vars.GEMINI_SCENE_MODEL || 'gemini-3.5-flash-lite' }}
+          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
         run: |
+          if [ "$PLANNER" = "fallback" ]; then
+            export GEMINI_API_KEY=""
+            echo "ℹ️ Planner set to 'fallback' — Gemini will not be called."
+          fi
           echo "▶️ Starting render at $(date -u +%H:%M:%S)"
           time python3 video-engine/render.py render_job.json
           echo "✅ Finished at $(date -u +%H:%M:%S)"
@@ -334,6 +410,7 @@ jobs:
         env:
           EP: ${{ steps.job.outputs.ep }}
           SLUG: ${{ steps.job.outputs.slug }}
+          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
         run: |
           VIDEO="video-engine/out/${EP}-${SLUG}.mp4"
           COVER="video-engine/out/${EP}-cover.jpg"
@@ -356,11 +433,29 @@ jobs:
           python3 - << 'PY'
           import json, os
           meta = json.load(open(f"video-engine/out/{os.environ['EP']}-render.json"))
-          print(f"planner : {meta.get('planner')}   voice: {meta.get('voice')}")
+          planner = meta.get("planner", "")
+          print(f"planner : {planner}   voice: {meta.get('voice')}")
           print(f"duration: {meta.get('duration')}s   frames: {meta.get('frames')}")
-          for s in meta.get("scenes", []):
-              print(f"  [{s['idx']:02d}] {s['template']:10s} {s['objectType']:7s} "
+
+          scenes = meta.get("scenes", [])
+          durations = [s["end"] - s["start"] for s in scenes]
+          if durations:
+              print(f"scenes  : {len(scenes)}  "
+                    f"({min(durations):.2f}s - {max(durations):.2f}s each)")
+
+          for s in scenes:
+              print(f"  [{s['index']:02d}] {s['template']:10s} {s['objectType']:7s} "
                     f"{s['camera']:10s} {s['mood']:9s} kw={s['keyword']!r} :: {s['text'][:40]}")
+
+          wanted = os.environ.get("PLANNER", "gemini")
+          if wanted == "gemini":
+              if not planner.startswith("gemini:"):
+                  raise SystemExit(
+                      f"❌ planner is {planner!r} but 'gemini' was requested — "
+                      "the Gemini call did not run")
+              print(f"✅ Planner is Gemini ({planner})")
+          else:
+              print(f"ℹ️ Planner is {planner} (fallback requested)")
           PY
 
           echo "--- Captions (first 12 lines) ---"
@@ -405,6 +500,7 @@ jobs:
           SLUG: ${{ steps.job.outputs.slug }}
           QUALITY: ${{ github.event.inputs.quality || '480p' }}
           VOICE: ${{ github.event.inputs.voice || 'en-US-BrianMultilingualNeural' }}
+          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
         run: |
           cat << EOF >> $GITHUB_STEP_SUMMARY
           # 🎬 3D Explainer Render — Complete
@@ -415,6 +511,7 @@ jobs:
           | **Slug** | \`${{ steps.job.outputs.slug }}\` |
           | **Quality** | \`${{ github.event.inputs.quality || '480p' }}\` |
           | **Voice** | \`${{ github.event.inputs.voice || 'en-US-BrianMultilingualNeural' }}\` (edge-tts) |
+          | **Planner** | \`${{ github.event.inputs.planner || 'gemini' }}\` |
           | **Engine** | Remotion + \`@remotion/three\` — \`--gl=swangle\` CPU WebGL |
 
           ## 📦 Artifacts

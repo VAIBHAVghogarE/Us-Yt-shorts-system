@@ -36,7 +36,8 @@ const pickActiveScene = (scenes: Scene[], frame: number): Scene | null => {
  *   1. one shared <ThreeCanvas> rendering the active 3D scene
  *   2. vignette + grain-ish gradient for cinematic depth
  *   3. HUD (title, handle, progress)
- *   4. big scene callout (keyword / stat / comparison labels)
+ *   4. scene chrome — comparison labels and a compact stat pill only;
+ *      the centre of the frame is left completely clear for the 3D subject
  *   5. Hormozi-style kinetic captions
  *   6. transition flashes between scenes
  */
@@ -98,7 +99,7 @@ export const ExplainerVideo: React.FC<VideoProps> = (props) => {
         showCta={props.cta}
       />
 
-      {/* ── big scene callout ──────────────────────────────────── */}
+      {/* ── scene chrome (no centre keyword — the 3D stays clear) ─── */}
       {active ? (
         <SceneCallout
           scene={active}

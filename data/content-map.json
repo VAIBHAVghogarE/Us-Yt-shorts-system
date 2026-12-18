@@ -47,7 +47,7 @@
   },
   {
     "topic": "human strength versus machine power",
-    "status": "proven",
+    "status": "today",
     "proof": "Tennis Ball Cannon vs Human Strength (10.8x)",
     "added": "2026-12-04"
   },
@@ -812,5 +812,47 @@
     "status": "proven",
     "proof": "iPhone Duo is here (3.1x)",
     "added": "2026-12-18"
+  },
+  {
+    "topic": "satellite tracking missing plane",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (12x)",
+    "added": "2026-12-18-2"
+  },
+  {
+    "topic": "complex Rube Goldberg machine",
+    "status": "proven",
+    "proof": "My Genius Invention #markrober #invention (5.6x)",
+    "added": "2026-12-18-2"
+  },
+  {
+    "topic": "semiconductor lithography light printing",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-18-2"
+  },
+  {
+    "topic": "hidden toy physics mechanics",
+    "status": "proven",
+    "proof": "The Insane Science Hidden in These Toys (4.8x)",
+    "added": "2026-12-18-2"
+  },
+  {
+    "topic": "extreme optical mirror flatness",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-18-2"
+  },
+  {
+    "topic": "nanoscopic CPU transistors zoom",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.2x)",
+    "added": "2026-12-18-2"
+  },
+  {
+    "topic": "smartphone upgrade price comparison",
+    "status": "proven",
+    "proof": "iPhone Duo is here (3.1x)",
+    "added": "2026-12-18-2"
   }
 ]

@@ -114,17 +114,14 @@ jobs:
             echo "Job file $JOB_FILE not found, using test_job.json"
             JOB_FILE="video-engine/test_job.json"
           fi
-          # Strip video-engine/ prefix since render step runs from inside video-engine/
-          JOB_FILE_BASE="${JOB_FILE#video-engine/}"
-          echo "job_file=$JOB_FILE_BASE" >> $GITHUB_OUTPUT
+          echo "job_file=$JOB_FILE" >> $GITHUB_OUTPUT
           echo "quality=${{ github.event.inputs.quality || 'low' }}" >> $GITHUB_OUTPUT
           echo "episode=${{ github.event.inputs.episode || 'e01' }}" >> $GITHUB_OUTPUT
 
       - name: Render video (low quality - fast CI mode)
         if: steps.job.outputs.quality == 'low'
         run: |
-          cd video-engine
-          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 1
+          python3 video-engine/render.py "${{ steps.job.outputs.job_file }}" --workers 1
         env:
           VIDEO_QUALITY: low
           VIDEO_WIDTH: 540
@@ -138,8 +135,7 @@ jobs:
       - name: Render video (high quality - production)
         if: steps.job.outputs.quality == 'high'
         run: |
-          cd video-engine
-          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 2
+          python3 video-engine/render.py "${{ steps.job.outputs.job_file }}" --workers 2
         env:
           VIDEO_QUALITY: high
           VIDEO_WIDTH: 1080

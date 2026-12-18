@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-18",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script"
+  ],
+  "log": [
+    "10:49:46 PM research: Zack D. Films: 29 videos, normal 3,139,164 views",
+    "10:49:46 PM research: Veritasium: 22 videos, normal 1,493,305 views",
+    "10:49:47 PM research: Mark Rober: 25 videos, normal 4,419,338 views",
+    "10:49:47 PM research: Branch Education: 17 videos, normal 199,658 views",
+    "10:49:47 PM research: Fireship: 0 videos, normal 1 views",
+    "10:49:48 PM research: Linus Tech Tips: 10 videos, normal 553,866 views",
+    "10:49:48 PM research: Marques Brownlee: 6 videos, normal 2,907,837 views",
+    "10:49:48 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "10:49:49 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "10:49:49 PM research: 12 outliers:\"I Discovered a Lost Plane\" 12x, \"The Chipotle Bowl Ordering Hack 😏\" 10.5x, \"The Most Dangerous Escalator In Europe\" 5.9x, \"My Genius Invention #markrober #invention\" 5.6x",
+    "10:49:52 PM hooks: +12 hooks in the bank (140 total)",
+    "10:49:53 PM strategy: \"heart rate control challenge\" because It uses a direct personal-capacity physical challenge hook proven by our top-performing format lessons while tapping into relatable human biology and psychology.",
+    "10:49:59 PM script: \"Can you consciously lower your pulse against a ticking timer before a simulated threat strikes?\", 16 lines, 166 words (hook type Challenge)",
+    "10:50:09 PM factcheck: 1 claim(s) flagged: The claim that 'Researchers found that forcing calm actually triggers more adrenaline' is not supported by the provided evidence and contradicts general physiological understanding where stress/panic increases adrenaline.",
+    "10:50:12 PM script: \"Can you consciously lower your pulse against a ticking timer before a simulated threat strikes?\", 16 lines, 179 words (hook type Challenge)",
+    "10:50:33 PM factcheck: 1 claim(s) flagged: This claim is presented as a definitive fact without supporting evidence, and the mechanism is not clearly supported by the provided scientific abstracts.",
+    "10:50:35 PM script: \"Can you consciously lower your pulse against a ticking timer before a simulated threat strikes?\", 16 lines, 181 words (hook type Challenge)",
+    "10:50:47 PM factcheck: 1 minor nitpick(s) only: The claim that forcing calm is generally associated with parasympathetic activation, not increased adrenaline is a simplification and not directly supported by the provided evidence. Stress/intense fo",
+    "10:50:47 PM factcheck FAILED: factcheck returned pass=false without naming a flagged claim"
+  ],
+  "current": null,
+  "failed": "factcheck",
+  "outliers": [
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 53081341,
+      "likes": 374910,
+      "comments": 753,
+      "channel": "Mark Rober",
+      "multiple": 12
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 33064680,
+      "likes": 1045987,
+      "comments": 4748,
+      "channel": "Zack D. Films",
+      "multiple": 10.5
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8778722,
+      "likes": 239760,
+      "comments": 1751,
+      "channel": "Veritasium",
+      "multiple": 5.9
+    },
+    {
+      "id": "P2sZ6mdVERE",
+      "title": "My Genius Invention #markrober #invention",
+      "description": "",
+      "published": "2026-12-11T21:58:02Z",
+      "seconds": 8,
+      "views": 24961807,
+      "likes": 253549,
+      "comments": 2015,
+      "channel": "Mark Rober",
+      "multiple": 5.6
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1114385,
+      "likes": 38645,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 21164387,
+      "likes": 101088,
+      "comments": 322,
+      "channel": "Mark Rober",
+      "multiple": 4.8
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20862342,
+      "likes": 378433,
+      "comments": 1173,
+      "channel": "Mark Rober",
+      "multiple": 4.7
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2430975,
+      "likes": 60868,
+      "comments": 727,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.4
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 790396,
+      "likes": 23988,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5258516,
+      "likes": 141226,
+      "comments": 886,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 645994,
+      "likes": 19987,
+      "comments": 288,
+      "channel": "Branch Education",
+      "multiple": 3.2
+    },
+    {
+      "id": "R6yNUnRXZ64",
+      "title": "iPhone Duo is here",
+      "description": "What to know about iPhone Duo",
+      "published": "2026-09-10T07:02:22Z",
+      "seconds": 70,
+      "views": 8976218,
+      "likes": 223691,
+      "comments": 4813,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "heart rate control challenge",
+    "angle": "Can you consciously lower your pulse against a ticking timer before a simulated threat strikes?",
+    "twist": "Most people think trying harder calms you down, but actively focusing on your heartbeat actually spikes your adrenaline—only vagus nerve stimulation tricks your body into dropping it.",
+    "why": "It uses a direct personal-capacity physical challenge hook proven by our top-performing format lessons while tapping into relatable human biology and psychology.",
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "gemini:gemini-3.5-flash-lite"
+  },
+  "script": {
+    "slug": "heart-rate-challenge",
+    "title": "Can you consciously lower your pulse against a ticking timer before a simulated threat strikes?",
+    "lines": [
+      "We pitted human heart rate control against a ten second countdown timer.",
+      "Can your chest beat the clock when a red alarm flashes in your face?",
+      "You sit completely still as the numbers drop ten, nine, eight.",
+      "Your brain senses the incoming danger and your pulse starts racing.",
+      "A digital graph spikes upward as panic kicks in.",
+      "You squeeze your fists tighter and try to force your body to relax.",
+      "You think working harder will slow down the engine inside.",
+      "Research suggests that intense focus or stress can elevate adrenaline, but forcing calm is generally associated with parasympathetic activation, not increased adrenaline.",
+      "Your nervous system reads the intense focus as a threat.",
+      "But here's the part everybody gets wrong.",
+      "Explore how intense focus or stress can influence heart rate.",
+      "Only triggering the vagus nerve drops your pulse instantly.",
+      "Ice cold water on your face tricks your brain into panic mode shutdown.",
+      "Your heart rate plummets by ten beats per minute in two seconds flat.",
+      "So the next time the timer starts ticking down",
+      "We pitted human heart rate control against"
+    ],
+    "hook": "We pitted human muscle strength against a high speed tennis ball cannon.",
+    "hookType": "Challenge"
+  },
+  "llmProvider": "gemini:gemini-3.5-flash-lite",
+  "factcheck": {
+    "pass": false,
+    "flags": [
+      {
+        "line": "7",
+        "problem": "The claim that forcing calm is generally associated with parasympathetic activation, not increased adrenaline is a simplification and not directly supported by the provided evidence. Stress/intense focus generally involves sympathetic activation (adrenaline release).",
+        "fix": "Research suggests that intense focus or stress can elevate adrenaline, while deliberate relaxation can activate the parasympathetic nervous system.",
+        "severity": "minor"
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Heart"
+    ],
+    "groundingQueries": [
+      "heart rate control challenge",
+      "Can you consciously lower your pulse against a ticking timer before a simulated threat strikes?",
+      "heart rate control challenge Can your chest beat the clock when a red alarm flashes in your face?",
+      "heart rate control challenge Your brain senses the incoming danger and your pulse starts racing.",
+      "heart rate control challenge Ice cold water on your face tricks your brain into panic mode shutdown."
+    ],
+    "groundingSources": [
+      "https://pubmed.ncbi.nlm.nih.gov/36222185/",
+      "http://www.ncbi.nlm.nih.gov/pubmed/8775156",
+      "https://en.wikipedia.org/wiki/Heart",
+      "https://en.wikipedia.org/wiki/Atrial_fibrillation"
+    ],
+    "llmProvider": "nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
+    "evidenceProviders": [
+      "searxng"
+    ],
+    "fallbackReason": "Gemini HTTP 404 (gemini-2.5-flash): This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+  }
+}

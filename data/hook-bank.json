@@ -1144,5 +1144,113 @@
     "views": 13161038,
     "multiple": 3.3,
     "added": "2026-12-17"
+  },
+  {
+    "hook": "How do you find a missing aircraft anywhere on Earth using only open maps?",
+    "type": "Question",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "satellite imagery plane search",
+    "views": 53081341,
+    "multiple": 12,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "Everyone orders takeout incorrectly, but this simple trick doubles your portion instantly.",
+    "type": "Story",
+    "sourceTitle": "The Chipotle Bowl Ordering Hack 😏",
+    "topic": "food portion ordering trick",
+    "views": 33064680,
+    "multiple": 10.5,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "This looks like an ordinary moving staircase, but it is actually a terrifying mechanical death trap.",
+    "type": "Shock-number",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "escalator mechanical failure safety",
+    "views": 8778722,
+    "multiple": 5.9,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "I built a ridiculous machine that solves an everyday problem in the most complicated way possible.",
+    "type": "Personal-claim",
+    "sourceTitle": "My Genius Invention #markrober #invention",
+    "topic": "complex engineering funny invention",
+    "views": 24961807,
+    "multiple": 5.6,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "This tiny microchip is manufactured entirely by printing pure light onto a solid disk of silicon.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "gpu chip manufacturing light",
+    "views": 1114385,
+    "multiple": 5.6,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "This ordinary children's toy hides a surprisingly brilliant physics trick inside.",
+    "type": "List",
+    "sourceTitle": "The Insane Science Hidden in These Toys",
+    "topic": "toy hidden physics science",
+    "views": 21164387,
+    "multiple": 4.8,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "I engineered a massive skyscraper designed to sway safely during violent hurricane winds.",
+    "type": "Personal-claim",
+    "sourceTitle": "How To Keep a Skyscraper From Falling Over",
+    "topic": "skyscraper structural engineering wind",
+    "views": 20862342,
+    "multiple": 4.7,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "Cables have changed completely over the years, so what is the actual difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "display ports cable differences",
+    "views": 2430975,
+    "multiple": 4.4,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "This mirror is so impossibly flat that if it were the size of Earth, our highest mountains would barely register.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "euv lithography flat mirror",
+    "views": 790396,
+    "multiple": 4,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "We used ordinary soap bubbles to unlock the hidden atomic secrets inside solid, rigid metals.",
+    "type": "Story",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "crystal lattice atomic structure",
+    "views": 5258516,
+    "multiple": 3.5,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "When you zoom deep into an everyday microchip, you enter a secret nanoscopic metropolis made of billions of switches.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "cpu microchip transistor zoom",
+    "views": 645994,
+    "multiple": 3.2,
+    "added": "2026-12-18"
+  },
+  {
+    "hook": "Everyone is lining up to buy the newest flagship phone upgrade, but does the massive price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "iPhone Duo is here",
+    "topic": "iphone smartphone upgrade comparison",
+    "views": 8976218,
+    "multiple": 3.1,
+    "added": "2026-12-18"
   }
 ]

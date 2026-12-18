@@ -122,7 +122,7 @@ jobs:
         if: steps.job.outputs.quality == 'low'
         run: |
           cd video-engine
-          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 1
+          python3 render_v2.py "${{ steps.job.outputs.job_file }}" --workers 1
         env:
           VIDEO_QUALITY: low
           VIDEO_WIDTH: 540
@@ -132,12 +132,14 @@ jobs:
           VIDEO_CRF: 28
           ICONIFY_OFFLINE: "1"
           ICONIFY_TIMEOUT: "6"
+          TTS_VOICE: "en-US-BrianMultilingualNeural"
+          TTS_RATE: "+4%"
 
       - name: Render video (high quality - production)
         if: steps.job.outputs.quality == 'high'
         run: |
           cd video-engine
-          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 2
+          python3 render_v2.py "${{ steps.job.outputs.job_file }}" --workers 2
         env:
           VIDEO_QUALITY: high
           VIDEO_WIDTH: 1080
@@ -148,6 +150,8 @@ jobs:
           VIDEO_FORCE_SS: "1"
           ICONIFY_OFFLINE: "0"
           ICONIFY_TIMEOUT: "15"
+          TTS_VOICE: "en-US-BrianMultilingualNeural"
+          TTS_RATE: "+4%"
 
       - name: Upload video artifact
         uses: actions/upload-artifact@v4

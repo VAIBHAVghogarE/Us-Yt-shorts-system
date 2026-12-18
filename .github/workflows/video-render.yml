@@ -114,7 +114,9 @@ jobs:
             echo "Job file $JOB_FILE not found, using test_job.json"
             JOB_FILE="video-engine/test_job.json"
           fi
-          echo "job_file=$JOB_FILE" >> $GITHUB_OUTPUT
+          # Strip video-engine/ prefix since render step runs from inside video-engine/
+          JOB_FILE_BASE="${JOB_FILE#video-engine/}"
+          echo "job_file=$JOB_FILE_BASE" >> $GITHUB_OUTPUT
           echo "quality=${{ github.event.inputs.quality || 'low' }}" >> $GITHUB_OUTPUT
           echo "episode=${{ github.event.inputs.episode || 'e01' }}" >> $GITHUB_OUTPUT
 

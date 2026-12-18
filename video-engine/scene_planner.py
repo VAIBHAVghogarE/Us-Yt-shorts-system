@@ -33,7 +33,10 @@ from pathlib import Path
 
 # ─────────────────────────── CONFIG ───────────────────────────
 GEMINI_MODEL = os.getenv("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
-GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_SCENE_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_SCENE_FALLBACK_MODEL", "gemini-2.5-flash")
+NIM_API_BASE = os.getenv("NVIDIA_NIM_BASE_URL", "https://integrate.api.nvidia.com/v1")
+NIM_MODEL = os.getenv("NVIDIA_NIM_SCENE_MODEL", os.getenv("NVIDIA_NIM_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
+NIM_API_KEY = os.getenv("NVIDIA_NIM_API_KEY") or os.getenv("NVIDIA_API_KEY") or ""
 GEMINI_API_BASE = os.getenv(
     "GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/models"
 )
@@ -438,18 +441,6 @@ def repair_word_spacing(words: list, script_text: str = "") -> list:
     return out
 
 
-def clean_lines(lines) -> list:
-    if isinstance(lines, str):
-        lines = [lines]
-    out = []
-    for x in lines or []:
-        s = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", str(x)).strip()
-        s = re.sub(r"\s+", " ", s)
-        if s:
-            out.append(s)
-    return out
-
-
 def tokens(text: str) -> list:
     return re.findall(r"[A-Za-z0-9$%°.,'’]+", text)
 
@@ -635,24 +626,37 @@ def fallback_plan(lines: list, theme_name: str) -> list:
 
 # ─────────────────────────── GEMINI PLANNER ───────────────────────────
 RESPONSE_SCHEMA = {
-    "type": "ARRAY",
+    "type": "array",
     "items": {
-        "type": "OBJECT",
+        "type": "object",
         "properties": {
-            "line_index": {"type": "INTEGER"},
-            "template": {"type": "STRING", "enum": list(TEMPLATES)},
-            "object_type": {"type": "STRING", "enum": list(OBJECT_TYPES)},
-            "camera": {"type": "STRING", "enum": list(CAMERA_ANGLES)},
-            "color_theme": {"type": "STRING", "enum": list(COLOR_THEMES)},
-            "mood": {"type": "STRING", "enum": list(MOODS)},
-            "keyword": {"type": "STRING"},
-            "number": {"type": "STRING"},
-            "pair": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "line_index": {"type": "integer"},
+            "template": {"type": "string", "enum": list(TEMPLATES)},
+            "object_type": {"type": "string", "enum": list(OBJECT_TYPES)},
+            "camera": {"type": "string", "enum": list(CAMERA_ANGLES)},
+            "color_theme": {"type": "string", "enum": list(COLOR_THEMES)},
+            "mood": {"type": "string", "enum": list(MOODS)},
+            "keyword": {"type": "string"},
+            "number": {"type": "string"},
+            "pair": {"type": "array", "items": {"type": "string"}, "minItems": 0, "maxItems": 2},
         },
         "required": [
             "line_index", "template", "object_type", "camera",
             "color_theme", "mood", "keyword",
         ],
+    },
+}
+
+# OpenAI-compatible strict JSON schemas require every property to be listed in
+# `required` and reject unknown properties. Keep that stricter variant for NIM
+# so its structured-output mode cannot emit a partial scene contract.
+NIM_RESPONSE_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": RESPONSE_SCHEMA["items"]["properties"],
+        "required": list(RESPONSE_SCHEMA["items"]["properties"].keys()),
+        "additionalProperties": False,
     },
 }
 
@@ -732,7 +736,59 @@ def _extract_json(raw: str):
             return json.loads(text[start:end + 1])
         except Exception:
             pass
-    raise ValueError("Gemini returned non-JSON payload")
+    raise ValueError("model returned non-JSON payload")
+
+
+# ─────────────────────────────── SPOKEN / SHOWN ───────────────────────────────
+# The script contract allows [spoken|SHOWN] markup: the first half is what
+# the narrator says, the second half is what should appear on screen.
+# Deleting the whole bracket (the old behaviour) silently dropped the word
+# from the narration, so the markup is now parsed into two channels.
+MARKUP_RE = re.compile(r"\[([^\]|]+)\|([^\]]+)\]")
+
+
+def parse_markup(line: str) -> tuple:
+    """Return (spoken, shown) for one narration line."""
+    raw = str(line or "")
+    shown_parts = []
+
+    def _grab(m):
+        spoken = m.group(1).strip()
+        shown = m.group(2).strip()
+        shown_parts.append(shown)
+        return spoken
+
+    spoken = MARKUP_RE.sub(_grab, raw)
+    # Any leftover bracketed stage direction is not spoken.
+    spoken = re.sub(r"\[[^\]]*\]", " ", spoken)
+    spoken = re.sub(r"\s+", " ", spoken).strip()
+    shown = " ".join(shown_parts).strip()
+    return spoken, shown
+
+
+def clean_lines(lines) -> list:
+    """Narration text with [spoken|SHOWN] markup resolved to the spoken side."""
+    if isinstance(lines, str):
+        lines = [lines]
+    out = []
+    for x in lines or []:
+        spoken, _shown = parse_markup(x)
+        s = re.sub(r"\([^)]*\)", " ", spoken).strip()
+        s = re.sub(r"\s+", " ", s)
+        if s:
+            out.append(s)
+    return out
+
+
+def shown_texts(lines) -> list:
+    """The on-screen variant of every line (falls back to the spoken text)."""
+    if isinstance(lines, str):
+        lines = [lines]
+    out = []
+    for x in lines or []:
+        spoken, shown = parse_markup(x)
+        out.append(shown or spoken)
+    return out
 
 
 def _gemini_call(prompt: str, api_key: str, model: str) -> str:
@@ -759,8 +815,12 @@ def _gemini_call(prompt: str, api_key: str, model: str) -> str:
     return out
 
 
-def gemini_plan(lines: list, theme_name: str, api_key: str, title: str = "") -> list:
-    """Ask Gemini 3.5 Flash Lite to stage every line. Raises on failure."""
+def gemini_plan(lines: list, theme_name: str, api_key: str, title: str = "", with_model: bool = False):
+    """Ask Gemini to stage every line. Raises on failure.
+
+    ``with_model`` returns ``(plan, model)`` so callers can report the model
+    that actually succeeded after primary-model quota rotation.
+    """
     prompt = PROMPT_TEMPLATE.format(
         n=len(lines),
         last=len(lines) - 1,
@@ -782,10 +842,12 @@ def gemini_plan(lines: list, theme_name: str, api_key: str, title: str = "") -> 
                     data = data.get("scenes") or data.get("plan") or [data]
                 if not isinstance(data, list):
                     raise ValueError("Gemini plan is not a list")
-                return data
+                return (data, model) if with_model else data
             except urllib.error.HTTPError as ex:
                 last_err = ex
-                if ex.code in (429, 500, 502, 503, 504) and attempt < 2:
+                if ex.code == 429:
+                    break  # quota is model-specific: rotate immediately
+                if ex.code in (500, 502, 503, 504) and attempt < 2:
                     time.sleep(1.5 * (attempt + 1))
                     continue
                 break
@@ -796,6 +858,94 @@ def gemini_plan(lines: list, theme_name: str, api_key: str, title: str = "") -> 
                     continue
                 break
     raise RuntimeError(f"Gemini scene planning failed: {last_err}")
+
+
+def _nim_call(prompt: str, api_key: str, model: str, response_mode: str = "schema") -> str:
+    """Call NVIDIA NIM's OpenAI-compatible chat endpoint.
+
+    Hosted deployments differ in the structured-output features they accept.
+    Degrade deterministically from ``json_schema`` to ``json_object`` to a
+    prompt-only JSON request instead of failing the whole render.
+    """
+    schema_rule = "\n\nUse exactly this JSON schema for every array item:\n" + json.dumps(
+        NIM_RESPONSE_SCHEMA["items"], separators=(",", ":"))
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt + schema_rule +
+                "\n\nReturn ONLY a JSON array; no markdown or commentary."},
+        ],
+        "temperature": 0.4,
+        "max_tokens": 8192,
+        "stream": False,
+    }
+    if response_mode == "schema":
+        body["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "scene_plan",
+                "strict": True,
+                "schema": NIM_RESPONSE_SCHEMA,
+            },
+        }
+    elif response_mode == "json-object":
+        body["response_format"] = {"type": "json_object"}
+
+    url = NIM_API_BASE.rstrip("/") + "/chat/completions"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as ex:
+        if response_mode != "prompt-only" and ex.code in (400, 404, 415, 422):
+            next_mode = "json-object" if response_mode == "schema" else "prompt-only"
+            return _nim_call(prompt, api_key, model, response_mode=next_mode)
+        detail = ex.read().decode(errors="replace")[:500]
+        raise RuntimeError(f"NVIDIA NIM HTTP {ex.code}: {detail}") from ex
+    content = (payload.get("choices") or [{}])[0].get("message", {}).get("content", "")
+    if isinstance(content, list):
+        content = "".join(str(p.get("text", "")) for p in content if isinstance(p, dict))
+    out = str(content or "").strip()
+    if not out:
+        raise ValueError("NVIDIA NIM returned an empty payload")
+    return out
+
+
+def nvidia_plan(lines: list, theme_name: str, api_key: str, title: str = "") -> list:
+    """Stage scenes with NVIDIA NIM when Gemini is unavailable/quota-limited."""
+    prompt = PROMPT_TEMPLATE.format(
+        n=len(lines), last=len(lines) - 1,
+        title=title or "Untitled", theme=theme_name,
+        lines="\n".join(f"{i}. {t}" for i, t in enumerate(lines)),
+    )
+    last_err = None
+    for attempt in range(3):
+        try:
+            data = _extract_json(_nim_call(prompt, api_key, NIM_MODEL))
+            if isinstance(data, dict):
+                data = data.get("scenes") or data.get("plan") or [data]
+            if not isinstance(data, list):
+                raise ValueError("NVIDIA NIM plan is not a list")
+            return data
+        except urllib.error.HTTPError as ex:
+            last_err = ex
+            if ex.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            break
+        except Exception as ex:
+            last_err = ex
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            break
+    raise RuntimeError(f"NVIDIA NIM scene planning failed: {last_err}")
 
 
 # ─────────────────────────── PLAN MERGE / VALIDATION ───────────────────────────
@@ -1115,12 +1265,25 @@ def build_props(spec: dict) -> dict:
     planner_used = "fallback"
     if PLANNER_MODE != "fallback" and api_key and len(expanded) <= MAX_LINES_PER_LLM_CALL:
         try:
-            raw = gemini_plan(expanded, theme_name, api_key, title)
+            raw, used_model = gemini_plan(expanded, theme_name, api_key, title, with_model=True)
             plan = merge_plan(expanded, raw, theme_name)
-            planner_used = f"gemini:{GEMINI_MODEL}"
+            planner_used = f"gemini:{used_model}"
         except Exception as ex:
-            print(f"[PLANNER] Gemini failed ({ex}); using keyword fallback", file=sys.stderr)
+            print(f"[PLANNER] Gemini failed ({ex}); trying NVIDIA NIM backup", file=sys.stderr)
             plan = None
+
+    # NVIDIA NIM backup: same OpenAI-compatible model family, used when the
+    # Gemini quota for scene planning is exhausted.
+    if plan is None and PLANNER_MODE != "fallback" and NIM_API_KEY and len(expanded) <= MAX_LINES_PER_LLM_CALL:
+        try:
+            raw = nvidia_plan(expanded, theme_name, NIM_API_KEY, title)
+            plan = merge_plan(expanded, raw, theme_name)
+            planner_used = f"nvidia-nim:{NIM_MODEL}"
+            print(f"[PLANNER] staged {len(plan)} scenes with NVIDIA NIM", file=sys.stderr)
+        except Exception as ex:
+            print(f"[PLANNER] NVIDIA NIM failed ({ex}); using keyword fallback", file=sys.stderr)
+            plan = None
+
     if plan is None:
         plan = merge_plan(expanded, [], theme_name)
         planner_used = "fallback:keywords"

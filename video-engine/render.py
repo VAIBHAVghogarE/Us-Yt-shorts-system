@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -110,11 +111,21 @@ def slugify(s) -> str:
 
 
 def clean_lines(lines) -> list:
+    """Narration text with [spoken|SHOWN] markup resolved to the spoken side.
+
+    The script contract allows [spoken|SHOWN]: the first half is what the
+    narrator says, the second half is what should appear on screen. The old
+    behaviour deleted the whole bracket, which silently dropped the word from
+    the narration, so the spoken side is kept instead.
+    """
     if isinstance(lines, str):
         lines = [lines]
     out = []
     for x in lines or []:
-        s = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", str(x)).strip()
+        raw = str(x)
+        spoken = re.sub(r"\[([^\]|]+)\|[^\]]+\]", r"\1", raw)
+        spoken = re.sub(r"\[[^\]]*\]", " ", spoken)
+        s = re.sub(r"\([^)]*\)", " ", spoken).strip()
         s = re.sub(r"\s+", " ", s)
         if s:
             out.append(s)
@@ -636,7 +647,9 @@ def run(job: dict, args) -> None:
         theme = "box-world neon" if "neon" in theme else (
             "box-world chapters" if "chapter" in theme else "box-world")
 
-    seed = abs(hash(f"{ep}-{slug}-{title}")) % 100000
+    # Stable seed: Python's hash() is randomised per process, so the same job
+    # used to produce a different visual seed on every render.
+    seed = int(hashlib.sha256(f"{ep}-{slug}-{title}".encode("utf-8")).hexdigest()[:8], 16) % 100000
 
     log(f"{width}x{height}@{fps} | theme={theme} | lines={len(lines)} | gl={GL_BACKEND}")
 

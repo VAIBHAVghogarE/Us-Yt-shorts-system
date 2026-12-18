@@ -1,3 +1,8 @@
+# Local secrets (never commit)
+.env
+.env.*
+!.env.example
+
 # Python
 __pycache__/
 *.py[cod]
@@ -7,6 +12,14 @@ __pycache__/
 env/
 venv/
 .venv/
+
+# Local credentials and transient research/browser artifacts
+data/youtube-token.json
+data/mcp-browser.json
+data/research-shots/
+
+# Generated pipeline outputs
+out/
 
 # Video engine caches & outputs
 video-engine/.cache/

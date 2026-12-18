@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Bitsnlogic content agent. Usage:
-//   node agent.mjs run              daily pipeline (6 AM task): research -> ... -> asks you to approve
+//   node agent.mjs run              daily pipeline (6 AM task): research -> ... -> auto-approved publish
 //   node agent.mjs produce          research -> fact-checked script -> rendered video + cover (no publish)
-//   node agent.mjs tick             every 30 min: approval -> publish, replies, analytics
+//   node agent.mjs tick             every 30 min: publish pending runs, replies, analytics
 //   node agent.mjs step <name>      run one agent on today's run (research hooks strategy script factcheck style video framecheck cover approval publish)
 //   node agent.mjs plan             only research -> fact-checked script, no video (cheap test)
 //   node agent.mjs approve <eNN>    approve without Telegram
 //   node agent.mjs replies | analytics | seed | status | login | telegram-id | schedule
 import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { isAbsolute, join, resolve } from "node:path";
 import * as A from "./agents.mjs";
 import { runState, cfg, ROOT, contentMap, hookBank, lessons, posted, allRuns, currentRunId, newRunId } from "./lib/store.mjs";
 import { work, costSoFar } from "./lib/llm.mjs";
@@ -19,9 +20,34 @@ const PIPE = [ "research", "hooks", "strategy", "script", "factcheck", "style", 
 const PLAN = PIPE.slice(0, 6);
 const PRODUCE = PIPE.slice(0, 9); // through cover; deliberately stops before approval/publish
 
+function renderArtifactsReady(s) {
+  if (!s.episode || !s.script?.slug) return false;
+  const video = s.videoFile || `out/${s.episode}-${s.script.slug}.mp4`;
+  const cover = s.coverFile || `out/${s.episode}-cover.jpg`;
+  const metadata = `out/${s.episode}-render.json`;
+  return [video, cover, metadata].every((path) =>
+    existsSync(isAbsolute(path) ? path : join(ROOT, path)));
+}
+
+function resetMissingRenderState(s) {
+  if (!s.done.includes("video") || renderArtifactsReady(s)) return false;
+  for (const step of ["video", "framecheck", "cover"]) {
+    const index = s.done.indexOf(step);
+    if (index >= 0) s.done.splice(index, 1);
+  }
+  delete s.videoFile;
+  delete s.coverFile;
+  delete s.srtFile;
+  delete s.render;
+  s.note("resume: rendered media is missing; clearing video/framecheck/cover and re-rendering");
+  s.save();
+  return true;
+}
+
 async function pipeline(steps, id = currentRunId()) {
   const s = runState(id);
   if (!contentMap.get().length) A.seed();
+  resetMissingRenderState(s);
   console.log(`Run ${s.date}${s.done.length ? " (resuming after " + s.done.at(-1) + ")" : ""}`);
   for (const step of steps) {
     if (s.done.includes(step)) continue;
@@ -59,11 +85,38 @@ Apply it in src/ep/${s.episode}.tsx (and in src/scripts.json only if they asked 
   await A.approval(s);
 }
 
-const [ cmd, arg ] = process.argv.slice(2);
+function parseCli(argv) {
+  const positional = [];
+  let runId = null;
+  for (let i = 0; i < argv.length; i++) {
+    const value = argv[i];
+    if (value === "--run-id") {
+      if (!argv[i + 1]) throw new Error("--run-id requires a value");
+      runId = argv[++i];
+    } else if (value.startsWith("--run-id=")) {
+      runId = value.slice("--run-id=".length);
+    } else {
+      positional.push(value);
+    }
+  }
+  return { cmd: positional.shift() || null, arg: positional.shift() || null, runId };
+}
+
+const cli = parseCli(process.argv.slice(2));
+const cmd = cli.cmd;
+const arg = cli.arg;
+const explicitRunId = cli.runId || process.env.PIPELINE_RUN_ID || null;
+const pipelineRunId = (positional) => {
+  if (explicitRunId) return explicitRunId;
+  if (positional && positional !== "--new") return positional;
+  return positional === "--new" ? newRunId() : currentRunId();
+};
+
 switch (cmd) {
-  case "run": await pipeline(PIPE, arg === "--new" ? newRunId() : currentRunId()); break;
-  case "produce": await pipeline(PRODUCE, arg === "--new" ? newRunId() : currentRunId()); break;
-  case "plan": { const s = await pipeline(PLAN, arg === "--new" ? newRunId() : currentRunId()); if (s.script) console.log("\n" + s.script.title + "\n" + s.script.lines.map((l, i) => `${i}: ${l}`).join("\n")); break; }
+  case "run": await pipeline(PIPE, pipelineRunId(arg)); break;
+  case "produce": await pipeline(PRODUCE, pipelineRunId(arg)); break;
+  case "plan": { const s = await pipeline(PLAN, pipelineRunId(arg)); if (s.script) console.log("\n" + s.script.title + "\n" + s.script.lines.map((l, i) => `${i}: ${l}`).join("\n")); break; }
+  case "run-id": console.log(explicitRunId || pipelineRunId(arg)); break;
   case "tick": {
     // Any run from the last 3 days that is waiting for approval or publish.
     for (const f of allRuns().slice(-6)) {
@@ -79,7 +132,7 @@ switch (cmd) {
     break;
   }
   case "step": {
-    const s = runState(currentRunId()); s.current = arg; s.failed = null; s.save();
+    const s = runState(explicitRunId || currentRunId()); s.current = arg; s.failed = null; s.save();
     try { await A[ arg ](s); s.current = null; s.mark(arg); }
     catch (e) { s.current = null; s.failed = arg; s.note(`${arg} FAILED: ${e.message}`); process.exitCode = 1; }
     break;

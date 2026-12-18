@@ -250,61 +250,94 @@ jobs:
           pip install -r video-engine/requirements.txt
           python3 -c "import edge_tts; print('edge-tts', edge_tts.__version__)"
 
-      - name: 🤖 Check the Gemini connection
+      - name: 🤖 Check the scene-planner provider
         env:
-          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
+          PLANNER: ${{ github.event_name == 'pull_request' && 'fallback' || (github.event.inputs.planner || 'gemini') }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_SCENE_MODEL: ${{ vars.GEMINI_SCENE_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_SCENE_FALLBACK_MODEL: ${{ vars.GEMINI_SCENE_FALLBACK_MODEL || 'gemini-2.5-flash' }}
+          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+          NVIDIA_NIM_MODEL: ${{ vars.NVIDIA_NIM_MODEL || 'nvidia/nemotron-3.5-bolt-e4b' }}
         run: |
           if [ "$PLANNER" != "gemini" ]; then
-            echo "ℹ️ Planner set to 'fallback' — Gemini will not be called."
+            echo "ℹ️ Planner set to 'fallback' — no LLM planner will be called."
             exit 0
           fi
 
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "❌ The planner is set to 'gemini' but the GEMINI_API_KEY secret is empty."
-            echo "   Add it under Settings → Secrets and variables → Actions → Secrets."
+          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_NIM_API_KEY:-}" ]; then
+            echo "::error::No scene-planner credential is available (GEMINI_API_KEY and NVIDIA_NIM_API_KEY are both empty)."
             exit 1
           fi
 
           python3 - << 'PY'
           import json, os, sys, urllib.error, urllib.request
 
-          key = os.environ["GEMINI_API_KEY"]
-          model = os.environ.get("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
-          url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-          body = {
-              "contents": [{"role": "user", "parts": [{"text":
-                  "Reply with the single word: connected"}]}],
-              "generationConfig": {"temperature": 0.1, "maxOutputTokens": 32},
-          }
-          req = urllib.request.Request(
-              url, data=json.dumps(body).encode(),
-              headers={"Content-Type": "application/json"}, method="POST")
+          gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          nim_key = os.environ.get("NVIDIA_NIM_API_KEY", "").strip()
+          gemini_model = os.environ.get("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
+          gemini_fallback = os.environ.get("GEMINI_SCENE_FALLBACK_MODEL", "gemini-2.5-flash")
+          nim_model = os.environ.get("NVIDIA_NIM_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+          gemini_models = list(dict.fromkeys(m for m in (gemini_model, gemini_fallback) if m))
 
-          print(f"🤖 model: {model}")
-          try:
+          def check_gemini(model):
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gemini_key}"
+              body = {
+                  "contents": [{"role": "user", "parts": [{"text":
+                      "Reply with the single word: connected"}]}],
+                  "generationConfig": {"temperature": 0.1, "maxOutputTokens": 32},
+              }
+              req = urllib.request.Request(
+                  url, data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json"}, method="POST")
               with urllib.request.urlopen(req, timeout=60) as resp:
                   payload = json.loads(resp.read().decode())
-          except urllib.error.HTTPError as ex:
-              detail = ex.read().decode(errors="replace")[:500]
-              print(f"❌ Gemini rejected the request (HTTP {ex.code})\n{detail}")
-              sys.exit(1)
-          except Exception as ex:
-              print(f"❌ Could not reach Gemini: {ex}")
-              sys.exit(1)
+              parts = (payload.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+              return "".join(p.get("text", "") for p in parts).strip()
 
-          parts = (payload.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
-          text = "".join(p.get("text", "") for p in parts).strip()
-          if not text:
-              print("❌ Gemini returned an empty response")
-              sys.exit(1)
+          def check_nim():
+              url = "https://integrate.api.nvidia.com/v1/chat/completions"
+              body = {
+                  "model": nim_model,
+                  "messages": [{"role": "user", "content": "Reply with the single word: connected"}],
+                  "temperature": 0.1,
+                  "max_tokens": 32,
+                  "stream": False,
+              }
+              req = urllib.request.Request(
+                  url, data=json.dumps(body).encode(),
+                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {nim_key}"},
+                  method="POST")
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  payload = json.loads(resp.read().decode())
+              content = (payload.get("choices") or [{}])[0].get("message", {}).get("content", "")
+              if isinstance(content, list):
+                  content = "".join(str(p.get("text", "")) for p in content if isinstance(p, dict))
+              return str(content or "").strip()
 
-          usage = payload.get("usageMetadata") or {}
-          print(f"✅ Gemini connected — replied: {text!r}")
-          if usage:
-              print(f"   tokens: {usage.get('promptTokenCount', '?')} in / "
-                    f"{usage.get('candidatesTokenCount', '?')} out")
+          if gemini_key:
+              for model in gemini_models:
+                  print(f"🤖 Gemini model: {model}")
+                  try:
+                      text = check_gemini(model)
+                      if not text:
+                          raise RuntimeError("Gemini returned an empty response")
+                      print(f"✅ Gemini connected — replied: {text!r}")
+                      sys.exit(0)
+                  except Exception as ex:
+                      print(f"⚠️ Gemini model {model} is unavailable: {ex}")
+              if not nim_key:
+                  sys.exit(1)
+
+          if nim_key:
+              print(f"🤖 NVIDIA NIM model: {nim_model}")
+              try:
+                  text = check_nim()
+                  if not text:
+                      raise RuntimeError("NVIDIA NIM returned an empty response")
+                  print(f"✅ NVIDIA NIM connected — replied: {text!r}")
+              except Exception as ex:
+                  print(f"❌ NVIDIA NIM is unavailable: {ex}")
+                  sys.exit(1)
           PY
 
       - name: 📦 Install Node dependencies (Remotion + Three.js)
@@ -396,7 +429,10 @@ jobs:
           TTS_RATE: "+4%"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_SCENE_MODEL: ${{ vars.GEMINI_SCENE_MODEL || 'gemini-3.5-flash-lite' }}
-          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
+          GEMINI_SCENE_FALLBACK_MODEL: ${{ vars.GEMINI_SCENE_FALLBACK_MODEL || 'gemini-2.5-flash' }}
+          NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+          NVIDIA_NIM_MODEL: ${{ vars.NVIDIA_NIM_MODEL || 'nvidia/nemotron-3.5-bolt-e4b' }}
+          PLANNER: ${{ github.event_name == 'pull_request' && 'fallback' || (github.event.inputs.planner || 'gemini') }}
         run: |
           if [ "$PLANNER" = "fallback" ]; then
             export GEMINI_API_KEY=""
@@ -410,7 +446,7 @@ jobs:
         env:
           EP: ${{ steps.job.outputs.ep }}
           SLUG: ${{ steps.job.outputs.slug }}
-          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
+          PLANNER: ${{ github.event_name == 'pull_request' && 'fallback' || (github.event.inputs.planner || 'gemini') }}
         run: |
           VIDEO="video-engine/out/${EP}-${SLUG}.mp4"
           COVER="video-engine/out/${EP}-cover.jpg"
@@ -462,11 +498,11 @@ jobs:
 
           wanted = os.environ.get("PLANNER", "gemini")
           if wanted == "gemini":
-              if not planner.startswith("gemini:"):
+              if not (planner.startswith("gemini:") or planner.startswith("nvidia-nim:")):
                   raise SystemExit(
-                      f"❌ planner is {planner!r} but 'gemini' was requested — "
-                      "the Gemini call did not run")
-              print(f"✅ Planner is Gemini ({planner})")
+                      f"❌ planner is {planner!r} but an LLM planner was requested — "
+                      "neither Gemini nor NVIDIA NIM produced the scene plan")
+              print(f"✅ LLM planner succeeded ({planner})")
           else:
               print(f"ℹ️ Planner is {planner} (fallback requested)")
           PY
@@ -513,7 +549,7 @@ jobs:
           SLUG: ${{ steps.job.outputs.slug }}
           QUALITY: ${{ github.event.inputs.quality || '480p' }}
           VOICE: ${{ github.event.inputs.voice || 'en-US-BrianMultilingualNeural' }}
-          PLANNER: ${{ github.event.inputs.planner || 'gemini' }}
+          PLANNER: ${{ github.event_name == 'pull_request' && 'fallback' || (github.event.inputs.planner || 'gemini') }}
         run: |
           cat << EOF >> $GITHUB_STEP_SUMMARY
           # 🎬 3D Explainer Render — Complete

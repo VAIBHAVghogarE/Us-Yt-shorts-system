@@ -1,7 +1,7 @@
 name: 🔁 Daily Content Pipeline (research → script → fact-check → video → publish)
 
-# Daily run at 06:00 IST (00:30 UTC). Also runnable manually with the
-# "Start a new run" toggle; without it the pipeline resumes today's run.
+# Daily run at 06:00 IST (00:30 UTC). Also runnable manually; without
+# "Start a new run" the pipeline resumes today's existing run.
 on:
   schedule:
     - cron: "30 0 * * *"
@@ -13,20 +13,24 @@ on:
         required: false
         default: false
 
+permissions:
+  contents: write
+
+# Serialize scheduled and manual runs. A queued run may publish later, but it
+# cannot race another run while both are updating the same durable JSON state.
+concurrency:
+  group: daily-content-pipeline
+  cancel-in-progress: false
+
 env:
-  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-  YT_API_KEY: ${{ secrets.YT_API_KEY }}
-  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-  YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
-  PLANNER: gemini
+  TZ: Asia/Kolkata
+  NVIDIA_NIM_MODEL: ${{ vars.NVIDIA_NIM_MODEL || 'nvidia/nemotron-3.5-bolt-e4b' }}
+  GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-2.5-flash' }}
+  GEMINI_SCENE_MODEL: ${{ vars.GEMINI_SCENE_MODEL || 'gemini-3.5-flash-lite' }}
+  GEMINI_SCENE_FALLBACK_MODEL: ${{ vars.GEMINI_SCENE_FALLBACK_MODEL || 'gemini-2.5-flash' }}
+  # One coherent resolution contract: the engine's 480p preset (480x854@30).
   VIDEO_QUALITY: 480p
-  VIDEO_WIDTH: "720"
-  VIDEO_HEIGHT: "1280"
-  VIDEO_FPS: "30"
-  VIDEO_CRF: "20"
-  KEEP_TMP: "1"
-  REMOTION_GL: "swangle"
+  REMOTION_GL: swangle
 
 jobs:
   # ───────────────────────── research → script → fact-check ─────────────────────────
@@ -34,12 +38,18 @@ jobs:
     name: Research + fact-checked script
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
     outputs:
-      run_id: ${{ steps.state.outputs.run_id }}
-      date: ${{ steps.state.outputs.date }}
+      run_id: ${{ steps.run.outputs.run_id }}
+      date: ${{ steps.run.outputs.date }}
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: 🟢 Setup Node
         uses: actions/setup-node@v4
@@ -48,40 +58,73 @@ jobs:
           cache: "npm"
 
       - name: 📦 Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: 🧭 Resolve the exact run id
+        id: run
+        shell: bash
+        run: |
+          set -euo pipefail
+          NEW=""
+          if [ "${{ inputs.new_run }}" = "true" ]; then NEW="--new"; fi
+          RUN_ID=$(node agent.mjs run-id $NEW | tail -1)
+          if ! printf '%s' "$RUN_ID" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?$'; then
+            echo "::error::could not determine a safe run id"
+            exit 1
+          fi
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "date=$(echo "$RUN_ID" | cut -d- -f1-3)" >> "$GITHUB_OUTPUT"
+          echo "✅ run id: $RUN_ID"
+
+      - name: 🧪 Run pipeline contract tests
+        run: npm test
 
       - name: 🧠 Run research → script → fact-check
+        shell: bash
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RUN_ID: ${{ steps.run.outputs.run_id }}
         run: |
-          if [ "${{ github.event.inputs.new_run }}" = "true" ]; then
-            NEW="--new"
-          else
-            NEW=""
-          fi
-          RUN_DATE=$(TZ="Asia/Kolkata" date +%F)
-          echo "RUN_DATE=$RUN_DATE" >> $GITHUB_ENV
-          node agent.mjs plan $NEW 2>&1 | tee /tmp/plan.log
-          echo "run_id=$RUN_DATE" >> $GITHUB_OUTPUT
-          echo "date=$RUN_DATE" >> $GITHUB_OUTPUT
+          set -euo pipefail
+          node agent.mjs plan --run-id "$RUN_ID" 2>&1 | tee /tmp/plan.log
 
-      - name: 💾 Persist agent state
-        id: state
-        run: |
-          echo "run_id=${RUN_DATE}" >> $GITHUB_OUTPUT
-          echo "date=${RUN_DATE}" >> $GITHUB_OUTPUT
-
-      - name: 📤 Upload agent state (runs + scripts + maps)
+      - name: 📤 Upload agent state
+        if: ${{ !cancelled() && steps.run.outputs.run_id != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: content-state-${{ env.RUN_DATE }}
+          name: content-state-${{ steps.run.outputs.run_id }}
+          # upload-artifact@v4 stores each artifact relative to the least
+          # common ancestor of these paths. Their common root is data/.
           path: |
-            data/runs/${{ env.RUN_DATE }}.json
+            data/runs/${{ steps.run.outputs.run_id }}.json
             data/scripts.json
             data/content-map.json
             data/hook-bank.json
             data/lessons.json
+            data/posted.json
+            data/reply-drafts.json
+            data/discovered-channels.json
+            data/channel-stats.json
           retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+
+      - name: 💾 Commit research + script checkpoint
+        # Persist even when a later planning step failed, so a new dispatch can
+        # resume from the exact durable state instead of losing the run.
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "ℹ️ no research state changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(state): checkpoint content plan [${GITHUB_RUN_ID}]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"
 
   # ─────────────────────────────── render the video ───────────────────────────────
   render:
@@ -89,16 +132,23 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+      PLANNER: gemini
     outputs:
-      date: ${{ steps.export_date.outputs.date }}
+      run_id: ${{ needs.plan.outputs.run_id }}
+      date: ${{ needs.plan.outputs.date }}
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: 📥 Download agent state
+      - name: 📥 Restore agent state
         uses: actions/download-artifact@v4
         with:
-          name: content-state-${{ needs.plan.outputs.date }}
+          name: content-state-${{ needs.plan.outputs.run_id }}
           path: data
 
       - name: 🐍 Setup Python
@@ -128,22 +178,23 @@ jobs:
           cd video-engine/remotion-app
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
-      - name: 🎬 Render video, cover, captions (resume after fact-check)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TTS_VOICE: ${{ vars.TTS_VOICE || 'en-US-BrianMultilingualNeural' }}
-          TTS_RATE: "+4%"
+      - name: 🧪 Run offline engine regression tests
         run: |
-          node agent.mjs produce 2>&1 | tee /tmp/produce.log
+          python3 video-engine/test_planner.py
+          python3 video-engine/test_v7.py
 
-      - name: 🏷️ Export run date for downstream jobs
-        id: export_date
-        run: echo "date=${{ needs.plan.outputs.date }}" >> $GITHUB_OUTPUT
+      - name: 🎬 Render video, cover, captions (resume after fact-check)
+        shell: bash
+        env:
+          RUN_ID: ${{ needs.plan.outputs.run_id }}
+        run: |
+          set -euo pipefail
+          node agent.mjs produce --run-id "$RUN_ID" 2>&1 | tee /tmp/produce.log
 
       - name: 📤 Upload rendered video + metadata
         uses: actions/upload-artifact@v4
         with:
-          name: video-${{ needs.plan.outputs.date }}
+          name: video-${{ needs.plan.outputs.run_id }}
           path: |
             out/*.mp4
             out/*-cover.jpg
@@ -151,16 +202,45 @@ jobs:
             out/*-render.json
           retention-days: 14
           if-no-files-found: error
+          overwrite: true
 
       - name: 📤 Upload updated agent state
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: content-state-updated-${{ needs.plan.outputs.date }}
+          name: content-state-updated-${{ needs.plan.outputs.run_id }}
           path: |
-            data/runs/${{ needs.plan.outputs.date }}.json
+            data/runs/${{ needs.plan.outputs.run_id }}.json
+            data/runs/*-job.json
             data/scripts.json
+            data/content-map.json
+            data/hook-bank.json
+            data/lessons.json
             data/posted.json
+            data/reply-drafts.json
+            data/discovered-channels.json
+            data/channel-stats.json
           retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+
+      - name: 💾 Commit render checkpoint
+        # The newly generated eNN-job.json and render metadata must survive a
+        # publish failure. Commit/push errors remain fatal and visible.
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "ℹ️ no render state changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(state): checkpoint rendered episode [${GITHUB_RUN_ID}]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"
 
   # ─────────────────────────────── publish / queue ───────────────────────────────
   publish:
@@ -168,54 +248,143 @@ jobs:
     needs: render
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: 📥 Download video + state
+      - name: 📥 Restore rendered video
         uses: actions/download-artifact@v4
         with:
-          path: /tmp/pipeline-artifacts
-          merge-multiple: true
+          name: video-${{ needs.render.outputs.run_id }}
+          path: out
 
-      - name: 🗄️ Restore agent data files
-        run: |
-          cp /tmp/pipeline-artifacts/content-state-updated-${{ needs.render.outputs.date }}/data/runs/${{ needs.render.outputs.date }}.json data/runs/
-          cp /tmp/pipeline-artifacts/content-state-updated-${{ needs.render.outputs.date }}/data/scripts.json data/scripts.json
-          cp /tmp/pipeline-artifacts/content-state-updated-${{ needs.render.outputs.date }}/data/posted.json data/posted.json 2>/dev/null || true
+      - name: 📥 Restore agent state
+        uses: actions/download-artifact@v4
+        with:
+          name: content-state-updated-${{ needs.render.outputs.run_id }}
+          path: data
 
       - name: 🟢 Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
       - name: 📦 Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: 🔐 Restore YouTube OAuth token (if provided)
-        env:
-          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+      - name: 🔐 Restore YouTube OAuth token
+        shell: bash
         run: |
-          if [ -n "$YT_TOKEN_JSON" ]; then
-            mkdir -p data
-            printf '%s' "$YT_TOKEN_JSON" > data/youtube-token.json
-            echo "🔐 YouTube OAuth token restored — direct upload enabled"
-          else
-            echo "ℹ️ No YT_TOKEN_JSON secret — videos will be queued for manual upload"
+          set -euo pipefail
+          if [ -z "${YT_TOKEN_JSON:-}" ]; then
+            echo "ℹ️ No YT_TOKEN_JSON secret — the video will be queued for manual upload"
+            exit 0
           fi
 
-      - name: 🚀 Publish (approval is auto-accepted; requireApproval=false in config.json)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-        run: |
-          node agent.mjs step approval 2>&1 | tee /tmp/approval.log
-          node agent.mjs step publish 2>&1 | tee /tmp/publish.log || true
+          mkdir -p data
+          printf '%s' "$YT_TOKEN_JSON" > data/youtube-token.json
+          if node -e '
+            const fs = require("fs");
+            try {
+              const t = JSON.parse(fs.readFileSync("data/youtube-token.json", "utf8"));
+              if (!t || typeof t !== "object" || typeof t.refresh_token !== "string" || !t.refresh_token.trim())
+                process.exit(1);
+            } catch {
+              process.exit(1);
+            }
+          '; then
+            echo "🔐 YouTube OAuth token restored"
+          else
+            rm -f data/youtube-token.json
+            echo "::warning::YT_TOKEN_JSON is malformed; the video will be queued for manual upload"
+          fi
 
-      - name: 📬 Replies + analytics tick (if YouTube is signed in)
+      - name: 🚀 Publish (approval is auto-accepted)
+        shell: bash
         env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          RUN_ID: ${{ needs.render.outputs.run_id }}
         run: |
-          node agent.mjs tick 2>&1 | tee /tmp/tick.log || true
+          set -euo pipefail
+          node agent.mjs step approval --run-id "$RUN_ID" 2>&1 | tee /tmp/approval.log
+          node agent.mjs step publish --run-id "$RUN_ID" 2>&1 | tee /tmp/publish.log
+
+      - name: 📬 Replies + analytics tick
+        shell: bash
+        run: |
+          set -uo pipefail
+          node agent.mjs replies 2>&1 | tee /tmp/replies.log || true
+          node agent.mjs analytics 2>&1 | tee /tmp/analytics.log || true
+
+      - name: 📤 Upload post-publish state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-state-published-${{ needs.render.outputs.run_id }}
+          path: |
+            data/runs/${{ needs.render.outputs.run_id }}.json
+            data/runs/*-job.json
+            data/scripts.json
+            data/content-map.json
+            data/hook-bank.json
+            data/lessons.json
+            data/posted.json
+            data/reply-drafts.json
+            data/discovered-channels.json
+            data/channel-stats.json
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+
+      - name: 🔎 Check manual-upload queue
+        id: queue
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find out/upload-queue -type f -print -quit 2>/dev/null | grep -q .; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "📦 manual-upload queue is ready"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ no manual-upload queue (the video was published or publishing failed)"
+          fi
+
+      - name: 📤 Upload manual-upload queue
+        if: ${{ !cancelled() && steps.queue.outputs.exists == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-upload-${{ needs.render.outputs.run_id }}
+          path: |
+            out/upload-queue/*
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+
+      - name: 💾 Commit durable state back to the repository
+        # Without this, content-map/posted reset every run and duplicate-topic
+        # protection disappears. The OAuth token is never committed.
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f data/youtube-token.json
+          git add data/
+          if git diff --cached --quiet; then
+            echo "ℹ️ no state changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(state): update content pipeline state [${GITHUB_RUN_ID}]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"

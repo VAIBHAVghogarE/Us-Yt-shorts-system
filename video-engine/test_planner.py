@@ -14,8 +14,11 @@ Covers the pieces that are easy to break silently:
 
 from __future__ import annotations
 
+import io
+import json
 import os
 import sys
+import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -184,7 +187,121 @@ check("measurement-only lines are not forced into comparison",
       not plain_scene,
       [s["text"][:40] for s in plain_scene])
 
-# ─────────────────────── 4. SRT ───────────────────────
+# ─────────────────────── 4. spoken / shown markup ───────────────────────
+spoken, shown = SP.parse_markup("The navigator says [G P S|GPS].")
+check("spoken side is retained", spoken == "The navigator says G P S.", spoken)
+check("shown side is retained", shown == "GPS", shown)
+check("clean_lines keeps spoken markup", SP.clean_lines([
+    "Read [nineteen eighty one|1981] aloud.",
+]) == ["Read nineteen eighty one aloud."])
+check("legacy stage direction is not spoken", SP.clean_lines([
+    "The switch clicks. [close-up]",
+]) == ["The switch clicks."])
+
+# ─────────────────────── 5. NVIDIA NIM planner contract ───────────────────────
+check("NIM schema is strict", SP.NIM_RESPONSE_SCHEMA["items"].get("additionalProperties") is False)
+check("NIM schema requires every scene field",
+      set(SP.NIM_RESPONSE_SCHEMA["items"]["required"]) ==
+      set(SP.NIM_RESPONSE_SCHEMA["items"]["properties"]))
+
+original_nim_call = SP._nim_call
+try:
+    SP._nim_call = lambda *_args, **_kwargs: json.dumps([{
+        "line_index": 0,
+        "template": "object",
+        "object_type": "switch",
+        "camera": "close-up",
+        "color_theme": "box-world",
+        "mood": "curious",
+        "keyword": "SWITCH",
+        "number": "",
+        "pair": [],
+    }])
+    nim_plan = SP.nvidia_plan(["The switch clicks."], "box-world", "test-key")
+    check("NIM plan uses supported object vocabulary",
+          nim_plan[0]["object_type"] == "switch", nim_plan)
+finally:
+    SP._nim_call = original_nim_call
+
+# NIM deployments may reject json_schema and json_object. The planner must
+# degrade to a prompt-only JSON request instead of losing the render.
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def read(self):
+        return json.dumps(self.payload).encode("utf-8")
+
+
+original_urlopen = SP.urllib.request.urlopen
+try:
+    nim_bodies = []
+
+    def rejecting_urlopen(request, timeout=None):
+        body = json.loads(request.data.decode("utf-8"))
+        nim_bodies.append(body)
+        if len(nim_bodies) < 3:
+            raise urllib.error.HTTPError(
+                request.full_url, 400, "response_format unsupported", {}, io.BytesIO(b"{}"))
+        return FakeResponse({"choices": [{"message": {"content": "[]"}}]})
+
+    SP.urllib.request.urlopen = rejecting_urlopen
+    SP._nim_call("test", "test-key", "test-model")
+    check("NIM structured output falls back through json-object",
+          len(nim_bodies) == 3 and
+          nim_bodies[0].get("response_format", {}).get("type") == "json_schema" and
+          nim_bodies[1].get("response_format", {}).get("type") == "json_object" and
+          "response_format" not in nim_bodies[2],
+          [body.get("response_format") for body in nim_bodies])
+finally:
+    SP.urllib.request.urlopen = original_urlopen
+
+# The primary Gemini model can be quota-limited while the fallback model is
+# healthy. Rotation must be immediate and the metadata must name the model
+# that actually produced the plan.
+original_gemini_call = SP._gemini_call
+original_primary = SP.GEMINI_MODEL
+original_fallback = SP.GEMINI_FALLBACK_MODEL
+try:
+    SP.GEMINI_MODEL = "primary-model"
+    SP.GEMINI_FALLBACK_MODEL = "fallback-model"
+    gemini_models = []
+
+    def rotating_gemini_call(_prompt, _api_key, model):
+        gemini_models.append(model)
+        if model == "primary-model":
+            raise urllib.error.HTTPError(
+                "https://gemini.test", 429, "RESOURCE_EXHAUSTED", {}, io.BytesIO(b"{}"))
+        return json.dumps([{
+            "line_index": 0,
+            "template": "object",
+            "object_type": "door",
+            "camera": "close-up",
+            "color_theme": "box-world",
+            "mood": "curious",
+            "keyword": "DOOR",
+            "number": "",
+            "pair": [],
+        }])
+
+    SP._gemini_call = rotating_gemini_call
+    _fallback_plan, used_model = SP.gemini_plan(
+        ["The door opens."], "box-world", "test-key", with_model=True)
+    check("Gemini quota failure rotates immediately to fallback model",
+          used_model == "fallback-model" and gemini_models == ["primary-model", "fallback-model"],
+          (used_model, gemini_models))
+finally:
+    SP._gemini_call = original_gemini_call
+    SP.GEMINI_MODEL = original_primary
+    SP.GEMINI_FALLBACK_MODEL = original_fallback
+
+# ─────────────────────── 6. SRT ───────────────────────
 srt_path = Path("/tmp/_planner_test.srt")
 SP.write_srt(props, srt_path)
 srt = srt_path.read_text(encoding="utf-8")

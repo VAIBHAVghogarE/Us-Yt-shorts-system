@@ -72,7 +72,8 @@
     "music": true,
     "cta": true,
     "props": {
-      "mode": "plan",
+      "_mode": "plan = LLM prop plan (v9 engine renders its own 3D scenes and ignores hints); auto = no extra LLM call",
+      "mode": "auto",
       "max": 10,
       "auto": true,
       "cooldown": 7

@@ -1,0 +1,33 @@
+{
+  "episode": "e01",
+  "slug": "test-literal-scenes",
+  "title": "Why Your Fridge Light Actually Matters",
+  "handle": "@maybeloop",
+  "audioFile": "test_voice.wav",
+  "lines": [
+    "You open the fridge and the light floods the kitchen.",
+    "But have you ever wondered why that light exists?",
+    "It's not just so you can see the leftovers at midnight.",
+    "The light turns on because the door switch completes a circuit.",
+    "When you pull the door open, a small plunger pops out.",
+    "That plunger connects the power to the bulb inside.",
+    "Close the door and the plunger pushes in, cutting power.",
+    "It's a simple mechanism but it saves energy every day.",
+    "Without it the bulb would burn 24/7 wasting electricity.",
+    "Next time you grab a snack notice the tiny click.",
+    "That click is the sound of physics working for you.",
+    "The fridge light is a perfect example of invisible engineering.",
+    "Small mechanisms making modern life effortless.",
+    "You walk to the fridge open it and there it is.",
+    "Light when you need it darkness when you don't."
+  ],
+  "theme": "box-world",
+  "captions": {
+    "burn": true,
+    "maxChars": 28,
+    "maxWords": 4
+  },
+  "music": true,
+  "sfx": true,
+  "cta": true
+}

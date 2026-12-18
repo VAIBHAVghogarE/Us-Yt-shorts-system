@@ -66,20 +66,7 @@ jobs:
           cache-dependency-path: video-engine/remotion-app/package-lock.json
 
       - name: 📦 Install system dependencies (incl. headless Chrome libs)
-        run: |
-          sudo apt-get update -qq
-          . /etc/os-release
-          if [[ "$VERSION_ID" == "24.04" ]]; then
-            ATK="libatk1.0-0t64"; ASOUND="libasound2t64"; CUPS="libcups2t64"
-          else
-            ATK="libatk1.0-0"; ASOUND="libasound2"; CUPS="libcups2"
-          fi
-          sudo apt-get install -y --no-install-recommends \
-            ffmpeg \
-            libnss3 "$ATK" libgbm1 "$ASOUND" "$CUPS" \
-            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
-            libpango-1.0-0 libcairo2 libdrm2 \
-            fonts-liberation fonts-dejavu-core
+        run: bash .github/scripts/install-chrome-deps.sh
 
       - name: 📦 Install Python dependencies
         run: |

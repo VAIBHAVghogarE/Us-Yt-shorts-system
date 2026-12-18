@@ -103,4 +103,10 @@ Headless Chrome needs a few system libraries on Ubuntu runners:
 libnss3 libatk1.0-0 libgbm1 libasound2
 ```
 
-(On Ubuntu 24.04 the last three are `libatk1.0-0t64` / `libasound2t64`.)
+Ubuntu 24.04 renamed several of those with a `t64` suffix (`libasound2` →
+`libasound2t64`, `libatk1.0-0` → `libatk1.0-0t64`, …) and left the old names
+as virtual packages that apt refuses to install.
+
+The workflows call `.github/scripts/install-chrome-deps.sh`, which probes apt
+for each library and installs whichever variant the runner actually has — so it
+keeps working across Ubuntu releases without editing the workflow.

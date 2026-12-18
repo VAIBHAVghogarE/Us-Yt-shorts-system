@@ -44,7 +44,6 @@ except Exception:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import visuals as V
-from visuals import img_dn
 
 # ─────────────────────────── CONFIG ───────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent

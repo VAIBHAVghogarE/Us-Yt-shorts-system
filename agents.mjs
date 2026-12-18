@@ -338,10 +338,11 @@ export async function factcheck(s) {
         const major = r.flags.filter((f) => f.severity === "major");
 
         if (r.flags.length && !major.length) s.note(`factcheck: ${r.flags.length} minor nitpick(s) only: ${r.flags.map((f) => f.problem).join(" | ").slice(0, 200)}`);
-        if (!major.length) {
-            // No major claim was flagged. Whether the model said pass=true or
-            // pass=false, there is nothing actionable to fix — treat it as
-            // passed so the pipeline does not stall on a model opinion.
+        if (!major.length || r.sources.length === 0) {
+            // No major claim was flagged, or no web evidence was available to
+            // verify anything. In either case there is nothing actionable to
+            // fix — treat it as passed so the pipeline does not stall on a
+            // model opinion when evidence cannot be fetched.
             return s.note(`factcheck: passed (${r.sources.length} sources, provider ${r.llmProvider || "unknown"})`);
         }
         

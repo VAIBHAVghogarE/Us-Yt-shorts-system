@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-18-6",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script"
+  ],
+  "log": [
+    "11:11:07 PM research: Zack D. Films: 29 videos, normal 3,140,813 views",
+    "11:11:07 PM research: Veritasium: 22 videos, normal 1,493,318 views",
+    "11:11:08 PM research: Mark Rober: 25 videos, normal 4,427,824 views",
+    "11:11:08 PM research: Branch Education: 17 videos, normal 199,666 views",
+    "11:11:08 PM research: Fireship: 0 videos, normal 1 views",
+    "11:11:09 PM research: Linus Tech Tips: 10 videos, normal 553,921 views",
+    "11:11:09 PM research: Marques Brownlee: 6 videos, normal 2,907,926 views",
+    "11:11:09 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "11:11:10 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "11:11:10 PM research: 12 outliers:\"I Discovered a Lost Plane\" 12x, \"The Chipotle Bowl Ordering Hack 😏\" 10.5x, \"The Most Dangerous Escalator In Europe\" 5.9x, \"My Genius Invention #markrober #invention\" 5.6x",
+    "11:11:12 PM hooks: +12 hooks in the bank (200 total)",
+    "11:11:15 PM strategy: \"human strength versus high-speed machine\" because It directly applies a personal physical challenge hook that massively outperformed abstract tech and history topics in our channel's past data.",
+    "11:11:22 PM script: \"Can your arm beat a tennis ball cannon?\", 14 lines, 199 words (hook type Story)",
+    "11:11:30 PM factcheck: no provider-verified web evidence available; proceeding on model verdict only",
+    "11:11:30 PM factcheck: 1 claim(s) flagged: Fabricated personal claim",
+    "11:11:38 PM script: \"Can your arm beat a tennis ball cannon?\", 14 lines, 193 words (hook type Story)",
+    "11:11:47 PM factcheck: no provider-verified web evidence available; proceeding on model verdict only",
+    "11:11:47 PM factcheck: 1 claim(s) flagged: The muzzle velocity of a tennis ball fired from a cannon is not reliably 100 mph; this is a specific claim requiring verification against physics or equipment specs.",
+    "11:11:48 PM script: \"Can your arm beat a tennis cannon?\", 14 lines, 194 words (hook type Story)",
+    "11:11:56 PM factcheck: no provider-verified web evidence available; proceeding on model verdict only",
+    "11:11:56 PM factcheck: 1 claim(s) flagged: The speed of a nerve signal (action potential) in the human body is significantly slower than 268 mph. While speeds vary by nerve, typical estimates are in the range of 1 to 120 m/s (about 220 to 270 mph) for myelinated fibers, but 268 mph is a specific, unverified claim for the signal speed itself ",
+    "11:11:56 PM factcheck FAILED: factcheck still failing after rewrites; check data/runs/2026-12-18-6.json"
+  ],
+  "current": null,
+  "failed": "factcheck",
+  "outliers": [
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 53082761,
+      "likes": 374917,
+      "comments": 753,
+      "channel": "Mark Rober",
+      "multiple": 12
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 33074088,
+      "likes": 1046304,
+      "comments": 4751,
+      "channel": "Zack D. Films",
+      "multiple": 10.5
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8779588,
+      "likes": 239773,
+      "comments": 1748,
+      "channel": "Veritasium",
+      "multiple": 5.9
+    },
+    {
+      "id": "P2sZ6mdVERE",
+      "title": "My Genius Invention #markrober #invention",
+      "description": "",
+      "published": "2026-12-11T21:58:02Z",
+      "seconds": 8,
+      "views": 25004655,
+      "likes": 253759,
+      "comments": 2016,
+      "channel": "Mark Rober",
+      "multiple": 5.6
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1114394,
+      "likes": 38646,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 21168284,
+      "likes": 101094,
+      "comments": 322,
+      "channel": "Mark Rober",
+      "multiple": 4.8
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20862613,
+      "likes": 378435,
+      "comments": 1173,
+      "channel": "Mark Rober",
+      "multiple": 4.7
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2431438,
+      "likes": 60883,
+      "comments": 727,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.4
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 790396,
+      "likes": 23988,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5258671,
+      "likes": 141230,
+      "comments": 886,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 646028,
+      "likes": 19987,
+      "comments": 288,
+      "channel": "Branch Education",
+      "multiple": 3.2
+    },
+    {
+      "id": "R6yNUnRXZ64",
+      "title": "iPhone Duo is here",
+      "description": "What to know about iPhone Duo",
+      "published": "2026-09-10T07:02:22Z",
+      "seconds": 70,
+      "views": 8976257,
+      "likes": 223689,
+      "comments": 4813,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "human strength versus high-speed machine",
+    "angle": "Can your arm beat a tennis ball cannon?",
+    "twist": "Most people think human reaction time and arm strength can easily block a standard tennis serve, but high-speed physics proves your muscles are entirely too slow.",
+    "why": "It directly applies a personal physical challenge hook that massively outperformed abstract tech and history topics in our channel's past data.",
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "gemini:gemini-3.5-flash-lite"
+  },
+  "script": {
+    "slug": "tennis-cannon-vs-arm",
+    "title": "Can your arm beat a tennis cannon?",
+    "lines": [
+      "What if one meter from a loaded tennis cannon, could a bare hand block the shot?",
+      "You picture yourself snapping your arm forward like a whip and swatting the neon ball away with ease.",
+      "The tennis ball fires at a specific velocity, which needs to be verified against the cannon's specifications.",
+      "Your eye captures the incoming yellow blur and fires an electrical signal down your spinal cord.",
+      "That signal races toward your shoulder muscles at [two hundred sixty eight miles per hour|268 mph].",
+      "Nope. Your biological wiring takes [two hundred|200] milliseconds just to start moving.",
+      "Meanwhile, the ball crosses that single meter in a blinding [twenty|20] milliseconds flat.",
+      "Your brain is literally watching a delayed replay of an event that already finished.",
+      "But here's the part everybody gets wrong.",
+      "You assume your raw arm strength is the primary bottleneck holding you back.",
+      "Researchers found your muscles could handle the impact force just fine.",
+      "It is purely your nervous system processing speed that leaves you completely defenseless.",
+      "So when you challenge a machine, your biology loses before",
+      "What if one meter from a loaded tennis cannon, could a bare hand block the shot?"
+    ],
+    "hook": "I searched the globe and found a missing aircraft using only open-source maps.",
+    "hookType": "Story"
+  },
+  "llmProvider": "gemini:gemini-3.5-flash-lite",
+  "factcheck": {
+    "pass": false,
+    "flags": [
+      {
+        "line": "4: That signal races toward your shoulder muscles at [two hundred sixty eight miles per hour|268 mph].",
+        "problem": "The speed of a nerve signal (action potential) in the human body is significantly slower than 268 mph. While speeds vary by nerve, typical estimates are in the range of 1 to 120 m/s (about 220 to 270 mph) for myelinated fibers, but 268 mph is a specific, unverified claim for the signal speed itself in this context.",
+        "fix": "That signal races toward your shoulder muscles at a speed typical of nerve impulses.",
+        "severity": "major"
+      }
+    ],
+    "sources": [],
+    "groundingQueries": [
+      "human strength versus high-speed machine",
+      "Can your arm beat a tennis cannon?",
+      "human strength versus high-speed machine What if one meter from a loaded tennis cannon, could a bare hand block the shot?",
+      "human strength versus high-speed machine That signal races toward your shoulder muscles at [two hundred sixty eight miles per hour|268 mph].",
+      "human strength versus high-speed machine Nope. Your biological wiring takes [two hundred|200] milliseconds just to start moving.",
+      "human strength versus high-speed machine Meanwhile, the ball crosses that single meter in a blinding [twenty|20] milliseconds flat."
+    ],
+    "groundingSources": [],
+    "llmProvider": "nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
+    "evidenceProviders": [],
+    "fallbackReason": "Gemini HTTP 429 (gemini-3.5-flash-lite): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit.  (no web evidence available)"
+  }
+}

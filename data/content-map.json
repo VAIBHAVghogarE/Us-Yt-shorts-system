@@ -353,7 +353,7 @@
   },
   {
     "topic": "human strength versus high-speed machine",
-    "status": "proven",
+    "status": "today",
     "proof": "Tennis Ball Cannon vs Human Strength (11.8x)",
     "added": "2026-12-09"
   },
@@ -991,5 +991,23 @@
     "status": "proven",
     "proof": "iPhone Duo is here (3.1x)",
     "added": "2026-12-18-5"
+  },
+  {
+    "topic": "clever mechanical invention design",
+    "status": "proven",
+    "proof": "My Genius Invention #markrober #invention (5.6x)",
+    "added": "2026-12-18-6"
+  },
+  {
+    "topic": "gpu manufacturing light lithography",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-18-6"
+  },
+  {
+    "topic": "iphone duo price comparison",
+    "status": "proven",
+    "proof": "iPhone Duo is here (3.1x)",
+    "added": "2026-12-18-6"
   }
 ]

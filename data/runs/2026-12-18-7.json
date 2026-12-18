@@ -6,7 +6,8 @@
     "strategy",
     "script",
     "factcheck",
-    "style"
+    "style",
+    "video"
   ],
   "log": [
     "11:13:46 PM research: Zack D. Films: 29 videos, normal 3,141,092 views",
@@ -26,10 +27,14 @@
     "11:14:33 PM script: \"Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?\", 15 lines, 183 words (hook type Challenge)",
     "11:14:41 PM factcheck: 1 minor nitpick(s) only: The script presents a hypothetical scenario with a specific weight (500 or 100 tons) without factual basis or context for this specific test.",
     "11:14:41 PM factcheck: passed (1 sources, provider nvidia-nim:nvidia/nemotron-3.5-bolt-e4b)",
-    "11:14:41 PM style: box-world chapters"
+    "11:14:41 PM style: box-world chapters",
+    "11:16:13 PM props: auto keyword mode (no LLM call)",
+    "11:16:14 PM video: rendering e14 (engine v3, auto-props)...",
+    "11:21:29 PM video: e14 ready (9.4 MB, props: none)",
+    "11:21:29 PM framecheck FAILED: framecheck failed: a scene lasts 3.08s"
   ],
   "current": null,
-  "failed": null,
+  "failed": "framecheck",
   "outliers": [
     {
       "id": "q3nD5qD758o",
@@ -248,5 +253,353 @@
       "progress": true,
       "chapters": true
     }
-  }
+  },
+  "propPlan": null,
+  "episode": "e14",
+  "videoFile": "out/e14-skyscraper-tuned-mass-dampers.mp4",
+  "coverFile": "out/e14-cover.jpg",
+  "render": {
+    "engine": "v9-3d-remotion-three",
+    "episode": "e14",
+    "slug": "skyscraper-tuned-mass-dampers",
+    "title": "Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?",
+    "handle": "@TheMaybeLoop",
+    "duration": 61.152,
+    "frames": 1835,
+    "fps": 30,
+    "width": 480,
+    "height": 854,
+    "theme": "box-world chapters",
+    "planner": "gemini:gemini-3.5-flash-lite",
+    "voice": "en-US-BrianMultilingualNeural",
+    "gl": "swangle",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e14-skyscraper-tuned-mass-dampers.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e14-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e14-skyscraper-tuned-mass-dampers.srt",
+    "captions": 53,
+    "words": 177,
+    "scenes": [
+      {
+        "idx": 0,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "STEEL",
+        "number": "500",
+        "pair": null,
+        "start": 0,
+        "end": 3.08,
+        "text": "Could your bare hands stop a five hundred ton steel"
+      },
+      {
+        "idx": 1,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "orbit-low",
+        "colorTheme": "box-world chapters",
+        "mood": "curious",
+        "keyword": "BALL",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 3.12,
+        "end": 5.94,
+        "text": "ball hanging in mid air? Could you push it hard"
+      },
+      {
+        "idx": 2,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "SKYSCRAPER",
+        "number": null,
+        "pair": null,
+        "start": 5.98,
+        "end": 8.96,
+        "text": "enough to stop a skyscraper from snapping in half?"
+      },
+      {
+        "idx": 3,
+        "template": "object",
+        "objectType": "box",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "TOWERS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 9,
+        "end": 11.83,
+        "text": "You picture tall towers stuck deep into bedrock,"
+      },
+      {
+        "idx": 4,
+        "template": "object",
+        "objectType": "chart",
+        "camera": "orbit-high",
+        "colorTheme": "box-world chapters",
+        "mood": "mysterious",
+        "keyword": "STORM",
+        "number": null,
+        "pair": null,
+        "start": 11.87,
+        "end": 14.79,
+        "text": "standing totally rigid against the storm. But high"
+      },
+      {
+        "idx": 5,
+        "template": "comparison",
+        "objectType": "cube",
+        "camera": "dolly-in",
+        "colorTheme": "box-world chapters",
+        "mood": "energizing",
+        "keyword": "WIND",
+        "number": "90",
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 14.84,
+        "end": 17.56,
+        "text": "up on floor ninety, the wind hits hard enough"
+      },
+      {
+        "idx": 6,
+        "template": "human",
+        "objectType": "door",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "curious",
+        "keyword": "CONCRETE",
+        "number": null,
+        "pair": null,
+        "start": 17.6,
+        "end": 20.58,
+        "text": "to whip concrete walls back and forth. Step inside"
+      },
+      {
+        "idx": 7,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "orbit-low",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "BLOCK",
+        "number": null,
+        "pair": null,
+        "start": 20.62,
+        "end": 23.29,
+        "text": "the secret top chamber. A massive steel block"
+      },
+      {
+        "idx": 8,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "orbit-high",
+        "colorTheme": "box-world chapters",
+        "mood": "calm",
+        "keyword": "CABLES",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 23.33,
+        "end": 26.21,
+        "text": "swings freely on thick cables, floating above the"
+      },
+      {
+        "idx": 9,
+        "template": "comparison",
+        "objectType": "switch",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "energizing",
+        "keyword": "SENSORS",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 26.25,
+        "end": 29.18,
+        "text": "floor. Sensors feel the tower tilt left. Hydraulic"
+      },
+      {
+        "idx": 10,
+        "template": "object",
+        "objectType": "gear",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "energizing",
+        "keyword": "PISTONS",
+        "number": null,
+        "pair": null,
+        "start": 29.22,
+        "end": 32,
+        "text": "pistons instantly shove the heavy metal mass to"
+      },
+      {
+        "idx": 11,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "PENDULUM",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 32.03,
+        "end": 35.06,
+        "text": "the right. Physics kicks in as the pendulum crashes"
+      },
+      {
+        "idx": 12,
+        "template": "human",
+        "objectType": "chart",
+        "camera": "orbit-high",
+        "colorTheme": "box-world chapters",
+        "mood": "mysterious",
+        "keyword": "MOMENTUM",
+        "number": null,
+        "pair": null,
+        "start": 35.1,
+        "end": 37.93,
+        "text": "against the wind's momentum. But here's the part"
+      },
+      {
+        "idx": 13,
+        "template": "human",
+        "objectType": "brain",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "curious",
+        "keyword": "BUILDING",
+        "number": null,
+        "pair": null,
+        "start": 37.97,
+        "end": 41,
+        "text": "everybody gets wrong. Most people think the building"
+      },
+      {
+        "idx": 14,
+        "template": "object",
+        "objectType": "chart",
+        "camera": "side",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "STIFF",
+        "number": null,
+        "pair": null,
+        "start": 41.04,
+        "end": 43.76,
+        "text": "stays upright just by being stiff. In reality,"
+      },
+      {
+        "idx": 15,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "orbit-low",
+        "colorTheme": "box-world chapters",
+        "mood": "energizing",
+        "keyword": "STRUCTURE",
+        "number": null,
+        "pair": null,
+        "start": 43.8,
+        "end": 46.68,
+        "text": "the structure survives only because the top floor"
+      },
+      {
+        "idx": 16,
+        "template": "human",
+        "objectType": "orb",
+        "camera": "orbit-high",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "OPPOSITE",
+        "number": null,
+        "pair": null,
+        "start": 46.72,
+        "end": 49.5,
+        "text": "is constantly falling the opposite way. If that"
+      },
+      {
+        "idx": 17,
+        "template": "object",
+        "objectType": "lock",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "mysterious",
+        "keyword": "JAMMED",
+        "number": null,
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 49.54,
+        "end": 52.26,
+        "text": "heavy block jammed right now, the upper floors"
+      },
+      {
+        "idx": 18,
+        "template": "object",
+        "objectType": "cube",
+        "camera": "wide",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "SHEAR",
+        "number": null,
+        "pair": null,
+        "start": 52.3,
+        "end": 55.18,
+        "text": "would shear clean off. Which means your one bare"
+      },
+      {
+        "idx": 19,
+        "template": "human",
+        "objectType": "switch",
+        "camera": "close-up",
+        "colorTheme": "box-world chapters",
+        "mood": "playful",
+        "keyword": "HAND",
+        "number": null,
+        "pair": null,
+        "start": 55.22,
+        "end": 58.09,
+        "text": "hand is no match for Could your bare hands stop"
+      },
+      {
+        "idx": 20,
+        "template": "object",
+        "objectType": "orb",
+        "camera": "orbit-low",
+        "colorTheme": "box-world chapters",
+        "mood": "dramatic",
+        "keyword": "BALL",
+        "number": "500",
+        "pair": [
+          "EXPECTED",
+          "ACTUAL"
+        ],
+        "start": 58.13,
+        "end": 61.15,
+        "text": "a five hundred ton steel ball hanging in mid air?"
+      }
+    ]
+  },
+  "srtFile": "out/e14-skyscraper-tuned-mass-dampers.srt",
+  "propsUsed": [],
+  "previews": []
 }

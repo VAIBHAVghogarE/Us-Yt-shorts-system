@@ -1,0 +1,42 @@
+{
+  "episode": "e14",
+  "slug": "skyscraper-tuned-mass-dampers",
+  "title": "Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?",
+  "lines": [
+    "Could your bare hands stop a five [hundred|100]-ton steel ball hanging in mid-air?",
+    "Could you push it hard enough to stop a skyscraper from snapping in half?",
+    "You picture tall towers stuck deep into bedrock, standing totally rigid against the storm.",
+    "But high up on floor ninety, the wind hits hard enough to whip concrete walls back and forth.",
+    "Step inside the secret top chamber.",
+    "A massive steel block swings freely on thick cables, floating above the floor.",
+    "Sensors feel the tower tilt left.",
+    "Hydraulic pistons instantly shove the heavy metal mass to the right.",
+    "Physics kicks in as the pendulum crashes against the wind's momentum.",
+    "But here's the part everybody gets wrong.",
+    "Most people think the building stays upright just by being stiff.",
+    "In reality, the structure survives only because the top floor is constantly falling the opposite way.",
+    "If that heavy block jammed right now, the upper floors would shear clean off.",
+    "Which means your one bare hand is no match for",
+    "Could your bare hands stop a five [hundred|100]-ton steel ball hanging in mid-air?"
+  ],
+  "style": "box-world chapters",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

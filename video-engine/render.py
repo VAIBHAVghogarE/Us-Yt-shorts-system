@@ -411,30 +411,76 @@ def render_still(props_path: Path, out_path: Path, frame: int) -> None:
 # ─────────────────────────── AUDIO MIX ───────────────────────────
 def mix_audio(video: Path, voice: Path, out_path: Path, scenes: list,
               music_path: Path | None, sfx_path: Path | None) -> None:
+    """Mux the rendered video with voice + music + sfx.
+
+    The graph is:
+        voice ──┬─────────────────────────────► [voice] ──┐
+                 └─► [sc] ──► sidechaincompress(music) ─┐ │
+        music ──────────────────────────────────────────► [duck]
+        sfx ────────────────────────────────────────────► [sfx]
+        [voice] + [duck] + [sfx] ─► amix ─► loudnorm ─► [a]
+
+    Note: every filter output must be consumed by the graph — ffmpeg refuses
+    to bind a filtergraph that leaves an output unconnected (it fails with
+    "Filter 'asplit' has output 0 (v1) unconnected"). The voice is therefore
+    split into two branches: one that is mixed in, one that drives the
+    sidechain compressor that ducks the music under the narration.
+    """
     inputs = ["-i", str(video), "-i", str(voice)]
     chains: list[str] = []
-    labels: list[str] = []
 
-    if music_path and music_path.exists():
+    fmt = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
+
+    # ── voice: split into the mix branch and the sidechain branch ──
+    has_music = bool(music_path and music_path.exists())
+    has_sfx = bool(sfx_path and sfx_path.exists())
+
+    if has_music:
+        chains.append(f"[1:a]{fmt},asplit=2[voice][sc]")
+        voice_mix = "[voice]"
+        sc = "[sc]"
+    else:
+        chains.append(f"[1:a]{fmt}[voice]")
+        voice_mix = "[voice]"
+        sc = ""
+
+    mix_labels = [voice_mix]
+
+    # ── music, ducked by the narration ──
+    if has_music:
         inputs += ["-i", str(music_path)]
-        chains.append("[2:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume=0.08[bg]")
-        chains.append("[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,asplit=2[v1][sc]")
-        chains.append("[bg][sc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=500[duck]")
-        labels = ["[duck]"]
+        chains.append(f"[2:a]{fmt},volume=0.08[bg]")
+        chains.append(
+            f"[bg]{sc}sidechaincompress=threshold=0.02:ratio=8:"
+            f"attack=20:release=500[duck]"
+        )
+        mix_labels.append("[duck]")
 
-    if sfx_path and sfx_path.exists():
-        idx = 3 if music_path else 2
+    # ── transition sfx ──
+    if has_sfx:
+        idx = 3 if has_music else 2
         inputs += ["-i", str(sfx_path)]
-        chains.append(f"[{idx}:a]volume=0.25[sfx]")
-        labels.append("[sfx]")
+        chains.append(f"[{idx}:a]{fmt},volume=0.25[sfx]")
+        mix_labels.append("[sfx]")
 
-    if len(labels) > 1:
-        chains.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:dropout_transition=0:normalize=0[mix]")
+    # ── mix everything, then normalise ──
+    if len(mix_labels) > 1:
+        # duration=first → the mix is exactly as long as the voice (the first
+        # input), which is what the rendered video's duration is based on.
+        chains.append(
+            "".join(mix_labels)
+            + f"amix=inputs={len(mix_labels)}:duration=first:"
+            f"dropout_transition=0:normalize=0[mix]"
+        )
         src = "[mix]"
     else:
-        src = labels[0] if labels else "[1:a]"
+        src = voice_mix
 
     chains.append(f"{src}loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+
+    def _run(cmd: list[str]) -> subprocess.CompletedProcess:
+        return subprocess.run(cmd, capture_output=True, text=True)
+
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error", *inputs,
         "-filter_complex", ";".join(chains),
@@ -442,7 +488,32 @@ def mix_audio(video: Path, voice: Path, out_path: Path, scenes: list,
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
         "-shortest", "-movflags", "+faststart", str(out_path),
     ]
-    subprocess.run(cmd, check=True)
+    res = _run(cmd)
+    if res.returncode == 0:
+        return
+
+    # The full mix failed. Rather than losing the whole render, fall back to
+    # a plain voice-over mux — the visuals are the expensive part and are
+    # still perfectly reviewable.
+    print(f"[ENGINE v9] WARNING: full audio mix failed ({res.returncode}): "
+          f"{res.stderr.strip()[:400]}", flush=True)
+    print(f"[ENGINE v9] filtergraph: {';'.join(chains)}", flush=True)
+
+    simple = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-i", str(video), "-i", str(voice),
+        "-map", "0:v:0", "-map", "1:a",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
+        "-shortest", "-movflags", "+faststart", str(out_path),
+    ]
+    res2 = _run(simple)
+    if res2.returncode != 0:
+        raise RuntimeError(
+            f"ffmpeg audio mix failed ({res.returncode}) and the voice-only "
+            f"fallback failed too ({res2.returncode}):\n"
+            f"{res.stderr.strip()}\n{res2.stderr.strip()}"
+        )
+    print("[ENGINE v9] WARNING: fell back to voice-only audio", flush=True)
 
 
 # ─────────────────────────── MAIN PIPELINE ───────────────────────────

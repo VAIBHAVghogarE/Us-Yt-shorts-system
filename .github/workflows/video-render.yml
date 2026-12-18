@@ -12,7 +12,9 @@ on:
         required: false
         default: "low"
         type: choice
-        options: ["low", "high"]
+        options:
+          - low
+          - high
       episode:
         description: "Episode ID (e.g., e01)"
         required: false
@@ -29,7 +31,6 @@ on:
       - '.github/workflows/video-render.yml'
 
 env:
-  VIDEO_QUALITY: ${{ github.event.inputs.quality || 'low' }}
   VIDEO_FORCE_SS: "0"
   RENDER_WORKERS: "1"
   KEEP_TMP: "0"
@@ -74,7 +75,7 @@ jobs:
           ICONIFY_OFFLINE=1 VIDEO_QUALITY=low VIDEO_WIDTH=540 VIDEO_HEIGHT=960 VIDEO_FPS=24 python3 test_v7.py
 
   render:
-    name: Render Video (${{ env.VIDEO_QUALITY }})
+    name: Render Video
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -114,9 +115,11 @@ jobs:
             JOB_FILE="video-engine/test_job.json"
           fi
           echo "job_file=$JOB_FILE" >> $GITHUB_OUTPUT
+          echo "quality=${{ github.event.inputs.quality || 'low' }}" >> $GITHUB_OUTPUT
+          echo "episode=${{ github.event.inputs.episode || 'e01' }}" >> $GITHUB_OUTPUT
 
       - name: Render video (low quality - fast CI mode)
-        if: env.VIDEO_QUALITY == 'low'
+        if: steps.job.outputs.quality == 'low'
         run: |
           cd video-engine
           python3 render.py "${{ steps.job.outputs.job_file }}" --workers 1
@@ -131,7 +134,7 @@ jobs:
           ICONIFY_TIMEOUT: "6"
 
       - name: Render video (high quality - production)
-        if: env.VIDEO_QUALITY == 'high'
+        if: steps.job.outputs.quality == 'high'
         run: |
           cd video-engine
           python3 render.py "${{ steps.job.outputs.job_file }}" --workers 2
@@ -149,7 +152,7 @@ jobs:
       - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: video-${{ github.event.inputs.episode || 'e01' }}-${{ env.VIDEO_QUALITY }}
+          name: video-${{ steps.job.outputs.episode || 'e01' }}-${{ steps.job.outputs.quality }}
           path: |
             video-engine/out/*.mp4
             video-engine/out/*.srt

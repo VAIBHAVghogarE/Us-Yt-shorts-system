@@ -33,7 +33,7 @@ from pathlib import Path
 
 # ─────────────────────────── CONFIG ───────────────────────────
 GEMINI_MODEL = os.getenv("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
-GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_SCENE_FALLBACK_MODEL", "gemini-2.5-flash")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_SCENE_FALLBACK_MODEL", "")
 NIM_API_BASE = os.getenv("NVIDIA_NIM_BASE_URL", "https://integrate.api.nvidia.com/v1")
 NIM_MODEL = os.getenv("NVIDIA_NIM_SCENE_MODEL", os.getenv("NVIDIA_NIM_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
 NIM_API_KEY = os.getenv("NVIDIA_NIM_API_KEY") or os.getenv("NVIDIA_API_KEY") or ""

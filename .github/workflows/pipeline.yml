@@ -25,7 +25,7 @@ concurrency:
 env:
   TZ: Asia/Kolkata
   NVIDIA_NIM_MODEL: ${{ vars.NVIDIA_NIM_MODEL || 'nvidia/nemotron-3.5-bolt-e4b' }}
-  GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-2.5-flash' }}
+  GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || '' }}
   GEMINI_SCENE_MODEL: ${{ vars.GEMINI_SCENE_MODEL || 'gemini-3.5-flash-lite' }}
   GEMINI_SCENE_FALLBACK_MODEL: ${{ vars.GEMINI_SCENE_FALLBACK_MODEL || 'gemini-2.5-flash' }}
   # One coherent resolution contract: the engine's 480p preset (480x854@30).

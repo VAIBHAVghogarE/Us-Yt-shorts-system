@@ -757,8 +757,8 @@ def build_props(spec: dict) -> dict:
         raise ValueError("Scene planner needs at least one narration line.")
 
     fps = int(spec.get("fps") or 30)
-    width = int(spec.get("width") or 1080)
-    height = int(spec.get("height") or 1920)
+    width = int(spec.get("width") or 480)
+    height = int(spec.get("height") or 854)
     duration = float(spec.get("duration") or 0.0)
     if duration <= 0:
         words = spec.get("words") or []
@@ -974,8 +974,8 @@ def _load_job_as_spec(job: dict) -> dict:
     return {
         "lines": lines,
         "fps": fps,
-        "width": int(job.get("width") or 1080),
-        "height": int(job.get("height") or 1920),
+        "width": int(job.get("width") or 480),
+        "height": int(job.get("height") or 854),
         "duration": duration,
         "theme": job.get("theme") or job.get("style") or DEFAULT_THEME,
         "title": job.get("title") or "",

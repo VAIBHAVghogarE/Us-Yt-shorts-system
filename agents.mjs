@@ -475,7 +475,7 @@ export async function framecheck(s) {
         const v = info?.streams?.find((x) => x.codec_type === "video");
         const a = info?.streams?.find((x) => x.codec_type === "audio");
         const dur = parseFloat(info?.format?.duration || 0);
-        const ok = v && a && v.width >= 540 && v.height > v.width && dur >= 5 && dur <= 180;
+        const ok = v && a && v.width >= 360 && v.height > v.width && dur >= 5 && dur <= 180;
         
         if (ok) {
             const coverOK = s.coverFile && existsSync(s.coverFile) && statSync(s.coverFile).size > 5000;

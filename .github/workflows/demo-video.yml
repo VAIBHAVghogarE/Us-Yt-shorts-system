@@ -28,13 +28,15 @@ on:
         required: true
         default: "18"
       quality:
-        description: "Render quality"
+        description: "Resolution (480p = default & fastest, 1080p = full HD)"
         type: choice
         required: true
-        default: "low"
+        default: "480p"
         options:
-          - low
-          - high
+          - 360p
+          - 480p
+          - 720p
+          - 1080p
 
 jobs:
   render-demo:
@@ -145,9 +147,6 @@ jobs:
             "sfx": true,
             "music": true,
             "outDir": "out",
-            "width": 1080,
-            "height": 1920,
-            "fps": 30,
             "supersample": 1,
             "audioFile": "test_silence.wav"
           }
@@ -157,11 +156,6 @@ jobs:
       - name: 🎞️ Render 3D video (Remotion + Three.js, CPU WebGL)
         env:
           VIDEO_QUALITY: ${{ github.event.inputs.quality }}
-          VIDEO_WIDTH: ${{ github.event.inputs.quality == 'high' && '1080' || '540' }}
-          VIDEO_HEIGHT: ${{ github.event.inputs.quality == 'high' && '1920' || '960' }}
-          VIDEO_FPS: ${{ github.event.inputs.quality == 'high' && '30' || '24' }}
-          VIDEO_CRF: ${{ github.event.inputs.quality == 'high' && '20' || '28' }}
-          REMOTION_CONCURRENCY: ${{ github.event.inputs.quality == 'high' && '2' || '1' }}
           REMOTION_TIMEOUT: "180000"
           REMOTION_GL: "swangle"
         run: |

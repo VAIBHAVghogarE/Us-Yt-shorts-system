@@ -27,13 +27,15 @@ on:
           - box-world neon
           - box-world chapters
       quality:
-        description: "Render quality (low = fast 540x960, high = 1080x1920)"
+        description: "Resolution (480p = default & fastest, 1080p = full HD)"
         type: choice
         required: true
-        default: "low"
+        default: "480p"
         options:
-          - low
-          - high
+          - 360p
+          - 480p
+          - 720p
+          - 1080p
       voice:
         description: "edge-tts voice"
         type: choice
@@ -115,7 +117,15 @@ jobs:
 
           python3 - << 'PY'
           import json, os
+          # Keep in sync with PRESETS in video-engine/render.py
+          RES = {
+              "360p":  (360, 640, 24),
+              "480p":  (480, 854, 30),
+              "720p":  (720, 1280, 30),
+              "1080p": (1080, 1920, 30),
+          }
           spec = json.load(open("video-engine/demo_script.json"))
+          w, h, fps = RES[os.environ.get("QUALITY", "480p")]
           spec.update({
               "episode": os.environ["EP"],
               "slug": os.environ["SLUG"],
@@ -123,13 +133,11 @@ jobs:
               "style": os.environ["THEME"],
               "voice": os.environ["VOICE"],
               "outDir": "out",
+              "width": w,
+              "height": h,
+              "fps": fps,
           })
           spec.pop("audioFile", None)   # force the edge-tts path
-          # Resolution comes from the workflow's quality setting, not the script.
-          if os.environ.get("QUALITY") == "high":
-              spec.update({"width": 1080, "height": 1920, "fps": 30})
-          else:
-              spec.update({"width": 540, "height": 960, "fps": 24})
           json.dump(spec, open("demo_tts_job.json", "w"), indent=2)
           print(f"✅ demo_tts_job.json — {len(spec['lines'])} lines, "
                 f"{sum(len(l.split()) for l in spec['lines'])} words, "
@@ -139,8 +147,6 @@ jobs:
       - name: 🎙️ Render 3D video (edge-tts voiceover + Remotion/Three.js)
         env:
           VIDEO_QUALITY: ${{ github.event.inputs.quality }}
-          VIDEO_CRF: ${{ github.event.inputs.quality == 'high' && '20' || '28' }}
-          REMOTION_CONCURRENCY: ${{ github.event.inputs.quality == 'high' && '2' || '1' }}
           REMOTION_TIMEOUT: "240000"
           REMOTION_GL: "swangle"
           KEEP_TMP: "1"

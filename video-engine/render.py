@@ -48,12 +48,50 @@ REMOTION_ENTRY = "src/index.ts"
 COMPOSITION_ID = "ExplainerVideo"
 PLANNER = PROJECT_ROOT / "scene_planner.py"
 
-LOW = os.getenv("VIDEO_QUALITY", "high").lower() == "low"
-W = int(os.getenv("VIDEO_WIDTH", "540" if LOW else "1080"))
-H = int(os.getenv("VIDEO_HEIGHT", "960" if LOW else "1920"))
-FPS = int(os.getenv("VIDEO_FPS", "24" if LOW else "30"))
-CRF = os.getenv("VIDEO_CRF", "28" if LOW else "20")
-CONCURRENCY = os.getenv("REMOTION_CONCURRENCY", "1" if LOW else "2")
+# ── Resolution presets ───────────────────────────────────────
+# Shorts are vertical 9:16. 480x854 is the default because it:
+#   • renders ~5x faster than 1080x1920 on CPU WebGL (swangle),
+#   • still looks crisp on a phone (YouTube's own recommended minimum
+#     for vertical video is 480p),
+#   • keeps the exact same framing — every overlay scales off `width`,
+#     and the Three.js camera is fov-based (resolution independent).
+#
+# Override individually with VIDEO_WIDTH / VIDEO_HEIGHT / VIDEO_FPS.
+PRESETS: dict[str, tuple[int, int, int, str]] = {
+    "360p": (360, 640, 24, "28"),
+    "480p": (480, 854, 30, "23"),
+    "720p": (720, 1280, 30, "21"),
+    "1080p": (1080, 1920, 30, "20"),
+}
+# Legacy aliases so older job files / scripts keep working.
+QUALITY_ALIASES = {
+    "low": "360p",
+    "sd": "480p",
+    "medium": "480p",
+    "hd": "720p",
+    "fullhd": "1080p",
+    "high": "1080p",
+}
+
+_default_preset = os.getenv("VIDEO_QUALITY", "480p").strip().lower()
+_default_preset = QUALITY_ALIASES.get(_default_preset, _default_preset)
+if _default_preset not in PRESETS:
+    _default_preset = "480p"
+_pw, _ph, _pf, _pcrf = PRESETS[_default_preset]
+
+# Resolution precedence (highest first):
+#   1. VIDEO_WIDTH / VIDEO_HEIGHT / VIDEO_FPS  — explicit operator override
+#   2. the job file's own width / height / fps   — per-video intent
+#   3. the VIDEO_QUALITY preset                  — convenience default
+# The preset values are kept separate so the job file can still choose its
+# own size while an explicit env var always wins.
+PRESET_W, PRESET_H, PRESET_FPS = _pw, _ph, _pf
+W = int(os.getenv("VIDEO_WIDTH") or PRESET_W)
+H = int(os.getenv("VIDEO_HEIGHT") or PRESET_H)
+FPS = int(os.getenv("VIDEO_FPS") or PRESET_FPS)
+CRF = os.getenv("VIDEO_CRF", _pcrf)
+# 480p and below are light enough to render two frames at a time on CI.
+CONCURRENCY = os.getenv("REMOTION_CONCURRENCY", "2" if W <= 720 else "1")
 FRAME_TIMEOUT = os.getenv("REMOTION_TIMEOUT", "180000")
 GL_BACKEND = os.getenv("REMOTION_GL", "swangle")
 
@@ -434,9 +472,20 @@ def run(job: dict, args) -> None:
     srt = out_dir / f"{ep}-{slug}.srt"
     metaj = out_dir / f"{ep}-render.json"
 
-    fps = int(job.get("fps", FPS))
-    width = int(job.get("width", W))
-    height = int(job.get("height", H))
+    # Explicit env overrides win; otherwise the job file decides; otherwise
+    # fall back to the VIDEO_QUALITY preset.
+    fps = int(job.get("fps") or FPS)
+    width = int(job.get("width") or W)
+    height = int(job.get("height") or H)
+    if os.getenv("VIDEO_WIDTH"):
+        width = W
+    if os.getenv("VIDEO_HEIGHT"):
+        height = H
+    if os.getenv("VIDEO_FPS"):
+        fps = FPS
+    # h264 with yuv420p needs even dimensions.
+    width = max(16, width - (width % 2))
+    height = max(16, height - (height % 2))
 
     theme = str(job.get("theme") or job.get("style") or "box-world").strip().lower()
     if theme not in ("box-world", "box-world neon", "box-world chapters"):

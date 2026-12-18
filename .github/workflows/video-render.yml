@@ -8,13 +8,15 @@ on:
         required: false
         default: "video-engine/test_job.json"
       quality:
-        description: "Render quality (low = fast CI, high = production 1080x1920)"
+        description: "Resolution (480p = default & fastest, 1080p = full HD)"
         required: false
-        default: "low"
+        default: "480p"
         type: choice
         options:
-          - low
-          - high
+          - 360p
+          - 480p
+          - 720p
+          - 1080p
       episode:
         description: "Episode ID (e.g., e01)"
         required: false
@@ -99,7 +101,7 @@ jobs:
       - name: Run offline smoke test suite
         run: |
           cd video-engine
-          ICONIFY_OFFLINE=1 VIDEO_QUALITY=low VIDEO_WIDTH=540 VIDEO_HEIGHT=960 VIDEO_FPS=24 python3 test_v7.py
+          ICONIFY_OFFLINE=1 VIDEO_QUALITY=480p VIDEO_WIDTH=480 VIDEO_HEIGHT=854 VIDEO_FPS=30 python3 test_v7.py
 
       - name: Run scene planner smoke test
         run: |
@@ -169,37 +171,14 @@ jobs:
             JOB_FILE="test_job.json"
           fi
           echo "job_file=$JOB_FILE" >> $GITHUB_OUTPUT
-          echo "quality=${{ github.event.inputs.quality || 'low' }}" >> $GITHUB_OUTPUT
+          echo "quality=${{ github.event.inputs.quality || '480p' }}" >> $GITHUB_OUTPUT
           echo "episode=${{ github.event.inputs.episode || 'e01' }}" >> $GITHUB_OUTPUT
 
-      - name: Render video (low quality - fast CI mode)
-        if: steps.job.outputs.quality == 'low'
+      - name: Render video
         run: |
           time python3 video-engine/render.py "video-engine/${{ steps.job.outputs.job_file }}"
         env:
-          VIDEO_QUALITY: low
-          VIDEO_WIDTH: 540
-          VIDEO_HEIGHT: 960
-          VIDEO_FPS: 24
-          VIDEO_CRF: "28"
-          REMOTION_CONCURRENCY: "1"
-          REMOTION_TIMEOUT: "180000"
-          REMOTION_GL: swangle
-          ICONIFY_OFFLINE: "1"
-          TTS_VOICE: "en-US-BrianMultilingualNeural"
-          TTS_RATE: "+4%"
-
-      - name: Render video (high quality - production 1080x1920)
-        if: steps.job.outputs.quality == 'high'
-        run: |
-          time python3 video-engine/render.py "video-engine/${{ steps.job.outputs.job_file }}"
-        env:
-          VIDEO_QUALITY: high
-          VIDEO_WIDTH: 1080
-          VIDEO_HEIGHT: 1920
-          VIDEO_FPS: 30
-          VIDEO_CRF: "20"
-          REMOTION_CONCURRENCY: "2"
+          VIDEO_QUALITY: ${{ steps.job.outputs.quality }}
           REMOTION_TIMEOUT: "240000"
           REMOTION_GL: swangle
           ICONIFY_OFFLINE: "0"

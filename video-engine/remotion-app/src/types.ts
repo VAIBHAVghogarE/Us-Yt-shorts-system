@@ -110,8 +110,8 @@ export type VideoProps = {
 };
 
 export const defaultProps: VideoProps = {
-  width: 1080,
-  height: 1920,
+  width: 480,
+  height: 854,
   fps: 30,
   durationInFrames: 900,
   durationSeconds: 30,

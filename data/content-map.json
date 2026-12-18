@@ -239,7 +239,7 @@
   },
   {
     "topic": "Human strength versus machines",
-    "status": "proven",
+    "status": "today",
     "proof": "Tennis Ball Cannon vs Human Strength (11.4x)",
     "added": "2026-12-07"
   },
@@ -943,5 +943,53 @@
     "status": "proven",
     "proof": "iPhone Duo is here (3.1x)",
     "added": "2026-12-18-4"
+  },
+  {
+    "topic": "satellite tracking lost objects",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (12x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "restaurant food portion hacks",
+    "status": "proven",
+    "proof": "The Chipotle Bowl Ordering Hack 😏 (10.5x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "ingenious everyday problem solving",
+    "status": "proven",
+    "proof": "My Genius Invention #markrober #invention (5.6x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "physics secrets in toys",
+    "status": "proven",
+    "proof": "The Insane Science Hidden in These Toys (4.8x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "display cable standards comparison",
+    "status": "proven",
+    "proof": "Display Ports Explained (4.4x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "extremely flat lithography mirrors",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "microchip transistors nanoscopic zoom",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.2x)",
+    "added": "2026-12-18-5"
+  },
+  {
+    "topic": "dual screen phone upgrade value",
+    "status": "proven",
+    "proof": "iPhone Duo is here (3.1x)",
+    "added": "2026-12-18-5"
   }
 ]

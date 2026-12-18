@@ -444,8 +444,21 @@ jobs:
                     f"({min(durations):.2f}s - {max(durations):.2f}s each)")
 
           for s in scenes:
-              print(f"  [{s['index']:02d}] {s['template']:10s} {s['objectType']:7s} "
+              idx = s.get("idx", s.get("index", "?"))
+              print(f"  [{str(idx):>2}] {s['template']:10s} {s['objectType']:7s} "
                     f"{s['camera']:10s} {s['mood']:9s} kw={s['keyword']!r} :: {s['text'][:40]}")
+
+          # fast pacing: a Short is cut into 14-18 micro-scenes and no scene
+          # is allowed to drag on for more than 2.8s
+          total = float(meta.get("duration") or 0.0)
+          if 20.0 <= total <= 45.0 and scenes:
+              if not (14 <= len(scenes) <= 18):
+                  raise SystemExit(
+                      f"❌ {len(scenes)} scenes for a {total:.0f}s Short "
+                      "(expected 14-18 micro-scenes)")
+          if durations and max(durations) > 2.9:
+              raise SystemExit(
+                  f"❌ a scene lasts {max(durations):.2f}s — pacing is too slow")
 
           wanted = os.environ.get("PLANNER", "gemini")
           if wanted == "gemini":

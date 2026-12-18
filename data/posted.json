@@ -185,5 +185,16 @@
     "youtubeId": "Jcu9EM5xhbw",
     "postAt": "2026-12-17T16:00:00.000Z",
     "pinnedComment": "Have you ever accidentally tested your car window sensor? What happened?"
+  },
+  {
+    "episode": "e15",
+    "title": "Why the internet relies on hair-thin ocean glass",
+    "topic": "Undersea internet cables",
+    "hook": "Can your bare hands snap a garden hose?",
+    "hookType": "Challenge",
+    "style": "box-world chapters",
+    "manualUpload": "out/upload-queue/e15-transatlantic-internet-cables.mp4",
+    "postAt": "2026-12-19T16:00:00.000Z",
+    "pinnedComment": "Would you trust your entire internet connection to a glass thread on the ocean floor?"
   }
 ]

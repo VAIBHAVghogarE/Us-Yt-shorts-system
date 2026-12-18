@@ -27,8 +27,9 @@
   },
   {
     "topic": "Undersea internet cables",
-    "status": "today",
-    "proof": "8.3M on a Short"
+    "status": "made",
+    "proof": "8.3M on a Short",
+    "episode": "e15"
   },
   {
     "topic": "How vending machines check coins",

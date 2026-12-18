@@ -9,7 +9,9 @@
     "style",
     "video",
     "framecheck",
-    "cover"
+    "cover",
+    "approval",
+    "publish"
   ],
   "log": [
     "11:25:51 PM research: Zack D. Films: 29 videos, normal 3,141,788 views",
@@ -31,7 +33,9 @@
     "11:28:19 PM video: rendering e15 (engine v3, auto-props)...",
     "11:33:18 PM video: e15 ready (8.7 MB, props: none)",
     "11:33:19 PM framecheck: passed — 480x854, 63.7s, audio aac, cover ready, 22 scenes, planner nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
-    "11:33:25 PM cover+caption: \"Why the internet relies on hair-thin ocean glass\" (cover: attached)"
+    "11:33:25 PM cover+caption: \"Why the internet relies on hair-thin ocean glass\" (cover: attached)",
+    "11:34:16 PM approval: auto-approved (direct publish mode)",
+    "11:34:16 PM publish: no valid YouTube login; upload by hand: out/upload-queue/e15-transatlantic-internet-cables.mp4 (metadata in e15-transatlantic-internet-cables.txt). Schedule for 19/12/2026, 9:30:00 pm"
   ],
   "current": null,
   "failed": null,
@@ -647,5 +651,7 @@
     "groundingQueries": [],
     "groundingSources": [],
     "llmProvider": "gemini:gemini-3.5-flash-lite"
-  }
+  },
+  "approved": true,
+  "manualUpload": "out/upload-queue/e15-transatlantic-internet-cables.mp4"
 }

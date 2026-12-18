@@ -160,11 +160,66 @@ async def _tts(text: str, voice: str, path: Path, rate: str, pitch: str):
                                 "end": round(st + max(0.05, du), 3),
                             })
                 if path.stat().st_size > 2000:
+                    # Sanity check the synthesised audio: it must actually
+                    # contain speech, not silence or a placeholder tone.
+                    # (edge-tts has been known to return a valid MP3 that
+                    # carries no usable speech.)
+                    if not _looks_like_speech(path):
+                        raise RuntimeError(
+                            "TTS returned audio that contains no detectable speech"
+                        )
                     return words, v
             except Exception as ex:
                 err = ex
                 await asyncio.sleep(1.0 + attempt)
     raise RuntimeError(f"TTS failed for all voices: {err}")
+
+
+def _looks_like_speech(path: Path, sr: int = 16000) -> bool:
+    """Heuristic check that an audio file actually contains speech.
+
+    Speech has a wide dynamic range (pauses between words) and energy in the
+    100 Hz - 8 kHz band. A silent or constant-tone placeholder has neither.
+    """
+    wav = path.with_suffix(".probe.wav")
+    try:
+        decode_audio(path, wav, sr)
+        with wave.open(str(wav), "rb") as wf:
+            frames = wf.readframes(wf.getnframes())
+            n = wf.getnframes()
+            rate = wf.getframerate()
+    except Exception:
+        return True  # cannot probe — assume the caller knows better
+    finally:
+        try:
+            wav.unlink()
+        except OSError:
+            pass
+
+    if n < rate // 10:  # less than 0.1 s of audio
+        return False
+
+    samples = np.frombuffer(frames, dtype=np.int16).astype(np.float32)
+    if samples.size == 0:
+        return False
+    rms = float(np.sqrt((samples ** 2).mean()))
+    if rms < 150:  # essentially silent
+        return False
+
+    # Real speech has loud and quiet stretches; a placeholder tone does not.
+    win = max(1, rate // 20)  # 50 ms windows
+    usable = samples[: (len(samples) // win) * win].reshape(-1, win)
+    if usable.shape[0] < 8:
+        return False
+    window_rms = np.sqrt((usable ** 2).mean(axis=1))
+    loud = window_rms[window_rms > (window_rms.max() * 0.25)]
+    quiet = window_rms[window_rms < (window_rms.max() * 0.10)]
+    if len(quiet) == 0:
+        # No pauses at all -> constant tone rather than speech.
+        return False
+    if len(loud) == 0:
+        return False
+    return True
 
 
 def approx_align(text: str, duration: float) -> list:

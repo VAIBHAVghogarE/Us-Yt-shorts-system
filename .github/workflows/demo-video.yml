@@ -80,10 +80,17 @@ jobs:
       - name: 📝 Create demo job JSON
         id: job
         run: |
-          cat > demo_job.json << 'EOF'
+          RAW_EP="${{ github.event.inputs.episode }}"
+          RAW_SLUG="${{ github.event.inputs.slug }}"
+          EP="${RAW_EP,,}"
+          SLUG="${RAW_SLUG,,}"
+          echo "ep=$EP" >> $GITHUB_OUTPUT
+          echo "slug=$SLUG" >> $GITHUB_OUTPUT
+
+          cat > demo_job.json << EOF
           {
-            "episode": "${{ github.event.inputs.episode }}",
-            "slug": "${{ github.event.inputs.slug }}",
+            "episode": "$EP",
+            "slug": "$SLUG",
             "title": "Demo: How the Fridge Light Switch Works",
             "lines": [
               "You open the fridge. The light snaps on. Close it — gone.",
@@ -134,15 +141,14 @@ jobs:
 
       - name: 📊 Verify output
         run: |
-          VIDEO="out/${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}.mp4"
-          COVER="out/${{ github.event.inputs.episode }}-cover.jpg"
-          SRT="out/${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}.srt"
-          META="out/${{ github.event.inputs.episode }}-render.json"
+          VIDEO="video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.mp4"
+          COVER="video-engine/out/${{ steps.job.outputs.ep }}-cover.jpg"
+          SRT="video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.srt"
+          META="video-engine/out/${{ steps.job.outputs.ep }}-render.json"
           
           echo "📁 Checking outputs..."
           ls -lh "$VIDEO" "$COVER" "$SRT" "$META"
           
-          # Verify video with ffprobe
           echo "--- Video stream ---"
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration,r_frame_rate,codec_name -of default=nw=1 "$VIDEO"
           echo "--- Audio stream ---"
@@ -153,12 +159,12 @@ jobs:
       - name: 📤 Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: demo-video-${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}
+          name: demo-video-${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}
           path: |
-            out/${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}.mp4
-            out/${{ github.event.inputs.episode }}-cover.jpg
-            out/${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}.srt
-            out/${{ github.event.inputs.episode }}-render.json
+            video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.mp4
+            video-engine/out/${{ steps.job.outputs.ep }}-cover.jpg
+            video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.srt
+            video-engine/out/${{ steps.job.outputs.ep }}-render.json
           retention-days: 7
 
       - name: 📝 Summary
@@ -166,8 +172,8 @@ jobs:
           cat << 'EOF' >> $GITHUB_STEP_SUMMARY
           # 🎬 Demo Video Render Complete
           
-          **Episode:** `${{ github.event.inputs.episode }}`  
-          **Slug:** `${{ github.event.inputs.slug }}`  
+          **Episode:** `${{ steps.job.outputs.ep }}`  
+          **Slug:** `${{ steps.job.outputs.slug }}`  
           **Theme:** `${{ github.event.inputs.theme }}`  
           **Supersampling:** `${{ github.event.inputs.supersample }}x`  
           **Duration:** ~55 seconds  
@@ -175,31 +181,10 @@ jobs:
           **FPS:** 30  
           
           ## 📦 Outputs
-          - **MP4 Video:** `out/${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}.mp4`
-          - **Cover/Thumbnail:** `out/${{ github.event.inputs.episode }}-cover.jpg`
-          - **Captions (SRT):** `out/${{ github.event.inputs.episode }}-${{ github.event.inputs.slug }}.srt`
-          - **Metadata (JSON):** `out/${{ github.event.inputs.episode }}-render.json`
-          
-          ## ✨ Features Tested
-          - ✅ 2D Flat Vector Motion Graphics Engine v4.1 (optimized)
-          - ✅ 15–20 micro-scenes (3-4s each, propCooldown: 7)
-          - ✅ Auto layouts: hero / split / stat
-          - ✅ 30 geometric icons (CPU-rendered, zero network)
-          - ✅ Kinetic word-by-word captions
-          - ✅ Procedural SFX (whoosh/pop/thud)
-          - ✅ Procedural background music + side-chain ducking
-          - ✅ FFmpeg zoompan camera ken-burns + parallax drift
-          - ✅ CPU-only render (libx264 veryfast CRF 20)
-          
-          ## ⚡ Performance
-          - Frame render: **~36ms** (was ~225ms — 6x faster)
-          - Camera zoom moved to FFmpeg (saves 45ms/frame)
-          - Background + grain baked & cached (saves 105ms/frame)
-          - Icons pre-resized & cached (saves 13ms/frame)
-          - RGB-mode rendering, no alpha conversion (saves 5ms/frame)
-          
-          ## 💰 Cost
-          **$0.00** — No Gemini, no TTS API, no external services used.
+          - **MP4 Video:** `video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.mp4`
+          - **Cover/Thumbnail:** `video-engine/out/${{ steps.job.outputs.ep }}-cover.jpg`
+          - **Captions (SRT):** `video-engine/out/${{ steps.job.outputs.ep }}-${{ steps.job.outputs.slug }}.srt`
+          - **Metadata (JSON):** `video-engine/out/${{ steps.job.outputs.ep }}-render.json`
           
           Artifacts available for download above ▶️
           EOF

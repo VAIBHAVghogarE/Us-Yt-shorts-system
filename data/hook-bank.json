@@ -1896,5 +1896,59 @@
     "views": 8976264,
     "multiple": 3.1,
     "added": "2026-12-18-7"
+  },
+  {
+    "hook": "What keeps a skyscraper from falling during a hurricane?",
+    "type": "Question",
+    "sourceTitle": "How To Keep a Skyscraper From Falling Over",
+    "topic": "Skyscraper structural engineering",
+    "views": 20862797,
+    "multiple": 4.7,
+    "added": "2026-12-18-8"
+  },
+  {
+    "hook": "What is the real difference between HDMI, DP, and USB-C?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "Display port technology explained",
+    "views": 2431893,
+    "multiple": 4.4,
+    "added": "2026-12-18-8"
+  },
+  {
+    "hook": "How is a GPU actually printed using pure light?",
+    "type": "Question",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "Microchip light printing process",
+    "views": 1114394,
+    "multiple": 5.6,
+    "added": "2026-12-18-8"
+  },
+  {
+    "hook": "What hidden science is inside everyday children's toys?",
+    "type": "Question",
+    "sourceTitle": "The Insane Science Hidden in These Toys",
+    "topic": "Toy physics and science",
+    "views": 21170555,
+    "multiple": 4.8,
+    "added": "2026-12-18-8"
+  },
+  {
+    "hook": "What makes a plane disappear and then reappear?",
+    "type": "Question",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "Lost aircraft discovery mystery",
+    "views": 53083577,
+    "multiple": 12,
+    "added": "2026-12-18-8"
+  },
+  {
+    "hook": "What is the best hack for ordering at Chipotle?",
+    "type": "Question",
+    "sourceTitle": "The Chipotle Bowl Ordering Hack 😏",
+    "topic": "Restaurant ordering efficiency",
+    "views": 33082041,
+    "multiple": 10.5,
+    "added": "2026-12-18-8"
   }
 ]

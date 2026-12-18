@@ -27,7 +27,7 @@
   },
   {
     "topic": "Undersea internet cables",
-    "status": "proven",
+    "status": "today",
     "proof": "8.3M on a Short"
   },
   {
@@ -1044,5 +1044,35 @@
     "topic": "Skyscraper tuned mass dampers",
     "status": "today",
     "added": "2026-12-18-7"
+  },
+  {
+    "topic": "Display port technology explained",
+    "status": "proven",
+    "proof": "Display Ports Explained (4.4x)",
+    "added": "2026-12-18-8"
+  },
+  {
+    "topic": "Microchip light printing process",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-18-8"
+  },
+  {
+    "topic": "Toy physics and science",
+    "status": "proven",
+    "proof": "The Insane Science Hidden in These Toys (4.8x)",
+    "added": "2026-12-18-8"
+  },
+  {
+    "topic": "Lost aircraft discovery mystery",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (12x)",
+    "added": "2026-12-18-8"
+  },
+  {
+    "topic": "Restaurant ordering efficiency",
+    "status": "proven",
+    "proof": "The Chipotle Bowl Ordering Hack 😏 (10.5x)",
+    "added": "2026-12-18-8"
   }
 ]

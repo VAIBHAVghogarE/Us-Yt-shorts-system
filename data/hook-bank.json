@@ -1468,5 +1468,109 @@
     "views": 8976247,
     "multiple": 3.1,
     "added": "2026-12-18-3"
+  },
+  {
+    "hook": "How do you track down a lost vehicle anywhere on Earth using only open-source satellite maps?",
+    "type": "Question",
+    "sourceTitle": "I Discovered a Lost Plane",
+    "topic": "satellite mapping tracking",
+    "views": 53082387,
+    "multiple": 12,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "Everyone orders food incorrectly, but this simple restaurant trick doubles your portion instantly.",
+    "type": "List",
+    "sourceTitle": "The Chipotle Bowl Ordering Hack",
+    "topic": "food ordering portion trick",
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "This looks like an ordinary moving staircase, but it is actually a terrifying mechanical trap.",
+    "type": "Myth",
+    "sourceTitle": "The Most Dangerous Escalator In Europe",
+    "topic": "escalator mechanical failure",
+    "views": 8779280,
+    "multiple": 5.9,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "This clever little mechanism solves an annoying everyday problem in the most satisfying way possible.",
+    "type": "Story",
+    "sourceTitle": "My Genius Invention",
+    "topic": "clever everyday invention",
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "This tiny computer processor is manufactured entirely by printing pure light onto a solid silicon disk.",
+    "type": "Myth",
+    "sourceTitle": "How GPUs Are Printed With Light",
+    "topic": "microchip photolithography manufacturing",
+    "views": 1114394,
+    "multiple": 5.6,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "This ordinary children's toy hides a surprisingly brilliant physics trick inside its simple design.",
+    "type": "Story",
+    "sourceTitle": "The Insane Science Hidden in These Toys",
+    "topic": "toy physics mechanism",
+    "views": 21167380,
+    "multiple": 4.8,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "How do massive skyscrapers stay standing and sway safely during violent hurricane winds?",
+    "type": "Question",
+    "sourceTitle": "How To Keep a Skyscraper From Falling Over",
+    "topic": "skyscraper structural engineering",
+    "views": 20862550,
+    "multiple": 4.7,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "Display cables have evolved completely over the years, but what is the real difference between them?",
+    "type": "Question",
+    "sourceTitle": "Display Ports Explained",
+    "topic": "display cables technology",
+    "views": 2431362,
+    "multiple": 4.4,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "This mirror is so impossibly flat that if it were Earth-sized, mountains would barely register on it.",
+    "type": "Shock-number",
+    "sourceTitle": "The Flattest Surface in the World",
+    "topic": "extreme flatness optics",
+    "views": 790396,
+    "multiple": 4,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "Ordinary soap bubbles can reveal the hidden atomic crystal defects inside rigid solid metals.",
+    "type": "Myth",
+    "sourceTitle": "What is edge dislocation?",
+    "topic": "atomic crystal lattice",
+    "views": 5258619,
+    "multiple": 3.5,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "When you zoom deep into a modern microchip, you enter a secret nanoscopic metropolis of billions of switches.",
+    "type": "Story",
+    "sourceTitle": "Zooming Into a CPU (It's Incredible)",
+    "topic": "microchip transistor architecture",
+    "views": 646020,
+    "multiple": 3.2,
+    "added": "2026-12-18-4"
+  },
+  {
+    "hook": "Everyone is upgrading to the newest dual-screen phone, but does the massive price gap actually matter?",
+    "type": "Question",
+    "sourceTitle": "iPhone Duo is here",
+    "topic": "smartphone dual screen",
+    "views": 8976247,
+    "multiple": 3.1,
+    "added": "2026-12-18-4"
   }
 ]

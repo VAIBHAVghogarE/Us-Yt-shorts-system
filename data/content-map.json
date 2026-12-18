@@ -522,7 +522,7 @@
   },
   {
     "topic": "skyscraper earthquake wind protection",
-    "status": "proven",
+    "status": "today",
     "proof": "How To Keep a Skyscraper From Falling Over (3.5x)",
     "added": "2026-12-12"
   },
@@ -895,5 +895,53 @@
     "topic": "Human reaction time versus high speed machinery",
     "status": "today",
     "added": "2026-12-18-3"
+  },
+  {
+    "topic": "satellite mapping tracking",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (12x)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "clever everyday invention",
+    "status": "proven",
+    "proof": "My Genius Invention (undefinedx)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "microchip photolithography manufacturing",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "toy physics mechanism",
+    "status": "proven",
+    "proof": "The Insane Science Hidden in These Toys (4.8x)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "display cables technology",
+    "status": "proven",
+    "proof": "Display Ports Explained (4.4x)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "extreme flatness optics",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "microchip transistor architecture",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.2x)",
+    "added": "2026-12-18-4"
+  },
+  {
+    "topic": "smartphone dual screen",
+    "status": "proven",
+    "proof": "iPhone Duo is here (3.1x)",
+    "added": "2026-12-18-4"
   }
 ]

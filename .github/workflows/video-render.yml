@@ -1,0 +1,207 @@
+name: Video Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_file:
+        description: "Job JSON file to render"
+        required: false
+        default: "video-engine/test_job.json"
+      quality:
+        description: "Render quality (low for CI, high for production)"
+        required: false
+        default: "low"
+        type: choice
+        options: ["low", "high"]
+      episode:
+        description: "Episode ID (e.g., e01)"
+        required: false
+        default: "e01"
+
+  push:
+    paths:
+      - 'video-engine/**'
+      - '.github/workflows/video-render.yml'
+
+  pull_request:
+    paths:
+      - 'video-engine/**'
+      - '.github/workflows/video-render.yml'
+
+env:
+  VIDEO_QUALITY: ${{ github.event.inputs.quality || 'low' }}
+  VIDEO_FORCE_SS: "0"
+  RENDER_WORKERS: "1"
+  KEEP_TMP: "0"
+  TTS_VOICE: "en-US-BrianMultilingualNeural"
+  TTS_RATE: "+4%"
+  ICONIFY_OFFLINE: "1"
+  ICONIFY_TIMEOUT: "5"
+
+jobs:
+  render:
+    name: Render Video (${{ env.VIDEO_QUALITY }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    # Use medium runner for better memory/CPU
+    # For high quality, we may need more resources
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: |
+            video-engine/requirements.txt
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+      
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libcairo2-dev \
+            libpango1.0-dev \
+            libgdk-pixbuf-2.0-dev \
+            libffi-dev \
+            shared-mime-info \
+            fonts-dejavu-core \
+            fonts-liberation2
+      
+      - name: Install Python dependencies
+        run: |
+          cd video-engine
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Install Node dependencies
+        run: npm ci
+      
+      - name: Install Playwright Chromium (for svg2png fallback)
+        run: npx playwright install chromium --with-deps
+        continue-on-error: true
+      
+      - name: Prepare job file
+        id: job
+        run: |
+          JOB_FILE="${{ github.event.inputs.job_file || 'video-engine/test_job.json' }}"
+          if [ ! -f "$JOB_FILE" ]; then
+            echo "Job file $JOB_FILE not found, using test_job.json"
+            JOB_FILE="video-engine/test_job.json"
+          fi
+          echo "job_file=$JOB_FILE" >> $GITHUB_OUTPUT
+      
+      - name: Render video (low quality - fast CI mode)
+        if: env.VIDEO_QUALITY == 'low'
+        run: |
+          cd video-engine
+          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 1
+        env:
+          VIDEO_QUALITY: low
+          VIDEO_WIDTH: 540
+          VIDEO_HEIGHT: 960
+          VIDEO_FPS: 24
+          VIDEO_PRESET: veryfast
+          VIDEO_CRF: 28
+          ICONIFY_OFFLINE: "1"
+          ICONIFY_TIMEOUT: "5"
+      
+      - name: Render video (high quality - production)
+        if: env.VIDEO_QUALITY == 'high'
+        run: |
+          cd video-engine
+          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 2
+        env:
+          VIDEO_QUALITY: high
+          VIDEO_WIDTH: 1080
+          VIDEO_HEIGHT: 1920
+          VIDEO_FPS: 30
+          VIDEO_PRESET: medium
+          VIDEO_CRF: 20
+          VIDEO_FORCE_SS: "1"
+          ICONIFY_OFFLINE: "0"
+          ICONIFY_TIMEOUT: "15"
+      
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.event.inputs.episode || 'e01' }}-${{ env.VIDEO_QUALITY }}
+          path: |
+            video-engine/out/*.mp4
+            video-engine/out/*.srt
+            video-engine/out/*.jpg
+            video-engine/out/*-render.json
+          retention-days: 7
+      
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-logs-${{ github.run_id }}
+          path: |
+            video-engine/out/*.log
+            video-engine/out/_tmp_*/*.log
+          retention-days: 3
+
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: video-engine/requirements.txt
+      
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libcairo2-dev
+      
+      - name: Install Python dependencies
+        run: |
+          cd video-engine
+          pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      
+      - name: Run quick smoke test
+        run: |
+          cd video-engine
+          # Test imports work
+          python3 -c "
+          import render
+          import visual_generator
+          print('Imports OK')
+          # Test font loading
+          f = render.font(24, True)
+          print('Font OK:', f)
+          # Test theme picking
+          import random
+          t = render.pick_theme({}, random.Random(42))
+          print('Theme OK:', t['name'])
+          "
+      
+      - name: Run test suite
+        run: |
+          cd video-engine
+          ICONIFY_OFFLINE=1 python3 test_fixes.py

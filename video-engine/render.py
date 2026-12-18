@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 ╔══════════════════════════════════════════════════════════════════════╗
-║  THE MAYBE LOOP — 2D FLAT VECTOR MOTION GRAPHICS ENGINE v4.1        ║
-║  OPTIMIZED for GitHub Actions: ~3-5 min for 55s @ 1080x1920         ║
+║  THE MAYBE LOOP — ICONIFY LITERAL SCENE VIDEO ENGINE v6.0          ║
+║  Free Iconify 2D flat-vector icons → Full-screen 9:16 scenes       ║
+║  Smooth Ken Burns + Fixed Captions + Soft Audio                    ║
 ╚══════════════════════════════════════════════════════════════════════╝
 """
 from __future__ import annotations
@@ -18,27 +19,40 @@ try:
 except Exception:
     edge_tts = None
 
+# Import our new visual generator
+from visual_generator import (
+    generate_all_scene_visuals,
+    apply_ken_burns_animation,
+    set_render_size,
+    generate_soft_transition_sfx,
+    generate_smooth_music_wav,
+    ensure_word_spacing,
+    build_caption_chunks_fixed,
+    WIDTH, HEIGHT,
+)
+
 # ─────────────────────────── PATHS / CONFIG ───────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent
 ASSETS       = PROJECT_ROOT / "assets"
 LOCAL_FONTS  = ASSETS / "fonts"
 MUSIC_DIR    = ASSETS / "music"
 CACHE_DIR    = PROJECT_ROOT / ".cache"
-ICON_CACHE   = CACHE_DIR / "icons"
-ICON_CACHE.mkdir(parents=True, exist_ok=True)
+SCENE_CACHE  = CACHE_DIR / "scenes"
+SCENE_CACHE.mkdir(parents=True, exist_ok=True)
 
 # Target: 1080x1920 vertical Shorts @ 30fps
-W   = int(os.getenv("VIDEO_WIDTH",  "1080"))
-H   = int(os.getenv("VIDEO_HEIGHT", "1920"))
-FPS = int(os.getenv("VIDEO_FPS",    "30"))
+# CI MODE (default): full quality — GitHub Actions runners handle this fine (~3-5 min).
+# PHONE MODE: set VIDEO_QUALITY=low for lightweight local testing on weak devices.
+if os.getenv("VIDEO_QUALITY", "high").lower() == "low":
+    W   = int(os.getenv("VIDEO_WIDTH",  "540"))
+    H   = int(os.getenv("VIDEO_HEIGHT", "960"))
+    FPS = int(os.getenv("VIDEO_FPS",    "24"))
+else:
+    W   = int(os.getenv("VIDEO_WIDTH",  "1080"))
+    H   = int(os.getenv("VIDEO_HEIGHT", "1920"))
+    FPS = int(os.getenv("VIDEO_FPS",    "30"))
 
-# ── Supersampling ────────────────────────────────────────────────────────
-# Flat-vector art at 1x (1080x1920 native) is already crisp: icons are
-# vector-drawn at 380px and LANCZOS-scaled, text is FreeType-rendered at the
-# final pixel size. Supersampling 2x therefore quadruples render time for
-# only a marginal edge-smoothing gain.
-#   VIDEO_SS / SUPERSAMPLE  -> requested supersample (1 = fast, 2 = sharper)
-#   VIDEO_FORCE_SS=1        -> honour the requested value exactly
+# Supersampling
 SS_REQUESTED = int(os.getenv("VIDEO_SS", os.getenv("SUPERSAMPLE", "1")))
 SS  = SS_REQUESTED
 SS_CAPPED = False
@@ -60,6 +74,11 @@ def _set_geom(w, h, ss):
     SC = min(DW / 1080.0, DH / 1920.0)
     OX = (DW - 1080.0 * SC) / 2.0
     OY = (DH - 1920.0 * SC) / 2.0
+    # Keep the Ken Burns / scene compositor in sync with the render target
+    try:
+        set_render_size(DW, DH)
+    except NameError:
+        pass
 
 _set_geom(W, H, SS)
 
@@ -188,369 +207,7 @@ def pick_theme(job, rng):
         if st: return THEMES[list(THEMES.keys())[sum(ord(c) for c in st) % len(THEMES)]]
     return rng.choice(list(THEMES.values()))
 
-# ─────────────────────── ICON DRAWERS ────────────────────────────────
-ICON_DRAWERS = {}
-
-def icon_drawer(name):
-    def deco(fn):
-        ICON_DRAWERS[name] = fn
-        return fn
-    return deco
-
-class IconCanvas:
-    __slots__ = ("im", "d", "s", "accent", "accent2", "text", "text_dim", "card", "card_border")
-    def __init__(self, size, theme):
-        self.im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        self.d = ImageDraw.Draw(self.im)
-        self.s = size / 100.0
-        self.accent = theme["accent"]
-        self.accent2 = theme["accent2"]
-        self.text = theme["text"]
-        self.text_dim = theme.get("text_dim", (152, 158, 180))
-        self.card = theme["card"]
-        self.card_border = theme["card_border"]
-
-    def _q(self, b):
-        return (b[0] * self.s, b[1] * self.s, b[2] * self.s, b[3] * self.s)
-
-    def rr(self, b, r=6, fill=None, outline=None, w=3):
-        self.d.rounded_rectangle(self._q(b), radius=r * self.s, fill=fill, outline=outline, width=max(1, round(w * self.s)) if outline else 0)
-
-    def el(self, b, fill=None, outline=None, w=3):
-        self.d.ellipse(self._q(b), fill=fill, outline=outline, width=max(1, round(w * self.s)) if outline else 0)
-
-    def poly(self, pts, fill=None, outline=None, w=3):
-        p = [(x * self.s, y * self.s) for x, y in pts]
-        self.d.polygon(p, fill=fill)
-        if outline: self.d.line(p + [p[0]], fill=outline, width=max(1, round(w * self.s)), joint="curve")
-
-    def ln(self, pts, fill=None, w=3):
-        self.d.line([(x * self.s, y * self.s) for x, y in pts], fill=fill, width=max(1, round(w * self.s)), joint="curve")
-
-    def arc(self, b, a0, a1, fill=None, w=4):
-        self.d.arc(self._q(b), a0, a1, fill=fill, width=max(1, round(w * self.s)))
-
-# Geometric icons (abbreviated - same as before)
-@icon_drawer("brain")
-def ic_brain(g):
-    g.el((16, 20, 54, 72), g.accent, g.card_border, 3)
-    g.el((46, 20, 84, 72), g.accent2, g.card_border, 3)
-    g.rr((44, 64, 56, 84), 4, g.accent)
-    g.arc((24, 28, 48, 52), 40, 260, g.accent2, 3)
-    g.arc((52, 30, 76, 54), 120, 340, g.accent, 3)
-    g.ln([(50, 24), (50, 70)], g.accent, 3)
-
-@icon_drawer("bulb")
-def ic_bulb(g):
-    g.el((26, 8, 74, 56), g.accent, g.card_border, 3)
-    g.rr((40, 52, 60, 68), 3, g.card_border)
-    g.rr((42, 68, 58, 78), 2, g.accent2)
-    g.ln([(44, 30), (50, 42), (56, 30)], g.accent2, 3)
-    for a in (-40, 0, 40):
-        r = math.radians(a - 90)
-        g.ln([(50 + 34 * math.cos(r), 32 + 34 * math.sin(r)), (50 + 44 * math.cos(r), 32 + 44 * math.sin(r))], g.accent, 4)
-
-@icon_drawer("phone")
-def ic_phone(g):
-    g.rr((30, 4, 70, 96), 11, g.card)
-    g.rr((34, 12, 66, 84), 5, g.accent)
-    g.rr((44, 7, 56, 10), 2, g.accent2)
-    g.rr((44, 88, 56, 91), 2, g.accent2)
-    for i in range(3):
-        g.rr((38 + i * 10, 20, 44 + i * 10, 26), 2, g.accent)
-    g.rr((38, 34, 62, 52), 3, g.text)
-
-@icon_drawer("laptop")
-def ic_laptop(g):
-    g.rr((18, 18, 82, 62), 4, g.card)
-    g.rr((22, 22, 78, 58), 2, g.accent)
-    g.poly([(10, 64), (90, 64), (96, 76), (4, 76)], g.card_border)
-    g.rr((42, 66, 58, 70), 2, g.accent2)
-
-@icon_drawer("cloud")
-def ic_cloud(g):
-    g.el((18, 42, 56, 78), g.card, g.card_border, 3)
-    g.el((42, 26, 84, 70), g.card, g.card_border, 3)
-    g.rr((20, 56, 82, 78), 12, g.card)
-    g.ln([(22, 78), (80, 78)], g.card_border, 3)
-
-@icon_drawer("wifi")
-def ic_wifi(g):
-    for i, r in enumerate((46, 32, 18)):
-        g.arc((50 - r, 74 - r, 50 + r, 74 + r), 205, 335, g.accent if i < 2 else g.accent2, 7)
-    g.el((44, 68, 56, 80), g.card_border)
-
-@icon_drawer("chip")
-def ic_chip(g):
-    for i in range(4):
-        y = 32 + i * 11
-        g.ln([(14, y), (28, y)], g.card_border, 4)
-        g.ln([(72, y), (86, y)], g.card_border, 4)
-        x = 32 + i * 11
-        g.ln([(x, 14), (x, 28)], g.card_border, 4)
-        g.ln([(x, 72), (x, 86)], g.card_border, 4)
-    g.rr((26, 26, 74, 74), 6, g.card)
-    g.rr((36, 36, 64, 64), 3, g.accent)
-    g.ln([(42, 44), (58, 44)], g.text, 2)
-    g.ln([(42, 52), (52, 52)], g.text, 2)
-
-@icon_drawer("gear")
-def ic_gear(g):
-    for a in range(0, 360, 45):
-        r = math.radians(a)
-        g.el((50 + 34 * math.cos(r) - 8, 50 + 34 * math.sin(r) - 8, 50 + 34 * math.cos(r) + 8, 50 + 34 * math.sin(r) + 8), g.card_border, g.accent, 2)
-    g.el((20, 20, 80, 80), g.card_border, g.accent, 3)
-    g.el((38, 38, 62, 62), g.card, g.accent, 3)
-
-@icon_drawer("heart")
-def ic_heart(g):
-    g.el((16, 22, 52, 58), g.accent)
-    g.el((48, 22, 84, 58), g.accent)
-    g.poly([(18, 44), (82, 44), (50, 88)], g.accent)
-    g.el((26, 30, 38, 42), g.accent2)
-
-@icon_drawer("clock")
-def ic_clock(g):
-    g.el((12, 12, 88, 88), g.card, g.card_border, 5)
-    g.el((46, 46, 54, 54), g.accent)
-    g.ln([(50, 50), (50, 26)], g.text, 4)
-    g.ln([(50, 50), (68, 58)], g.text, 4)
-    for a in range(0, 360, 90):
-        r = math.radians(a)
-        g.ln([(50 + 32 * math.cos(r), 50 + 32 * math.sin(r)), (50 + 38 * math.cos(r), 50 + 38 * math.sin(r))], g.text_dim, 3)
-
-@icon_drawer("money")
-def ic_money(g):
-    g.rr((8, 28, 92, 72), 6, g.accent)
-    g.el((36, 38, 64, 62), (150, 235, 190), g.card_border, 2)
-    g.ln([(50, 40), (50, 60)], (20, 90, 60), 4)
-    g.arc((40, 42, 60, 52), 150, 360, (20, 90, 60), 3)
-
-@icon_drawer("rocket")
-def ic_rocket(g):
-    g.poly([(50, 4), (66, 36), (66, 70), (34, 70), (34, 36)], g.card)
-    g.poly([(34, 52), (18, 78), (34, 70)], g.accent)
-    g.poly([(66, 52), (82, 78), (66, 70)], g.accent2)
-    g.el((42, 32, 58, 48), g.accent, g.card_border, 3)
-    g.poly([(42, 70), (50, 94), (58, 70)], g.accent2, g.accent, 2)
-
-@icon_drawer("eye")
-def ic_eye(g):
-    g.el((8, 30, 92, 70), g.card, g.card_border, 4)
-    g.el((36, 34, 64, 66), g.accent, g.card_border, 2)
-    g.el((44, 42, 56, 58), g.text)
-    g.el((46, 44, 52, 50), g.text_dim)
-    g.arc((8, 20, 92, 62), 200, 340, g.card_border, 4)
-
-@icon_drawer("key")
-def ic_key(g):
-    g.el((18, 26, 54, 62), g.accent2, g.card_border, 4)
-    g.el((30, 38, 42, 50), None, g.card_border, 4)
-    g.rr((50, 38, 88, 50), 2, g.accent2)
-    g.rr((74, 50, 80, 62), 1, g.accent2)
-    g.rr((62, 50, 68, 58), 1, g.accent2)
-
-@icon_drawer("lock")
-def ic_lock(g):
-    g.arc((28, 12, 72, 60), 180, 360, g.card_border, 9)
-    g.rr((22, 44, 78, 88), 8, g.accent2)
-    g.el((44, 56, 56, 68), g.text)
-    g.rr((47, 64, 53, 78), 1, g.text)
-
-@icon_drawer("book")
-def ic_book(g):
-    g.rr((14, 18, 86, 84), 4, g.accent)
-    g.rr((22, 24, 80, 78), 2, g.card)
-    g.ln([(22, 24), (22, 78)], g.card_border, 3)
-    for y in (36, 46, 56, 66):
-        g.ln([(30, y), (72, y)], g.text_dim, 3)
-
-@icon_drawer("magnet")
-def ic_magnet(g):
-    g.arc((20, 16, 80, 76), 180, 360, g.accent, 16)
-    g.rr((20, 46, 36, 80), 2, g.accent)
-    g.rr((64, 46, 80, 80), 2, g.accent2)
-    g.rr((20, 72, 36, 84), 2, g.card_border)
-    g.rr((64, 72, 80, 84), 2, g.card_border)
-
-@icon_drawer("battery")
-def ic_battery(g):
-    g.rr((10, 32, 80, 68), 6, g.card, g.card_border, 3)
-    g.rr((80, 42, 90, 58), 2, g.card_border)
-    g.rr((15, 37, 58, 63), 3, g.accent)
-    g.ln([(64, 44), (70, 50), (64, 56)], g.text, 3)
-
-@icon_drawer("camera")
-def ic_camera(g):
-    g.rr((52, 20, 74, 32), 3, g.card_border)
-    g.rr((12, 30, 88, 80), 8, g.card)
-    g.el((32, 40, 68, 76), g.accent, g.card_border, 4)
-    g.el((42, 50, 58, 66), g.card)
-    g.el((46, 54, 52, 60), g.text_dim)
-    g.el((18, 36, 26, 44), g.accent2)
-
-@icon_drawer("headphones")
-def ic_headphones(g):
-    g.arc((16, 14, 84, 80), 180, 360, g.card_border, 9)
-    g.rr((10, 46, 30, 80), 8, g.accent)
-    g.rr((70, 46, 90, 80), 8, g.accent)
-    g.rr((15, 52, 25, 74), 4, g.text)
-
-@icon_drawer("robot")
-def ic_robot(g):
-    g.ln([(50, 8), (50, 20)], g.card_border, 4)
-    g.el((44, 4, 56, 16), g.accent, g.card_border, 2)
-    g.rr((22, 20, 78, 64), 10, g.card_border)
-    g.el((32, 32, 46, 46), g.accent, g.card_border, 2)
-    g.el((54, 32, 68, 46), g.accent2, g.card_border, 2)
-    g.rr((36, 52, 64, 58), 2, g.card)
-    g.rr((30, 68, 70, 90), 6, g.card_border)
-    g.ln([(22, 74), (12, 84)], g.card_border, 5)
-    g.ln([(78, 74), (88, 84)], g.card_border, 5)
-
-@icon_drawer("car")
-def ic_car(g):
-    g.rr((24, 26, 76, 52), 9, g.accent)
-    g.rr((8, 44, 92, 70), 11, g.accent)
-    g.rr((30, 32, 48, 46), 3, g.accent)
-    g.rr((52, 32, 70, 46), 3, g.accent)
-    g.el((18, 60, 38, 80), g.text)
-    g.el((62, 60, 82, 80), g.text)
-    g.el((24, 66, 32, 74), g.card_border)
-    g.el((68, 66, 76, 74), g.card_border)
-    g.el((84, 50, 92, 58), g.accent2)
-
-@icon_drawer("plane")
-def ic_plane(g):
-    g.poly([(50, 4), (57, 28), (92, 58), (92, 68), (57, 56), (57, 78), (68, 90), (50, 85), (32, 90), (43, 78), (43, 56), (8, 68), (8, 58), (43, 28)], g.card)
-    g.ln([(50, 16), (50, 78)], g.text_dim, 2)
-    g.el((46, 20, 54, 28), g.accent)
-
-@icon_drawer("mouse")
-def ic_mouse(g):
-    g.rr((30, 16, 70, 88), 19, g.card)
-    g.ln([(50, 18), (50, 44)], g.text_dim, 3)
-    g.rr((46, 26, 54, 40), 3, g.accent)
-    g.arc((30, 16, 70, 60), 180, 360, g.text_dim, 2)
-
-@icon_drawer("microwave")
-def ic_microwave(g):
-    g.rr((8, 28, 92, 74), 6, g.card_border)
-    g.rr((14, 34, 64, 68), 3, g.card, g.text_dim, 2)
-    g.rr((18, 38, 60, 64), 2, (60, 80, 100))
-    g.rr((68, 34, 86, 68), 3, g.card_border)
-    g.el((72, 38, 80, 46), g.accent)
-    g.ln([(70, 54), (84, 54)], g.text, 2)
-    g.ln([(70, 60), (84, 60)], g.text, 2)
-
-@icon_drawer("fridge")
-def ic_fridge(g):
-    g.rr((28, 6, 72, 94), 8, g.card)
-    g.ln([(28, 38), (72, 38)], g.card_border, 3)
-    g.rr((61, 15, 66, 31), 2, g.accent)
-    g.rr((61, 44, 66, 62), 2, g.accent)
-    g.rr((33, 12, 41, 32), 3, g.text)
-    g.ln([(32, 88), (68, 88)], g.text_dim, 2)
-
-@icon_drawer("washer")
-def ic_washer(g):
-    g.rr((18, 10, 82, 92), 8, g.card)
-    g.el((28, 34, 72, 78), g.accent, g.card_border, 5)
-    g.el((36, 42, 64, 70), (190, 225, 245))
-    g.ln([(22, 22), (78, 22)], g.text_dim, 3)
-    g.el((66, 14, 74, 22), g.accent2)
-
-@icon_drawer("fan")
-def ic_fan(g):
-    g.el((16, 12, 84, 80), None, g.text_dim, 3)
-    g.el((26, 22, 74, 70), None, g.text_dim, 2)
-    for a in (0, 120, 240):
-        r = math.radians(a)
-        cx, cy = 50, 46
-        pts = [(cx, cy), (cx + 26 * math.cos(r) - 8 * math.sin(r), cy + 26 * math.sin(r) + 8 * math.cos(r)), (cx + 22 * math.cos(r) + 10 * math.sin(r), cy + 22 * math.sin(r) - 10 * math.cos(r))]
-        g.poly(pts, g.accent, g.card_border, 2)
-    g.el((44, 40, 56, 52), g.card_border, g.card_border, 2)
-    g.rr((46, 78, 54, 90), 2, g.card_border)
-    g.rr((32, 88, 68, 94), 3, g.card_border)
-
-@icon_drawer("barcode")
-def ic_barcode(g):
-    g.rr((10, 22, 90, 78), 4, g.card)
-    x = 16
-    for i, w in enumerate([3, 1, 2, 4, 1, 3, 2, 1, 4, 2, 1, 3, 2, 2, 1, 4]):
-        if i % 2 == 0: g.d.rectangle(g._q((x, 28, x + w, 66)), fill=g.text)
-        x += w + 1.4
-    g.ln([(16, 72), (84, 72)], g.text_dim, 2)
-
-@icon_drawer("usb")
-def ic_usb(g):
-    g.rr((40, 8, 60, 26), 2, g.card_border)
-    g.rr((44, 12, 56, 20), 2, (40, 44, 60))
-    g.rr((36, 26, 64, 62), 4, g.card)
-    g.ln([(50, 62), (50, 88)], g.text, 5)
-    g.el((44, 84, 56, 96), g.accent, g.card_border, 2)
-
-@icon_drawer("plug")
-def ic_plug(g):
-    g.ln([(38, 8), (38, 30)], g.card_border, 6)
-    g.ln([(62, 8), (62, 30)], g.card_border, 6)
-    g.rr((28, 28, 72, 58), 8, g.card)
-    g.rr((36, 58, 64, 70), 3, g.text)
-    g.ln([(50, 70), (50, 84), (66, 92)], g.text, 5)
-
-@icon_drawer("tooth")
-def ic_tooth(g):
-    g.rr((24, 14, 76, 58), 18, g.card)
-    g.poly([(28, 50), (38, 90), (48, 56)], g.card)
-    g.poly([(52, 56), (62, 90), (72, 50)], g.card)
-    g.el((32, 22, 44, 36), g.text_dim)
-
-@icon_drawer("pill")
-def ic_pill(g):
-    g.rr((16, 38, 84, 64), 13, g.card)
-    g.rr((16, 38, 50, 64), 13, g.accent)
-    g.ln([(50, 38), (50, 64)], g.text, 3)
-    g.el((24, 44, 34, 52), g.accent2)
-
-@icon_drawer("bottle")
-def ic_bottle(g):
-    g.rr((40, 6, 60, 20), 3, g.accent)
-    g.rr((30, 20, 70, 92), 12, g.accent)
-    g.rr((32, 44, 68, 66), 3, g.text)
-    g.rr((35, 26, 42, 42), 3, g.accent2)
-
-@icon_drawer("mug")
-def ic_mug(g):
-    g.rr((24, 32, 68, 84), 6, g.card)
-    g.arc((68, 42, 92, 72), -90, 90, g.text, 4)
-    g.ln([(32, 48), (62, 48)], g.text, 2)
-
-@icon_drawer("hand")
-def ic_hand(g):
-    g.el((50 - 16, 78 - 16, 50 + 16, 78 + 16), g.card)
-    for dx in (-18, -6, 6, 18):
-        g.rr((50 + dx - 4, 22, 50 + dx + 4, 68), 3, g.card)
-    g.rr((24, 60, 36, 82), 4, g.card)
-    g.el((50 - 8, 78 - 8, 50 + 8, 78 + 8), g.accent)
-
-@icon_drawer("milk")
-def ic_milk(g):
-    g.rr((30, 18, 70, 88), 6, g.card)
-    g.rr((36, 8, 64, 20), 3, g.card)
-    g.ln([(30, 38), (70, 38)], g.text, 3)
-    g.rr((40, 48, 60, 78), 3, g.accent)
-    g.ln([(36, 88), (64, 88)], g.text_dim, 2)
-    g.rr((34, 22, 44, 32), 2, g.text_dim)
-
-def get_icon_image(key: str, px: int, theme: dict) -> Image.Image | None:
-    fn = ICON_DRAWERS.get(key)
-    if fn:
-        g = IconCanvas(px, theme)
-        fn(g)
-        return g.im
-    return None
-
-# ─────────────────────────── SCENE / MICRO-SCENE LOGIC ───────────────────────────
+# ─────────────────────── SCENE SPLITTING ───────────────────────────
 
 def split_into_micro_scenes(full_text: str, target_count: int = 17) -> list[str]:
     sentences = re.split(r'(?<=[.!?])\s+', full_text.strip())
@@ -575,205 +232,66 @@ def split_into_micro_scenes(full_text: str, target_count: int = 17) -> list[str]
         merged[best_i] += " " + merged.pop(best_i + 1)
     return merged[:target_count]
 
-ICON_KEYWORDS = {
-    "brain": ["brain", "mind", "think", "thought", "memory", "psychology", "neuron", "mental", "cognitive", "decision"],
-    "bulb": ["idea", "light", "bulb", "insight", "realize", "discover", "invent", "bright", "eureka", "spark"],
-    "phone": ["phone", "smartphone", "mobile", "screen", "app", "notification", "call", "text", "scroll"],
-    "laptop": ["computer", "laptop", "code", "program", "software", "digital", "online", "internet", "tech", "ai"],
-    "cloud": ["cloud", "server", "data", "storage", "upload", "download", "sync", "backup", "stream"],
-    "wifi": ["wifi", "wireless", "signal", "connection", "network", "bluetooth", "5g", "internet"],
-    "chip": ["chip", "processor", "cpu", "gpu", "silicon", "transistor", "microchip", "hardware", "compute"],
-    "gear": ["gear", "mechanism", "machine", "engine", "mechanical", "system", "process", "automation"],
-    "heart": ["heart", "love", "feeling", "emotion", "passion", "care", "pulse", "beat", "romantic"],
-    "clock": ["time", "clock", "hour", "minute", "second", "timer", "schedule", "deadline", "wait", "delay"],
-    "money": ["money", "dollar", "cost", "price", "pay", "buy", "sell", "profit", "income", "salary", "expensive", "cheap", "worth", "value", "cash", "rich", "poor"],
-    "rocket": ["rocket", "launch", "space", "rocket", "fast", "speed", "accelerate", "takeoff", "mission", "mars"],
-    "eye": ["eye", "see", "look", "watch", "view", "vision", "sight", "glance", "stare", "observe", "notice"],
-    "key": ["key", "unlock", "secret", "password", "access", "open", "solution", "answer", "unlock"],
-    "lock": ["lock", "secure", "security", "protect", "private", "safe", "encrypt", "blocked", "closed"],
-    "book": ["book", "read", "learn", "study", "knowledge", "education", "lesson", "chapter", "page", "library"],
-    "magnet": ["magnet", "magnetic", "attract", "pull", "force", "polarity", "stick", "draw"],
-    "battery": ["battery", "energy", "power", "charge", "recharge", "drain", "dead", "full", "capacity"],
-    "camera": ["camera", "photo", "picture", "image", "video", "record", "capture", "lens", "shot", "film"],
-    "headphones": ["headphones", "music", "audio", "sound", "listen", "podcast", "song", "beat", "earbuds"],
-    "robot": ["robot", "ai", "artificial", "intelligence", "automation", "bot", "android", "machine learning", "algorithm"],
-    "car": ["car", "drive", "vehicle", "traffic", "road", "highway", "commute", "parking", "engine"],
-    "plane": ["plane", "fly", "flight", "airport", "travel", "airline", "pilot", "turbulence", "altitude"],
-    "microwave": ["microwave", "heat", "warm", "cook", "kitchen", "food", "meal", "reheat", "ding"],
-    "fridge": ["fridge", "refrigerator", "cold", "freezer", "ice", "frozen", "cool", "food", "snack"],
-    "washer": ["wash", "laundry", "clean", "detergent", "spin", "cycle", "dirty", "clothes", "fabric"],
-    "fan": ["fan", "cool", "air", "wind", "breeze", "hot", "summer", "circulate", "blade"],
-    "tooth": ["tooth", "teeth", "dental", "brush", "cavity", "dentist", "floss", "smile", "oral"],
-    "pill": ["pill", "medicine", "drug", "tablet", "dose", "prescription", "pharmacy", "swallow", "treatment"],
-    "bottle": ["bottle", "water", "drink", "hydrate", "plastic", "glass", "liquid", "sip", "thirsty"],
-    "mug": ["coffee", "tea", "mug", "caffeine", "morning", "brew", "cup", "hot", "espresso", "latte"],
-    "hand": ["hand", "touch", "finger", "grip", "hold", "wave", "point", "palm", "gesture"],
-    "milk": ["milk", "dairy", "calcium", "cereal", "glass", "pour", "drink", "white"],
-    "plug": ["plug", "outlet", "socket", "charge", "power", "electric", "cord", "cable", "wire"],
-    "usb": ["usb", "drive", "flash", "port", "transfer", "file", "data", "stick", "memory"],
-    "barcode": ["barcode", "scan", "qr", "code", "product", "price", "checkout", "inventory", "tag"],
-}
-
-def pick_icon_for_scene(scene_text: str, used_icons: list[str], cooldown: int = 7) -> str:
-    text_lower = scene_text.lower()
-    scores = {}
-    for icon, keywords in ICON_KEYWORDS.items():
-        if icon in used_icons[-cooldown:]:
-            continue
-        score = sum(text_lower.count(kw) for kw in keywords)
-        if score > 0:
-            scores[icon] = score
-    if scores:
-        return max(scores, key=scores.get)
-    core = ["brain", "bulb", "phone", "laptop", "cloud", "gear", "rocket", "heart", "clock", "money", "eye", "key", "lock", "book", "magnet", "battery", "camera", "headphones", "robot", "car", "plane"]
-    for ic in core:
-        if ic not in used_icons[-cooldown:]:
-            return ic
-    return core[len(used_icons) % len(core)]
-
-# ─────────────────────────── LAYOUT ENGINE ───────────────────────────
-
-LAYOUT_TYPES = ["hero", "split", "stat"]
-
-def pick_layout(scene_text: str, scene_idx: int, total: int) -> str:
-    text_lower = scene_text.lower()
-    if re.search(r'\d+(?:\.\d+)?%|\$\d+|\d+[km]?\b', text_lower) and ("percent" in text_lower or "%" in scene_text or "$" in scene_text or "million" in text_lower or "billion" in text_lower or "thousand" in text_lower):
-        return "stat"
-    if any(w in text_lower for w in ["vs", "versus", "compare", "difference", "left", "right", "myth", "fact", "before", "after", "then", "now", "old", "new", "wrong", "right", "truth", "lie"]):
-        return "split"
-    return "hero"
-
-# ─────────────────────────── MOTION / ANIMATION ───────────────────────────
-
-def slide_in_ease(progress: float, direction: str = "up", overshoot: float = 0.15) -> float:
-    if progress <= 0: return 0
-    if progress >= 1: return 1
-    p = ease_out_back(progress)
-    if direction == "up": return -30 * (1 - p) * (1 + overshoot * math.sin(p * math.pi))
-    if direction == "down": return 30 * (1 - p) * (1 + overshoot * math.sin(p * math.pi))
-    if direction == "left": return -40 * (1 - p) * (1 + overshoot * math.sin(p * math.pi))
-    if direction == "right": return 40 * (1 - p) * (1 + overshoot * math.sin(p * math.pi))
-    return 0
-
-def pop_scale(progress: float, max_scale: float = 1.15) -> float:
-    if progress <= 0: return 0.5
-    if progress >= 1: return 1.0
-    return 0.5 + 0.5 * ease_out_elastic(progress) * (max_scale - 1) / 0.15
-
-def grid_parallax(t: float, speed: float = 0.02, amplitude: float = 15) -> tuple[float, float]:
-    return (math.sin(t * speed) * amplitude, math.cos(t * speed * 0.7) * amplitude * 0.6)
-
-def camera_shake(t: float, intensity: float, frequency: float = 15) -> tuple[float, float]:
-    if intensity <= 0: return (0, 0)
-    return (math.sin(t * frequency) * intensity * 2, math.cos(t * frequency * 1.3) * intensity * 1.5)
-
 # ─────────────────────────── CAPTIONS ───────────────────────────
 
 def build_word_chunks(words: list[dict], max_chars: int = 28, max_words: int = 4, max_gap: float = 0.45) -> list[dict]:
-    groups, cur = [], []
-    NO_BREAK_AFTER = {"at", "the", "a", "an", "to", "of", "in", "on", "for", "with", "your", "you", "is", "and", "or", "but"}
-    for w in words:
-        if cur:
-            gap = w["start"] - cur[-1]["end"]
-            joined = " ".join([c["word"] for c in cur] + [w["word"]])
-            last = cur[-1]["word"].strip(".,!?").lower()
-            if last in NO_BREAK_AFTER and len(cur) < max_words + 1:
-                pass
-            elif gap > max_gap or len(cur) >= max_words or len(joined) > max_chars:
-                groups.append(cur); cur = []
-        cur.append(w)
-        if re.search(r"[.!?]$", w["word"]) and len(cur) >= 2:
-            groups.append(cur); cur = []
-    if cur: groups.append(cur)
-    out = []
-    for k, g in enumerate(groups):
-        st, en = g[0]["start"], g[-1]["end"]
-        nxt = groups[k + 1][0]["start"] if k + 1 < len(groups) else en + 0.8
-        out.append({"words": g, "start": st, "end": en, "show_end": min(nxt, en + 0.9)})
-    return out
+    """Fixed version with proper word spacing."""
+    return build_caption_chunks_fixed(words, max_chars, max_words, max_gap)
 
-# ─────────────────────────── SFX GENERATION ───────────────────────────
+# ─────────────────────────── FRAME RENDERING ───────────────────────────
 
-def generate_sfx_wav(events: list[dict], duration: float, path: Path, sr: int = 44100):
-    n = int(duration * sr) + sr // 2
-    buf = np.zeros(n, np.float32)
-    rng = np.random.default_rng(42)
-    for e in events:
-        st = int(max(0, e["start"] - 0.05) * sr)
-        L = int(0.3 * sr)
-        if st + L > n: L = n - st
-        if L <= 0: continue
-        tt = np.arange(L) / sr
-        env = np.exp(-((tt - 0.08) / 0.07) ** 2)
-        noise = rng.normal(0, 1, L).astype(np.float32)
-        sweep = np.zeros(L, np.float32); acc = 0.0
-        for k in range(L):
-            a = 0.03 + 0.4 * (k / L)
-            acc = acc * (1 - a) + noise[k] * a
-            sweep[k] = acc
-        pop = np.sin(2 * np.pi * (600 - 350 * tt / 0.3) * tt) * np.exp(-tt * 18)
-        thud = np.sin(2 * np.pi * 80 * tt) * np.exp(-tt * 25)
-        if e.get("layout") == "stat":
-            sig = sweep * env * 1.8 + pop * 0.25 + thud * 0.4
-        elif e.get("layout") == "split":
-            sig = sweep * env * 1.5 + pop * 0.35
-        else:
-            sig = sweep * env * 1.2 + pop * 0.3
-        buf[st:st+L] += sig.astype(np.float32)
-    buf = np.clip(buf, -1, 1) * 0.4
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        wf.writeframes((buf * 32767).astype(np.int16).tobytes())
+# Background cache (static base without particles)
+_BG_BASE_CACHE = {}  # (theme_name, seed) -> base Image
 
-def generate_music_wav(duration: float, path: Path, seed: int, sr: int = 44100):
-    n = int(duration * sr)
-    buf = np.zeros(n, np.float32)
-    chords = [
-        [220.0, 329.63, 440.0],
-        [174.61, 261.63, 349.23],
-        [130.81, 261.63, 329.63],
-        [196.00, 293.66, 392.00],
-    ]
-    chord_dur = duration / len(chords)
-    for ci, chord in enumerate(chords):
-        start = int(ci * chord_dur * sr)
-        end = min(n, int((ci + 1) * chord_dur * sr))
-        L = end - start
-        if L <= 0: continue
-        tt = np.arange(L) / sr
-        env = np.exp(-tt * 0.8) * (1 - tt / (L/sr)) ** 0.5
-        sig = np.zeros(L, np.float32)
-        for freq in chord:
-            sig += np.sin(2 * np.pi * freq * tt) * 0.3
-            sig += np.sin(2 * np.pi * freq * 2 * tt) * 0.1
-        pad_freq = chord[0] / 2
-        sig += np.sin(2 * np.pi * pad_freq * tt) * 0.15
-        buf[start:end] += sig * env
+# Worker globals (minimal - only what's needed per frame)
+CTX = None
+THEME = MOOD = TITLE = HANDLE = TTXT = None
+BURN = CTA = TOTAL = 0
+FPS_GLOBAL = 30
+SCENES = []
+CAPTION_CHUNKS = []
+SCENE_IMAGE_PATHS = {}  # scene_idx -> image path (lazy load)
+CAPTION_LAYOUTS = []
+WORDS = []
+ENV = ENVV = FW = SPEAK = BLINK = PUNCH = CUME = None
+FRAME_SCENE_IDX = None
+MEASURE_DRAW = None
+
+# Scene image cache (per worker, LRU)
+_SCENE_IMG_CACHE = {}
+_MAX_SCENE_CACHE = 8
+
+def _load_scene_image(scene_idx: int) -> Image.Image | None:
+    """Lazy load scene image with LRU cache."""
+    if scene_idx in _SCENE_IMG_CACHE:
+        return _SCENE_IMG_CACHE[scene_idx]
     
-    kick_times = np.arange(0, duration, 0.5)
-    for kt in kick_times:
-        idx = int(kt * sr)
-        if idx + int(0.15 * sr) < n:
-            ktt = np.arange(int(0.15 * sr)) / sr
-            kick = np.sin(2 * np.pi * (120 - 80 * ktt / 0.15) * ktt) * np.exp(-ktt * 30)
-            buf[idx:idx+len(kick)] += kick * 0.3
+    img_path = SCENE_IMAGE_PATHS.get(scene_idx)
+    if not img_path or not Path(img_path).exists():
+        return None
     
-    buf = np.clip(buf, -1, 1) * 0.12
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        wf.writeframes((buf * 32767).astype(np.int16).tobytes())
+    try:
+        img = Image.open(img_path).convert("RGB")
+        if img.size != (W, H):
+            img = img.resize((W, H), Image.Resampling.LANCZOS)
+    except Exception as e:
+        print(f"[ENGINE] Failed to load scene image {scene_idx}: {e}")
+        return None
+    
+    # LRU eviction
+    if len(_SCENE_IMG_CACHE) >= _MAX_SCENE_CACHE:
+        _SCENE_IMG_CACHE.pop(next(iter(_SCENE_IMG_CACHE)))
+    
+    _SCENE_IMG_CACHE[scene_idx] = img
+    return img
 
-# ─────────────────────────── BACKGROUNDS (OPTIMIZED) ───────────────────────────
-
-# Pre-computed static background elements (gradient, vignette, grid base, grain)
-_BG_STATIC_CACHE = {}
-
-def _make_static_bg(theme: dict) -> Image.Image:
-    """Create static background (gradient + vignette + grid + baked grain) once per theme."""
-    key = f"static_{theme['name']}_{DW}x{DH}"
-    hit = _BG_STATIC_CACHE.get(key)
-    if hit is not None:
-        return hit
+def _get_bg_base(theme: dict, seed: str | int) -> Image.Image:
+    """Get or create cached static background base (gradient + grid + glow + grain)."""
+    key = (theme["name"], hash(str(seed)) & 0x7fffffff)
+    if key in _BG_BASE_CACHE:
+        return _BG_BASE_CACHE[key]
+    
+    seed_int = hash(str(seed)) & 0x7fffffff
     
     # Gradient
     gy_1d = np.linspace(0, 1, DH, dtype=np.float32)[:, None]
@@ -803,111 +321,50 @@ def _make_static_bg(theme: dict) -> Image.Image:
     glow = np.exp(-d2 * 2.5)[:, :, None] * np.array(theme["accent"], np.float32)[None, None, :] * 0.08
     arr += glow
     
-    # Bake film grain into the base (saves a full-frame composite every frame)
+    # Bake film grain into the base
     if GRAIN_ON:
         gn = np.random.default_rng(7).integers(0, 255, (max(2, DH // 2), max(2, DW // 2)), dtype=np.uint8)
         ga = Image.fromarray(gn, "L").resize((DW, DH), Image.Resampling.NEAREST).point(lambda v: 8 if v > 180 else 0)
         arr += np.asarray(ga, dtype=np.float32)[:, :, None]
     
-    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
-    _BG_STATIC_CACHE[key] = img
-    return img
+    base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+    
+    # Limit cache size
+    if len(_BG_BASE_CACHE) >= 16:
+        _BG_BASE_CACHE.clear()
+    _BG_BASE_CACHE[key] = base
+    return base
 
 def make_background(theme: dict, seed: str | int, frame_idx: int, total_frames: int) -> Image.Image:
-    """Fast background: cached static base + direct particle draw (no blur pass)."""
-    seed_int = hash(str(seed)) & 0x7fffffff
+    """Fast background: cached static base + direct particle draw."""
+    base = _get_bg_base(theme, seed).copy()
     
-    base = _make_static_bg(theme).copy()
-    
-    # Draw particles DIRECTLY on the base (avoids full-size alpha_composite + blur)
+    # Draw particles directly on the base (only dynamic part)
     d = ImageDraw.Draw(base, "RGBA")
-    rng = random.Random(seed_int + frame_idx)
+    rng = random.Random((hash(str(seed)) & 0x7fffffff) + frame_idx)
     for _ in range(14):
         x = rng.randint(0, DW)
         y = rng.randint(0, DH)
         r = rng.randint(max(1, int(S(2))), max(2, int(S(4))))
         a = rng.randint(10, 40)
         c = rng.choice([theme["accent"], theme["accent2"], theme["text"]])
-        # Soft bokeh: 3 concentric circles instead of a full-image blur
         d.ellipse((x - r * 2, y - r * 2, x + r * 2, y + r * 2), fill=(*c, a // 4))
         d.ellipse((x - r * 1.4, y - r * 1.4, x + r * 1.4, y + r * 1.4), fill=(*c, a // 2))
         d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, a))
     return base
 
-_GRAIN_IMG = None
-_GRAIN_TILES = []   # Pre-rendered grain tiles at different offsets
-
-def make_grain() -> Image.Image:
-    global _GRAIN_IMG
-    if _GRAIN_IMG is not None:
-        return _GRAIN_IMG
-    n = np.random.default_rng(7).integers(0, 255, (max(2, DH // 2), max(2, DW // 2)), dtype=np.uint8)
-    a = Image.fromarray(n, "L").resize((DW, DH), Image.Resampling.NEAREST).point(lambda v: 8 if v > 180 else 0)
-    g = Image.new("RGBA", (DW, DH), (255, 255, 255, 0))
-    g.putalpha(a)
-    _GRAIN_IMG = g
-    return g
-
-def grain_overlay(i: int) -> Image.Image:
-    """Cheap grain: tile the cached grain (no per-frame full-image offset)."""
-    g = make_grain()
-    # Crop a region instead of offsetting the whole image (2x faster)
-    ox = (i * 37) % DW
-    oy = (i * 53) % DH
-    tw_, th_ = min(DW, 512), min(DH, 512)
-    return g.crop((ox, oy, ox + tw_, oy + th_))
-
-# ─────────────────────────── FRAME RENDERING (OPTIMIZED) ───────────────────────────
-
-# Worker globals (minimal)
-CTX = None
-THEME = MOOD = TITLE = HANDLE = TTXT = None
-BURN = CTA = TOTAL = 0
-FPS_GLOBAL = 30
-SCENES = []
-CAPTION_CHUNKS = []
-LAYOUTS = []
-SCENE_ICONS = []
-SCENE_ICON_IMGS = {}
-CAPTION_LAYOUTS = []
-WORDS = []
-ENV = ENVV = FW = SPEAK = BLINK = PUNCH = CUME = None
-FRAME_SCENE_IDX = []
-# Pre-resized icons for pop animation
-ICON_SCALES = {}
-MEASURE_DRAW = None
-# Cache of resized icons: (icon_key, px) -> Image
-_ICON_RESIZED = {}
-
-def _icon_at(icon_key: str, px: int):
-    """Get a cached resized icon. Returns (image, shadow) or (None, None).
-    Sizes are quantised to 16px steps so the cache stays bounded (elastic pop
-    would otherwise request a new size every single frame)."""
-    if px < 16: px = 16
-    px = ((px + 8) // 16) * 16
-    key = (icon_key, px)
-    hit = _ICON_RESIZED.get(key)
-    if hit is not None:
-        return hit
-    base = ICON_SCALES.get(icon_key)
-    if base is None:
-        return None, None
-    im = base.resize((px, px), Image.Resampling.LANCZOS)
-    # Pre-build the blurred shadow once per size
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(max(2, int(S(4))))).point(lambda v: int(v * 0.4)))
-    _ICON_RESIZED[key] = (im, sh)
-    return im, sh
-
 def _init_worker(ctx):
     global CTX, THEME, MOOD, TITLE, HANDLE, TTXT, BURN, CTA, TOTAL, FPS_GLOBAL
-    global SCENES, CAPTION_CHUNKS, LAYOUTS, SCENE_ICONS, SCENE_ICON_IMGS
-    global CAPTION_LAYOUTS, WORDS, ENV, ENVV, FW, SPEAK, BLINK, PUNCH, CUME
-    global FRAME_SCENE_IDX, ICON_SCALES, MEASURE_DRAW
+    global SCENES, CAPTION_CHUNKS, SCENE_IMAGE_PATHS, CAPTION_LAYOUTS, WORDS
+    global ENV, ENVV, FW, SPEAK, BLINK, PUNCH, CUME
+    global FRAME_SCENE_IDX, MEASURE_DRAW
+    global _SCENE_IMG_CACHE, _BG_BASE_CACHE
     
     CTX = ctx
     _set_geom(ctx["w"], ctx["h"], ctx["ss"])
     _FCACHE.clear(); _FPATH.clear()
+    _SCENE_IMG_CACHE.clear()
+    _BG_BASE_CACHE.clear()
     
     THEME, MOOD = ctx["theme"], ctx["mood"]
     TITLE, HANDLE = ctx["title"], ctx["handle"]
@@ -918,16 +375,15 @@ def _init_worker(ctx):
     WORDS = ctx["words"]
     SCENES = ctx["scenes"]
     CAPTION_CHUNKS = ctx["caption_chunks"]
-    LAYOUTS = ctx["layouts"]
-    SCENE_ICONS = ctx["scene_icons"]
     
-    # Pre-render icons at BASE size only (resize on-the-fly with LANCZOS is fast enough)
-    ICON_SCALES = {}
-    base_px = int(round(380 * SC))
-    for icon_key in set(SCENE_ICONS):
-        im = get_icon_image(icon_key, base_px, THEME)
-        if im:
-            ICON_SCALES[icon_key] = im
+    # Store image paths for lazy loading (not the images themselves)
+    SCENE_IMAGE_PATHS = {}
+    for idx, scene in enumerate(SCENES):
+        img_path = scene.get("image_path")
+        if img_path and Path(img_path).exists():
+            SCENE_IMAGE_PATHS[idx] = img_path
+        else:
+            SCENE_IMAGE_PATHS[idx] = None
     
     # Pre-compute caption layouts
     MEASURE_DRAW = ImageDraw.Draw(Image.new("RGB", (8, 8)))
@@ -937,13 +393,10 @@ def _init_worker(ctx):
     FRAME_SCENE_IDX = np.zeros(TOTAL, dtype=np.int32)
     scene_starts = np.array([s["start"] for s in SCENES])
     scene_ends = np.array([s["end"] for s in SCENES])
-    for i in range(TOTAL):
-        t = i / FPS_GLOBAL
-        # Binary search would be faster but linear is fine for ~20 scenes
-        for j, (st, en) in enumerate(zip(scene_starts, scene_ends)):
-            if st <= t < en:
-                FRAME_SCENE_IDX[i] = j
-                break
+    frame_times = np.arange(TOTAL) / FPS_GLOBAL
+    for j, (st, en) in enumerate(zip(scene_starts, scene_ends)):
+        mask = (frame_times >= st) & (frame_times < en)
+        FRAME_SCENE_IDX[mask] = j
     
     # Title text for HUD
     f = font(36, True)
@@ -979,169 +432,35 @@ def render_frame(i):
     e = ENVV[i]
     scene_idx = int(FRAME_SCENE_IDX[i])
     scene = SCENES[scene_idx]
-    layout_type = LAYOUTS[scene_idx]
-    icon_key = SCENE_ICONS[scene_idx]
     
     scene_prog = clamp((t - scene["start"]) / max(0.001, scene["end"] - scene["start"]), 0, 1)
     trans_in = clamp(scene_prog / 0.15, 0, 1) if scene_prog < 0.15 else 1
     trans_out = clamp((1 - scene_prog) / 0.12, 0, 1) if scene_prog > 0.88 else 1
     visible = trans_in * trans_out
     
-    shake_intensity = 0
-    if scene_prog < 0.1 or (scene_prog > 0.9 and scene_idx < len(SCENES) - 1):
-        shake_intensity = (1 - scene_prog * 10) * 3 if scene_prog < 0.1 else (scene_prog - 0.9) * 30
+    # Get scene base image (pre-composed with icons) - lazy load
+    base_img = _load_scene_image(scene_idx)
     
-    # Background (cached static base + direct particle draw)
-    img = make_background(THEME, scene["bg_seed"], i, TOTAL)
+    # Apply Ken Burns animation to the scene
+    if base_img is not None:
+        # Use a deterministic seed for animation
+        anim_seed = hash(f"{scene_idx}-{scene['text'][:20]}") & 0x7fffffff
+        img = apply_ken_burns_animation(base_img, scene_prog, scene_idx, anim_seed)
+    else:
+        # Fallback: plain background
+        img = make_background(THEME, scene["bg_seed"], i, TOTAL)
+    
     d = ImageDraw.Draw(img, "RGBA")
-    
-    gx, gy = grid_parallax(t, 0.015, S(12))
-    shake_x, shake_y = camera_shake(t, shake_intensity)
-    cx, cy = X(540) + gx + shake_x, Y(960) + gy + shake_y
-    
-    if layout_type == "hero":
-        render_hero_layout(img, d, scene, icon_key, cx, cy, scene_prog, visible, e)
-    elif layout_type == "split":
-        render_split_layout(img, d, scene, icon_key, cx, cy, scene_prog, visible, e)
-    elif layout_type == "stat":
-        render_stat_layout(img, d, scene, icon_key, cx, cy, scene_prog, visible, e)
     
     if BURN:
         render_captions(img, d, i, t, visible)
     
     render_hud(img, d, i, t, e)
     
-    # NOTE: camera ken-burns / parallax drift is applied in FFmpeg (zoompan) —
-    # doing it in Python cost ~45ms/frame, in FFmpeg it costs ~3ms/frame.
     if SS == 1:
         return img.tobytes()
     out = img.resize((W, H), Image.Resampling.BOX)
     return out.tobytes()
-
-# OPTIMIZED LAYOUT FUNCTIONS - avoid redundant calculations
-def render_hero_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
-    if icon_key not in ICON_SCALES: return
-    
-    pop = pop_scale(prog * visible, 1.2)
-    slide_y = slide_in_ease(prog * visible, "up", 0.2) * visible
-    float_y = math.sin(prog * 6.28 + scene["phase"]) * S(8) * energy * visible
-    
-    px = int(round(380 * SC * pop))
-    im, sh = _icon_at(icon_key, px)
-    if im is None: return
-    
-    glow_r = px * 0.7
-    glow_alpha = int(60 * visible * (0.5 + 0.5 * math.sin(prog * 4)))
-    d.ellipse((cx - glow_r, cy + slide_y + float_y - glow_r, cx + glow_r, cy + slide_y + float_y + glow_r),
-              fill=(*THEME["accent"], glow_alpha))
-    
-    for k in range(3):
-        r_ring = px * 0.55 + k * S(8) + math.sin(prog * 10 + k * 2) * S(3)
-        a_ring = int(120 * visible * (1 - k * 0.25))
-        d.arc((cx - r_ring, cy + slide_y + float_y - r_ring, cx + r_ring, cy + slide_y + float_y + r_ring),
-              prog * 360 + k * 120, prog * 360 + k * 120 + 90,
-              fill=(*THEME["accent"], a_ring), width=LW(3))
-    
-    # Shadow (pre-blurred, modulate alpha by fading the mask only)
-    if visible < 0.999:
-        sh_mask = sh.getchannel("A").point(lambda v: int(v * visible))
-        sh2 = Image.new("RGB", sh.size, (0, 0, 0))
-        img.paste(sh2, (int(cx - px/2 + S(6)), int(cy + slide_y + float_y - px/2 + S(10))), sh_mask)
-    else:
-        sh_mask = sh.getchannel("A")
-        img.paste(Image.new("RGB", sh.size, (0, 0, 0)),
-                  (int(cx - px/2 + S(6)), int(cy + slide_y + float_y - px/2 + S(10))), sh_mask)
-    
-    if visible < 0.999:
-        im_mask = im.getchannel("A").point(lambda v: int(v * visible))
-        img.paste(im.convert("RGB"), (int(cx - px/2), int(cy + slide_y + float_y - px/2)), im_mask)
-    else:
-        img.paste(im.convert("RGB"), (int(cx - px/2), int(cy + slide_y + float_y - px/2)), im.getchannel("A"))
-    
-    if visible > 0.5:
-        label = scene.get("label", "").upper()
-        if label:
-            f = font(22, True)
-            wpx = tw(d, label, f) + S(24)
-            ly = cy + slide_y + float_y + px * 0.6
-            d.rounded_rectangle((cx - wpx/2, ly - S(14), cx + wpx/2, ly + S(14)), radius=S(12),
-                                fill=(8, 11, 22, int(220 * visible)),
-                                outline=(*THEME["accent"], int(200 * visible)), width=LW(2))
-            text_at(d, cx, ly, label, f, (*THEME["text"], int(255 * visible)), "mm")
-
-def render_split_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
-    if icon_key not in ICON_SCALES: return
-    
-    panel_w = int(420 * SC)
-    panel_h = int(480 * SC)
-    gap = S(30)
-    left_x = cx - panel_w - gap // 2
-    right_x = cx + gap // 2
-    panel_y = cy - panel_h // 2 + slide_in_ease(prog * visible, "up") * visible
-    
-    left_label = scene.get("left_label", "MYTH").upper()
-    right_label = scene.get("right_label", "FACT").upper()
-    
-    for px, label in [(left_x, left_label), (right_x, right_label)]:
-        panel_alpha = int(200 * visible)
-        d.rounded_rectangle((px, panel_y, px + panel_w, panel_y + panel_h), radius=S(24),
-                            fill=(*THEME["card"], panel_alpha),
-                            outline=(*THEME["card_border"], int(180 * visible)), width=LW(3))
-        
-        bar_h = S(6)
-        d.rounded_rectangle((px + S(8), panel_y + S(8), px + panel_w - S(8), panel_y + S(8) + bar_h),
-                            radius=S(3), fill=(*THEME["accent"], int(255 * visible)))
-        
-        fl = font(20, True)
-        text_at(d, px + panel_w // 2, panel_y + S(36), label, fl,
-                (*THEME["accent"], int(255 * visible)), "mm")
-        
-        pop = pop_scale(prog * visible, 1.15)
-        ipx = int(round(200 * SC * pop))
-        im, _ = _icon_at(icon_key, ipx)
-        if im is None: continue
-        ix = px + panel_w // 2 - ipx // 2
-        iy = panel_y + panel_h // 2 - ipx // 2 + math.sin(prog * 4) * S(5)
-        img.paste(im.convert("RGB"), (int(ix), int(iy)), im.getchannel("A"))
-
-def render_stat_layout(img, d, scene, icon_key, cx, cy, prog, visible, energy):
-    stat_text = scene.get("stat_text", "")
-    stat_label = scene.get("stat_label", "").upper()
-    
-    count_prog = ease_out_cubic(prog) * visible
-    display_text = stat_text
-    
-    card_w = int(700 * SC)
-    card_h = int(380 * SC)
-    card_x = cx - card_w // 2
-    card_y = cy - card_h // 2 + slide_in_ease(prog * visible, "up") * visible
-    
-    d.rounded_rectangle((card_x, card_y, card_x + card_w, card_y + card_h), radius=S(28),
-                        fill=THEME["stat_bg"], outline=THEME["stat_border"], width=LW(4))
-    
-    fn = font(72, True)
-    text_at(d, cx, card_y + card_h * 0.38, display_text, fn,
-            (*THEME["accent"], int(255 * visible)), "mm",
-            LW(3), (0, 0, 0, int(200 * visible)))
-    
-    fl = font(24, False)
-    text_at(d, cx, card_y + card_h * 0.62, stat_label, fl,
-            (*THEME["text_dim"], int(255 * visible)), "mm")
-    
-    if icon_key in ICON_SCALES:
-        pop = pop_scale(prog * visible, 1.1)
-        ipx = int(round(120 * SC * pop))
-        im, _ = _icon_at(icon_key, ipx)
-        if im is not None:
-            ix = cx - ipx // 2
-            iy = card_y + card_h - ipx - S(20)
-            img.paste(im.convert("RGB"), (int(ix), int(iy)), im.getchannel("A"))
-    
-    if visible > 0.3:
-        ring_r = int(S(180) * count_prog)
-        ring_a = int(180 * visible * (1 - count_prog))
-        d.ellipse((cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r),
-                  outline=(*THEME["accent"], ring_a), width=LW(4))
 
 def render_captions(img, d, i, t, visible):
     chunk_idx = -1
@@ -1174,10 +493,12 @@ def render_captions(img, d, i, t, visible):
     left = (DW - wid) / 2
     top = bottom - hei
     
+    # Dark translucent pill backdrop
     d.rounded_rectangle((left, top, left + wid, bottom), radius=S(24),
                         fill=(6, 8, 18, int(235 * fade)),
                         outline=(*THEME["accent"], int(180 * fade)), width=LW(3))
     
+    # Accent indicator bar at top
     d.rounded_rectangle((left + S(20), top + S(6), left + wid - S(20), top + S(10)),
                         radius=S(3), fill=(*THEME["accent"], int(160 * fade)))
     
@@ -1191,13 +512,19 @@ def render_captions(img, d, i, t, visible):
         for wi in ln["words"]:
             x = x0 + wi["x"]
             if wi["i"] == act:
+                # Active word: yellow/cyan highlight with pop animation
                 pop = clamp((t - c["words"][wi["i"]]["start"]) / 0.1, 0, 1)
                 pop_eased = ease_out_back(pop)
+                
+                # Highlight pill behind active word
                 d.rounded_rectangle((x - S(10), y - lay["lh"] * 0.5, x + wi["w"] + S(10), y + lay["lh"] * 0.5),
                                     radius=S(12), fill=(*THEME["accent"], int(70 * fade)))
+                
+                # Active word in accent color, bold, slightly raised
                 text_at(d, x + wi["w"] / 2, y - S(2) * pop_eased, wi["text"], fa,
                         (*THEME["accent"], int(255 * fade)), "mm", LW(3), (0, 0, 0, int(255 * fade)))
             else:
+                # Inactive words: white (spoken) or dim (upcoming)
                 col = THEME["text"] if wi["i"] < act else THEME["text_dim"]
                 text_at(d, x + wi["w"] / 2, y, wi["text"], fr,
                         (*col, int(255 * fade)), "mm", LW(2), (0, 0, 0, int(220 * fade)))
@@ -1245,35 +572,25 @@ def _render_frame_bytes(i):
 
 # ─────────────────────────── THUMBNAIL / COVER ───────────────────────────
 
-def make_cover(path, seed, theme, title, handle, scenes, scene_icons, layouts):
+def make_cover(path, seed, theme, title, handle, scenes):
+    # Use first scene image if available, otherwise generate placeholder
     bg = make_background(theme, seed, 0, 1)
     img = bg.copy()
     d = ImageDraw.Draw(img, "RGBA")
     
-    hero_idx = 0
-    for i, (sc, lay) in enumerate(zip(scenes, layouts)):
-        if lay == "hero":
-            hero_idx = i
-            break
+    # Try to use first scene image
+    if scenes and scenes[0].get("image_path"):
+        try:
+            scene_img = Image.open(scenes[0]["image_path"]).convert("RGB")
+            if scene_img.size != (W, H):
+                scene_img = scene_img.resize((W, H), Image.Resampling.LANCZOS)
+            img.paste(scene_img, (0, 0))
+        except Exception:
+            pass
     
-    scene = scenes[hero_idx]
-    icon_key = scene_icons[hero_idx]
-    layout_type = layouts[hero_idx]
-    
-    cx, cy = X(540), Y(800)
-    
-    if layout_type == "hero":
-        render_hero_layout(img, d, scene, icon_key, cx, cy, 1.0, 1.0, 0.7)
-    elif layout_type == "split":
-        render_split_layout(img, d, scene, icon_key, cx, cy, 1.0, 1.0, 0.7)
-    elif layout_type == "stat":
-        render_stat_layout(img, d, scene, icon_key, cx, cy, 1.0, 1.0, 0.7)
-    
-    if SS != 1:
-        img = img.resize((W, H), Image.Resampling.LANCZOS)
     d2 = ImageDraw.Draw(img, "RGBA")
     
-    # Dark gradient bottom (vectorized)
+    # Dark gradient bottom
     grad_arr = np.linspace(0, 1, H)[:, None]
     grad_arr = np.clip((grad_arr - 0.5) / 0.3, 0, 1) * 240
     grad = Image.fromarray(grad_arr.astype(np.uint8), "L")
@@ -1421,7 +738,6 @@ async def run(job, args):
     if not shutil.which("ffmpeg"):
         raise RuntimeError("FFmpeg not found in PATH.")
     
-    # Job-level supersample honours the CI-fast cap unless VIDEO_FORCE_SS=1
     job_ss = int(args.ss or job.get("supersample", SS) or SS)
     eff_ss = job_ss
     if eff_ss > 1 and os.getenv("VIDEO_FORCE_SS", "0") != "1":
@@ -1450,21 +766,22 @@ async def run(job, args):
     handle = str(job.get("handle", "")).strip()
     cta    = bool(job.get("cta", True))
     caps   = job.get("captions") or {}
-    pc     = job.get("props") or {}
     
     mp3, wav = tmp / "voice.mp3", tmp / "voice.wav"
-    raw_vid, sfx_wav = tmp / "video_only.mp4", tmp / "sfx.wav"
+    raw_vid = tmp / "video_only.mp4"
+    sfx_wav = tmp / "sfx.wav"
     music_wav = tmp / "music.wav"
     final  = out_dir / f"{ep}-{slug}.mp4"
     cover  = out_dir / f"{ep}-cover.jpg"
     srt    = out_dir / f"{ep}-{slug}.srt"
     metaj  = out_dir / f"{ep}-render.json"
     
-    print(f"[ENGINE v4.1] {W}x{H}@{FPS_GLOBAL} SS={SS}"
+    print(f"[ENGINE v6.0] {W}x{H}@{FPS_GLOBAL} SS={SS}"
           + (f" (requested {SS_REQUESTED}, CI-fast mode — set VIDEO_FORCE_SS=1 to honour)"
              if SS_CAPPED else "")
           + f" | theme={theme['name']} | target ~55s")
     
+    # ─── TTS ───
     if job.get("audioFile") and Path(job["audioFile"]).exists():
         shutil.copyfile(job["audioFile"], mp3)
         words, voice = [], str(job.get("audioFile"))
@@ -1489,6 +806,10 @@ async def run(job, args):
     
     print(f"[ENGINE] audio {duration:.2f}s -> {total} frames, {len(words)} words")
     
+    # ─── Ensure proper word spacing in TTS output ───
+    for w in words:
+        w["word"] = ensure_word_spacing(w["word"])
+    
     fw, speak, wi = [], [], 0
     for i in range(total):
         t = i / FPS_GLOBAL
@@ -1499,6 +820,7 @@ async def run(job, args):
             speak.append(1 if w["start"] - 0.04 <= t <= w["end"] + 0.05 else 0)
         else: speak.append(0)
     
+    # ─── Scene splitting ───
     target_scenes = max(15, min(20, int(duration / 3.0)))
     scene_texts = split_into_micro_scenes(full, target_scenes)
     
@@ -1523,14 +845,17 @@ async def run(job, args):
         scene_bounds[i + 1] = (mid, scene_bounds[i + 1][1])
     scene_bounds[-1] = (scene_bounds[-1][0], duration)
     
+    # ─── Scene metadata (layout, etc.) ───
     scenes = []
-    used_icons = []
-    prop_cooldown = int(pc.get("cooldown", 7))
-    
     for i, (st, (sc_start, sc_end)) in enumerate(zip(scene_texts, scene_bounds)):
-        layout = pick_layout(st, i, len(scene_texts))
-        icon = pick_icon_for_scene(st, used_icons, prop_cooldown)
-        used_icons.append(icon)
+        text_lower = st.lower()
+        
+        # Determine layout
+        layout = "hero"
+        if re.search(r'\d+(?:\.\d+)?%|\$\d+|\d+[km]?\b', text_lower) and ("percent" in text_lower or "%" in st or "$" in st or "million" in text_lower or "billion" in text_lower or "thousand" in text_lower):
+            layout = "stat"
+        elif any(w in text_lower for w in ["vs", "versus", "compare", "difference", "left", "right", "myth", "fact", "before", "after", "then", "now", "old", "new", "wrong", "right", "truth", "lie"]):
+            layout = "split"
         
         words_in_scene = [w for w in words if sc_start <= w["start"] < sc_end]
         label = ""
@@ -1551,13 +876,13 @@ async def run(job, args):
         
         left_label, right_label = "MYTH", "FACT"
         if layout == "split":
-            if "myth" in st.lower() and "fact" in st.lower():
+            if "myth" in text_lower and "fact" in text_lower:
                 left_label, right_label = "MYTH", "FACT"
-            elif "before" in st.lower() and "after" in st.lower():
+            elif "before" in text_lower and "after" in text_lower:
                 left_label, right_label = "BEFORE", "AFTER"
-            elif "old" in st.lower() and "new" in st.lower():
+            elif "old" in text_lower and "new" in text_lower:
                 left_label, right_label = "OLD", "NEW"
-            elif "wrong" in st.lower() and "right" in st.lower():
+            elif "wrong" in text_lower and "right" in text_lower:
                 left_label, right_label = "WRONG", "RIGHT"
             else:
                 left_label, right_label = "THEN", "NOW"
@@ -1568,7 +893,6 @@ async def run(job, args):
             "start": sc_start,
             "end": sc_end,
             "layout": layout,
-            "icon": icon,
             "label": label,
             "stat_text": stat_text,
             "stat_label": stat_label,
@@ -1578,10 +902,29 @@ async def run(job, args):
             "bg_seed": rng.randrange(10000),
         })
     
-    print(f"[ENGINE] scenes: {len(scenes)} -> " + ", ".join(f"{s['layout']}:{s['icon']}@{s['start']:.1f}s" for s in scenes))
+    print(f"[ENGINE] scenes: {len(scenes)} -> " + ", ".join(f"{s['layout']}@{s['start']:.1f}s: {s['text'][:50]}..." for s in scenes))
     
+    # ─── Generate scene visuals (Iconify → composed scenes) ───
+    print("[ENGINE] Generating literal scene illustrations via Iconify...")
+    base_seed = rng.randrange(100000)
+    scene_base_images = generate_all_scene_visuals(
+        scene_texts=[s["text"] for s in scenes],
+        theme=theme,
+        base_seed=base_seed,
+        width=DW,
+        height=DH
+    )
+    
+    # Save scene base images to temp directory and attach paths
+    for i, (scene, img) in enumerate(zip(scenes, scene_base_images)):
+        img_path = tmp / f"scene_{i:02d}.png"
+        img.save(img_path, "PNG", optimize=True)
+        scene["image_path"] = str(img_path)
+    
+    # ─── Caption chunks ───
     caption_chunks = build_word_chunks(words, int(caps.get("maxChars", 28)), int(caps.get("maxWords", 4)))
     
+    # ─── Blink / punch / cume ───
     blink = bytearray(total)
     bt = rng.uniform(1.2, 3.0)
     while bt < duration:
@@ -1609,13 +952,11 @@ async def run(job, args):
         "env": env, "envv": envv, "fw": fw, "speak": speak,
         "blink": bytes(blink), "punch": punch, "cume": cume, "words": words,
         "scenes": scenes, "caption_chunks": caption_chunks,
-        "layouts": [s["layout"] for s in scenes],
-        "scene_icons": [s["icon"] for s in scenes],
     }
     
     _init_worker(ctx)
     
-    # Write SRT
+    # ─── Write SRT ───
     def srt_ts(t):
         ms = int(round(t * 1000))
         h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
@@ -1626,10 +967,10 @@ async def run(job, args):
             f.write(f"{i}\n{srt_ts(c['start'])} --> {srt_ts(max(c['end'], c['start']+0.4))}\n{txt}\n\n")
     
     if args.cover_only:
-        make_cover(cover, seed, theme, title, handle, scenes, [s["icon"] for s in scenes], [s["layout"] for s in scenes])
+        make_cover(cover, seed, theme, title, handle, scenes)
         print("[ENGINE] cover ->", cover); return
     
-    # Previews
+    # ─── Previews ───
     preview_idx = {int(total * f): n for n, f in enumerate((.08, .32, .58, .82), 1)}
     previews = []
     def save_preview(i, data):
@@ -1643,25 +984,23 @@ async def run(job, args):
     if args.preview:
         for i in preview_idx:
             save_preview(i, render_frame(i))
-        make_cover(cover, seed, theme, title, handle, scenes, [s["icon"] for s in scenes], [s["layout"] for s in scenes])
+        make_cover(cover, seed, theme, title, handle, scenes)
         print("[ENGINE] preview frames ->", ", ".join(previews)); return
     
-    # Render video - optimized worker count
+    # ─── Render video frames ───
+    # CI (high quality): multi-worker, capped at 4 for GH Actions runners.
+    # PHONE MODE (VIDEO_QUALITY=low): single worker to avoid CPU overload.
     workers = args.workers if args.workers is not None else int(os.getenv("RENDER_WORKERS", "0"))
-    if workers <= 0: workers = max(1, min(4, (os.cpu_count() or 2) - 1))  # Cap at 4 for GH Actions
-    
-    # Camera ken-burns + parallax drift, done in FFmpeg (C-optimized, ~free)
-    zoom_on = os.getenv("VIDEO_ZOOM", "1") == "1"
-    vfilter = ("zoompan=z='min(1.0+0.00045*in,1.035)':d=1:"
-               "x='iw/2-(iw/zoom/2)+sin(in/13)*10':"
-               "y='ih/2-(ih/zoom/2)+cos(in/17)*14':"
-               f"s={W}x{H}:fps={FPS_GLOBAL}") if zoom_on else None
+    if workers <= 0:
+        if os.getenv("VIDEO_QUALITY", "high").lower() == "low":
+            workers = 1
+        else:
+            workers = max(1, min(4, (os.cpu_count() or 2) - 1))
     
     ff = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-          "-s", f"{W}x{H}", "-r", str(FPS_GLOBAL), "-i", "-", "-an"]
-    if vfilter: ff += ["-vf", vfilter]
-    ff += ["-c:v", "libx264", "-preset", PRESET, "-crf", str(CRF),
-           "-pix_fmt", "yuv420p", "-tune", "animation", "-movflags", "+faststart", str(raw_vid)]
+          "-s", f"{W}x{H}", "-r", str(FPS_GLOBAL), "-i", "-", "-an",
+          "-c:v", "libx264", "-preset", PRESET, "-crf", str(CRF),
+          "-pix_fmt", "yuv420p", "-tune", "animation", "-movflags", "+faststart", str(raw_vid)]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
     print(f"[ENGINE] rendering with {workers} worker(s)...")
     
@@ -1672,7 +1011,6 @@ async def run(job, args):
                 proc.stdin.write(data)
                 if i % (FPS_GLOBAL * 5) == 0: print(f"[ENGINE] {i}/{total} ({i*100//max(1,total)}%)")
         else:
-            # Use larger chunksize for less IPC overhead
             chunksize = max(1, total // (workers * 4))
             with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(ctx,)) as ex:
                 for i, data in enumerate(ex.map(_render_frame_bytes, range(total), chunksize=chunksize)):
@@ -1688,33 +1026,36 @@ async def run(job, args):
         except Exception: pass
         proc.kill(); raise
     
+    # ─── Soft SFX & Smooth Music ───
     use_sfx = bool(job.get("sfx", True)) and os.getenv("VIDEO_SFX", "1") == "1"
     if use_sfx:
-        generate_sfx_wav(scenes, duration, sfx_wav)
+        sfx_events = [{"start": s["start"], "type": "scene_change"} for s in scenes[1:]]
+        generate_soft_transition_sfx(sfx_events, duration, sfx_wav)
     
     use_music = bool(job.get("music", True))
     if use_music:
-        generate_music_wav(duration, music_wav, rng.randrange(100000))
+        generate_smooth_music_wav(duration, music_wav, rng.randrange(100000))
     
+    # ─── Final audio mix ───
     inputs = ["-i", str(raw_vid), "-i", str(mp3)]
     chains, labels = [], ["[1:a]"]
     if use_music:
         inputs += ["-i", str(music_wav)]
-        chains.append("[2:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume=0.12[bg]")
+        chains.append("[2:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume=0.08[bg]")
         chains.append("[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,asplit=2[v1][sc]")
-        chains.append("[bg][sc]sidechaincompress=threshold=0.03:ratio=12:attack=10:release=300[duck]")
+        chains.append("[bg][sc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=500[duck]")
         labels = ["[v1]", "[duck]"]
     if use_sfx:
         inputs += ["-i", str(sfx_wav)]
         n = 3 if use_music else 2
-        chains.append(f"[{n}:a]volume=0.35[sfx]")
+        chains.append(f"[{n}:a]volume=0.25[sfx]")
         labels.append("[sfx]")
     if len(labels) > 1:
         chains.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:dropout_transition=0:normalize=0[mix]")
         src = "[mix]"
     else:
         src = labels[0]
-    chains.append(f"{src}loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    chains.append(f"{src}loudnorm=I=-16:TP=-1.5:LRA=11[a]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs,
            "-filter_complex", ";".join(chains),
            "-map", "0:v:0", "-map", "[a]", "-c:v", "copy",
@@ -1722,14 +1063,14 @@ async def run(job, args):
            "-shortest", "-movflags", "+faststart", str(final)]
     subprocess.run(cmd, check=True)
     
-    make_cover(cover, seed, theme, title, handle, scenes, [s["icon"] for s in scenes], [s["layout"] for s in scenes])
+    make_cover(cover, seed, theme, title, handle, scenes)
     
     meta = {"episode": ep, "slug": slug, "title": title, "duration": round(duration, 3),
             "frames": total, "fps": FPS_GLOBAL, "width": W, "height": H,
             "theme": theme["name"], "mood": mood, "voice": voice,
             "video": str(final), "cover": str(cover), "srt": str(srt),
             "previews": previews, "captions": len(caption_chunks),
-            "scenes": [{"idx": s["idx"], "layout": s["layout"], "icon": s["icon"], "start": round(s["start"], 2), "text": s["text"][:80]} for s in scenes],
+            "scenes": [{"idx": s["idx"], "layout": s["layout"], "start": round(s["start"], 2), "text": s["text"][:80]} for s in scenes],
             "words": len(words)}
     metaj.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     
@@ -1749,7 +1090,7 @@ async def run(job, args):
         except OSError: pass
 
 def main():
-    ap = argparse.ArgumentParser(description="The Maybe Loop — 2D Flat Vector Motion Graphics Engine v4.1")
+    ap = argparse.ArgumentParser(description="The Maybe Loop — Iconify Literal Scene Video Engine v6.0")
     ap.add_argument("job")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--cover-only", action="store_true")

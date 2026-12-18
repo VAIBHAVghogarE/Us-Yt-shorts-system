@@ -1,3 +1,6 @@
 edge-tts
 Pillow
 numpy
+requests
+# cairosvg - optional, for Iconify SVG rendering (requires system cairo)
+# cairosvg

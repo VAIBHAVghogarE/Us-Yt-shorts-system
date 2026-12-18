@@ -109,10 +109,10 @@ jobs:
       - name: Prepare job file
         id: job
         run: |
-          JOB_FILE="${{ github.event.inputs.job_file || 'video-engine/test_job.json' }}"
-          if [ ! -f "$JOB_FILE" ]; then
+          JOB_FILE="${{ github.event.inputs.job_file || 'test_job.json' }}"
+          if [ ! -f "video-engine/$JOB_FILE" ]; then
             echo "Job file $JOB_FILE not found, using test_job.json"
-            JOB_FILE="video-engine/test_job.json"
+            JOB_FILE="test_job.json"
           fi
           echo "job_file=$JOB_FILE" >> $GITHUB_OUTPUT
           echo "quality=${{ github.event.inputs.quality || 'low' }}" >> $GITHUB_OUTPUT
@@ -121,7 +121,8 @@ jobs:
       - name: Render video (low quality - fast CI mode)
         if: steps.job.outputs.quality == 'low'
         run: |
-          python3 video-engine/render.py "${{ steps.job.outputs.job_file }}" --workers 1
+          cd video-engine
+          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 1
         env:
           VIDEO_QUALITY: low
           VIDEO_WIDTH: 540
@@ -135,7 +136,8 @@ jobs:
       - name: Render video (high quality - production)
         if: steps.job.outputs.quality == 'high'
         run: |
-          python3 video-engine/render.py "${{ steps.job.outputs.job_file }}" --workers 2
+          cd video-engine
+          python3 render.py "${{ steps.job.outputs.job_file }}" --workers 2
         env:
           VIDEO_QUALITY: high
           VIDEO_WIDTH: 1080

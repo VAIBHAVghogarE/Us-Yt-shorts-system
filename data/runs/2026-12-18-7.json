@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-18-7",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style"
+  ],
+  "log": [
+    "11:13:46 PM research: Zack D. Films: 29 videos, normal 3,141,092 views",
+    "11:13:46 PM research: Veritasium: 22 videos, normal 1,493,320 views",
+    "11:13:47 PM research: Mark Rober: 25 videos, normal 4,427,824 views",
+    "11:13:47 PM research: Branch Education: 17 videos, normal 199,666 views",
+    "11:13:48 PM research: Fireship: 0 videos, normal 1 views",
+    "11:13:48 PM research: Linus Tech Tips: 10 videos, normal 553,921 views",
+    "11:13:48 PM research: Marques Brownlee: 6 videos, normal 2,907,945 views",
+    "11:13:48 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "11:13:49 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "11:13:49 PM research: 12 outliers:\"I Discovered a Lost Plane\" 12x, \"The Chipotle Bowl Ordering Hack 😏\" 10.5x, \"The Most Dangerous Escalator In Europe\" 5.9x, \"My Genius Invention #markrober #invention\" 5.7x",
+    "11:13:57 PM hooks: +12 hooks in the bank (212 total)",
+    "11:14:08 PM strategy: \"Skyscraper tuned mass dampers\" because It uses a direct personal-capacity challenge hook against an everyday human action combined with a surprising counter-intuitive mechanical truth about how massive structures survive storms.",
+    "11:14:20 PM script: \"Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?\", 15 lines, 185 words (hook type Challenge)",
+    "11:14:27 PM factcheck: 1 claim(s) flagged: The script claims a comparison between human muscle strength and a 500-ton steel ball, but there is no evidence in the provided context to verify this specific test or the weight of the ball.",
+    "11:14:33 PM script: \"Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?\", 15 lines, 183 words (hook type Challenge)",
+    "11:14:41 PM factcheck: 1 minor nitpick(s) only: The script presents a hypothetical scenario with a specific weight (500 or 100 tons) without factual basis or context for this specific test.",
+    "11:14:41 PM factcheck: passed (1 sources, provider nvidia-nim:nvidia/nemotron-3.5-bolt-e4b)",
+    "11:14:41 PM style: box-world chapters"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 53082981,
+      "likes": 374919,
+      "comments": 753,
+      "channel": "Mark Rober",
+      "multiple": 12
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 33076609,
+      "likes": 1046337,
+      "comments": 4751,
+      "channel": "Zack D. Films",
+      "multiple": 10.5
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8779588,
+      "likes": 239775,
+      "comments": 1748,
+      "channel": "Veritasium",
+      "multiple": 5.9
+    },
+    {
+      "id": "P2sZ6mdVERE",
+      "title": "My Genius Invention #markrober #invention",
+      "description": "",
+      "published": "2026-12-11T21:58:02Z",
+      "seconds": 8,
+      "views": 25021757,
+      "likes": 253781,
+      "comments": 2017,
+      "channel": "Mark Rober",
+      "multiple": 5.7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1114394,
+      "likes": 38646,
+      "comments": 571,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 21169208,
+      "likes": 101095,
+      "comments": 322,
+      "channel": "Mark Rober",
+      "multiple": 4.8
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20862666,
+      "likes": 378435,
+      "comments": 1173,
+      "channel": "Mark Rober",
+      "multiple": 4.7
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2431569,
+      "likes": 60885,
+      "comments": 727,
+      "channel": "Linus Tech Tips",
+      "multiple": 4.4
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 790396,
+      "likes": 23988,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5258702,
+      "likes": 141230,
+      "comments": 886,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 646033,
+      "likes": 19987,
+      "comments": 288,
+      "channel": "Branch Education",
+      "multiple": 3.2
+    },
+    {
+      "id": "R6yNUnRXZ64",
+      "title": "iPhone Duo is here",
+      "description": "What to know about iPhone Duo",
+      "published": "2026-09-10T07:02:22Z",
+      "seconds": 70,
+      "views": 8976264,
+      "likes": 223689,
+      "comments": 4813,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Skyscraper tuned mass dampers",
+    "angle": "Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?",
+    "twist": "Most people think skyscrapers stay upright purely by being rigid and stuck deep in the ground, but the top floors actually rely on a massive free-swinging pendulum that moves AGAINST the wind to save the building.",
+    "why": "It uses a direct personal-capacity challenge hook against an everyday human action combined with a surprising counter-intuitive mechanical truth about how massive structures survive storms.",
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "gemini:gemini-3.5-flash-lite"
+  },
+  "script": {
+    "slug": "skyscraper-tuned-mass-dampers",
+    "title": "Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?",
+    "lines": [
+      "Could your bare hands stop a five [hundred|100]-ton steel ball hanging in mid-air?",
+      "Could you push it hard enough to stop a skyscraper from snapping in half?",
+      "You picture tall towers stuck deep into bedrock, standing totally rigid against the storm.",
+      "But high up on floor ninety, the wind hits hard enough to whip concrete walls back and forth.",
+      "Step inside the secret top chamber.",
+      "A massive steel block swings freely on thick cables, floating above the floor.",
+      "Sensors feel the tower tilt left.",
+      "Hydraulic pistons instantly shove the heavy metal mass to the right.",
+      "Physics kicks in as the pendulum crashes against the wind's momentum.",
+      "But here's the part everybody gets wrong.",
+      "Most people think the building stays upright just by being stiff.",
+      "In reality, the structure survives only because the top floor is constantly falling the opposite way.",
+      "If that heavy block jammed right now, the upper floors would shear clean off.",
+      "Which means your one bare hand is no match for",
+      "Could your bare hands stop a five [hundred|100]-ton steel ball hanging in mid-air?"
+    ],
+    "hook": "We pitted human muscle strength against a high speed tennis ball cannon.",
+    "hookType": "Challenge"
+  },
+  "llmProvider": "gemini:gemini-3.5-flash-lite",
+  "factcheck": {
+    "pass": false,
+    "flags": [
+      {
+        "line": "0: Could your bare hands stop a five [hundred|100]-ton steel ball hanging in mid-air?",
+        "problem": "The script presents a hypothetical scenario with a specific weight (500 or 100 tons) without factual basis or context for this specific test.",
+        "fix": "Could your bare hands stop a massive steel ball hanging in mid-air?",
+        "severity": "minor"
+      }
+    ],
+    "sources": [
+      "https://www.nytimes.com/2015/08/09/realestate/keeping-skyscrapers-from-blowing-in-the-wind.html"
+    ],
+    "groundingQueries": [
+      "Skyscraper tuned mass dampers",
+      "Can your single push stop a 500-ton steel pendulum from crashing through a skyscraper wall?",
+      "Skyscraper tuned mass dampers Could your bare hands stop a five [hundred|100]-ton steel ball hanging in mid-air?",
+      "Skyscraper tuned mass dampers A massive steel block swings freely on thick cables, floating above the floor.",
+      "Skyscraper tuned mass dampers Sensors feel the tower tilt left.",
+      "Skyscraper tuned mass dampers If that heavy block jammed right now, the upper floors would shear clean off."
+    ],
+    "groundingSources": [
+      "https://odysee.com/@TwoBitDaVinci:a/how-tuned-mass-dampers-make-skyscrapers:6",
+      "http://practical.engineering/blog/2016/2/14/tuned-mass-dampers-in-skyscrapers",
+      "https://www.skyscrapercenter.com/company/13317",
+      "https://www.nytimes.com/2015/08/09/realestate/keeping-skyscrapers-from-blowing-in-the-wind.html"
+    ],
+    "llmProvider": "nvidia-nim:nvidia/nemotron-3.5-bolt-e4b",
+    "evidenceProviders": [
+      "searxng"
+    ],
+    "fallbackReason": "Gemini HTTP 429 (gemini-3.5-flash-lite): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. "
+  },
+  "style": {
+    "name": "box-world chapters",
+    "flags": {
+      "progress": true,
+      "chapters": true
+    }
+  }
+}

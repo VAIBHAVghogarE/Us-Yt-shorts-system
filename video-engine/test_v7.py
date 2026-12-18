@@ -29,10 +29,12 @@ def test_fonts():
 
 def test_theme():
     theme = V.pick_theme({}, random.Random(42))
-    assert theme["name"] in V.THEMES
+    assert theme in V.THEMES.values()
     acc = V.scene_accent(theme, 0)
     assert len(acc) == 3
-    print("✓ theme", theme["name"])
+    # find theme name for debug print only
+    tname = [k for k, v in V.THEMES.items() if v is theme]
+    print("✓ theme", tname[0] if tname else "?")
 
 def test_background():
     theme = V.THEMES["box-world"]

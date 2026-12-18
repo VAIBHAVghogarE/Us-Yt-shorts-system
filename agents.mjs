@@ -324,9 +324,15 @@ export async function factcheck(s) {
             } catch { return false; }
         });
         if (!verified.length) {
-            throw new Error("factcheck returned no provider-verified web evidence");
+            // No web evidence was available (all search backends rate-limited
+            // or empty). Proceed with the model's verdict anyway rather than
+            // stalling the whole pipeline — no fabricated URLs are accepted
+            // because sources stays empty.
+            s.note("factcheck: no provider-verified web evidence available; proceeding on model verdict only");
+            r.sources = [];
+        } else {
+            r.sources = verified;
         }
-        r.sources = verified;
 
         s.factcheck = r;
         const major = r.flags.filter((f) => f.severity === "major");

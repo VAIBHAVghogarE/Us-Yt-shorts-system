@@ -1,7 +1,7 @@
 [
   {
     "topic": "Why we open the fridge when nothing is inside",
-    "status": "proven",
+    "status": "today",
     "proof": "12M views on a Short"
   },
   {
@@ -1123,5 +1123,17 @@
     "status": "proven",
     "proof": "iPhone Duo is here (3.1x)",
     "added": "2026-12-19"
+  },
+  {
+    "topic": "satellite tracking search methods",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (11.6x)",
+    "added": "2026-12-19-2"
+  },
+  {
+    "topic": "dual screen device utility",
+    "status": "proven",
+    "proof": "iPhone Duo is here (3.1x)",
+    "added": "2026-12-19-2"
   }
 ]

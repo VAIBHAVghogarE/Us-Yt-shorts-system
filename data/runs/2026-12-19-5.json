@@ -16,7 +16,8 @@
     "3:40:00 PM research: SmarterEveryDay: 0 videos, normal 1 views",
     "3:40:00 PM research: 12 outliers:\"I Discovered a Lost Plane\" 11.6x, \"The Chipotle Bowl Ordering Hack 😏\" 10.4x, \"The Most Dangerous Escalator In Europe\" 5.9x, \"My Genius Invention #markrober #invention\" 5.7x",
     "3:41:39 PM hooks: +1 hooks in the bank (245 total)",
-    "3:46:36 PM strategy FAILED: strategy kept selecting a made/duplicate topic: mock topic"
+    "3:46:36 PM strategy FAILED: strategy kept selecting a made/duplicate topic: mock topic",
+    "3:49:04 PM strategy FAILED: This operation was aborted"
   ],
   "current": null,
   "failed": "strategy",

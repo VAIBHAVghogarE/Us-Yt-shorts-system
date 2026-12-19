@@ -1150,7 +1150,8 @@
   },
   {
     "topic": "mock topic",
-    "status": "today",
-    "added": "2026-12-19-4"
+    "status": "made",
+    "added": "2026-12-19-4",
+    "episode": "e18"
   }
 ]

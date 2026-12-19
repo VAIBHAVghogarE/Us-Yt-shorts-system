@@ -207,5 +207,16 @@
     "manualUpload": "out/upload-queue/e16-maybe-loop-fridge.mp4",
     "postAt": "2026-12-20T16:00:00.000Z",
     "pinnedComment": "How many times did you check the fridge today before reading this?"
+  },
+  {
+    "episode": "e18",
+    "title": "Mock Topic",
+    "topic": "mock topic",
+    "hook": "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+    "hookType": "Story",
+    "style": "box-world",
+    "manualUpload": "out/upload-queue/e18-mock-topic.mp4",
+    "postAt": "2026-12-21T16:00:00.000Z",
+    "pinnedComment": "Mock pinned comment"
   }
 ]

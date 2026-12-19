@@ -9,7 +9,9 @@
     "style",
     "video",
     "framecheck",
-    "cover"
+    "cover",
+    "approval",
+    "publish"
   ],
   "log": [
     "2:56:05 PM research: Zack D. Films: 29 videos, normal 3,200,306 views",
@@ -35,7 +37,9 @@
     "3:31:40 PM video: rendering e18 (engine v3, auto-props)...",
     "3:34:51 PM video: e18 ready (1.1 MB, props: none)",
     "3:34:51 PM framecheck: passed — 480x854, 8.6s, audio aac, cover ready, 4 scenes, planner fallback:keywords",
-    "3:36:30 PM cover+caption: \"Mock Topic\" (cover: attached)"
+    "3:36:30 PM cover+caption: \"Mock Topic\" (cover: attached)",
+    "3:36:51 PM approval: auto-approved (direct publish mode)",
+    "3:36:51 PM publish: no valid YouTube login; upload by hand: out/upload-queue/e18-mock-topic.mp4 (metadata in e18-mock-topic.txt). Schedule for 21/12/2026, 9:30:00 pm"
   ],
   "current": null,
   "failed": null,
@@ -324,5 +328,7 @@
     "groundingSources": [],
     "llmProvider": "fallback:safe",
     "fallbackReason": "This operation was aborted"
-  }
+  },
+  "approved": true,
+  "manualUpload": "out/upload-queue/e18-mock-topic.mp4"
 }

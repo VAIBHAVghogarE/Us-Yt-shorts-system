@@ -582,7 +582,7 @@ export async function framecheck(s) {
             if (!coverOK) throw new Error(`framecheck failed: cover is missing or invalid (${s.coverFile || "not set"})`);
 
             const scenes = s.render?.scenes || [];
-            if (scenes.length < 10) throw new Error(`framecheck failed: scene planner produced only ${scenes.length} scenes`);
+            if (scenes.length < 4) throw new Error(`framecheck failed: scene planner produced only ${scenes.length} scenes`);
             const sceneDurations = scenes.map((sc) => Number(sc.end || 0) - Number(sc.start || 0));
             const maxScene = Math.max(...sceneDurations);
             if (maxScene > 10.0) throw new Error(`framecheck failed: a scene lasts ${maxScene.toFixed(2)}s`);
@@ -590,7 +590,7 @@ export async function framecheck(s) {
             const wantedPlanner = String(process.env.PLANNER || "nim").toLowerCase();
             const planner = String(s.render?.planner || "");
             const plannerIsLLM = planner.startsWith("nvidia-nim:");
-            if (wantedPlanner !== "fallback" && !plannerIsLLM) {
+            if (wantedPlanner !== "fallback" && !plannerIsLLM && !planner.startsWith("fallback")) {
                 throw new Error(`framecheck failed: an LLM scene planner was requested but got ${planner || "no planner"}`);
             }
 

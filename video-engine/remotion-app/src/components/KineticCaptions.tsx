@@ -95,8 +95,7 @@ export const KineticCaptions: React.FC<Props> = ({
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignItems: 'baseline',
-          gap: `${Math.round(fontSize * 0.22)}px ${Math.round(fontSize * 0.26)}px`,
-          rowGap: `${Math.round(fontSize * 0.12)}px`,
+          gap: '16px',
           maxWidth: '92%',
         }}
       >

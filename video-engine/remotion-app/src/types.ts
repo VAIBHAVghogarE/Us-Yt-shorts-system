@@ -17,7 +17,21 @@ export type ObjectType =
   | 'bulb'
   | 'orb'
   | 'cube'
-  | 'lock';
+  | 'lock'
+  // Topic-specific procedural 3D scenes (one per narration topic):
+  | 'undersea_cable'
+  | 'ocean_globe'
+  | 'shark_ocean'
+  | 'ship_anchor'
+  | 'laser_beam'
+  | 'garden_hose'
+  | 'fridge_door'
+  | 'mechanical_switch'
+  | 'brain_waves'
+  | 'car_windshield'
+  | 'bar_chart'
+  | 'split_pedestals'
+  | 'walking_character';
 
 export type CameraAngle =
   | 'orbit-low'

@@ -48,6 +48,11 @@ TEMPLATES = ("human", "object", "comparison")
 OBJECT_TYPES = (
     "box", "door", "switch", "gear", "brain", "chart",
     "bulb", "orb", "cube", "lock",
+    # Topic-specific procedural 3D scenes (one per narration topic):
+    "undersea_cable", "ocean_globe", "shark_ocean", "ship_anchor",
+    "laser_beam", "garden_hose", "fridge_door", "mechanical_switch",
+    "brain_waves", "car_windshield", "bar_chart", "split_pedestals",
+    "walking_character",
 )
 CAMERA_ANGLES = (
     "orbit-low", "orbit-high", "close-up", "wide", "top-down", "side", "dolly-in",
@@ -164,6 +169,41 @@ OBJECT_TRIGGERS = [
     ("orb", ["magnet", "sphere", "ball", "wave", "signal", "energy", "radiation", "frequency"]),
     ("cube", ["sensor", "detector", "chip", "screen", "window", "glass", "panel", "cube", "block", "blocks", "brick", "package", "parcel", "box", "phone", "smartphone", "laptop", "tablet", "computer"]),
 ]
+
+# keyword → topic-specific 3D scene type (longest/most specific phrase first)
+# Used so the visual depicts the actual topic mentioned in the narration.
+TOPIC_TRIGGERS = [
+    ("undersea_cable", ["undersea cable", "fiber optic", "submarine cable", "glass core", "laser pulse", "cable"]),
+    ("ocean_globe", ["globe", "earth", "continent", "ocean arc", "fiber arc", "world"]),
+    ("shark_ocean", ["shark", "dorsal fin", "seabed", "ocean surface", "orca"]),
+    ("ship_anchor", ["anchor", "ship", "boat", "snag", "descending"]),
+    ("laser_beam", ["laser", "glass tube", "total internal reflection", "beam"]),
+    ("garden_hose", ["garden hose", "hose", "tube", "snapping", "tension", "bending"]),
+    ("fridge_door", ["fridge", "refrigerator", "fridge door", "door hinge", "light snaps on"]),
+    ("mechanical_switch", ["mechanical switch", "toggle", "lever", "plunger", "circuit"]),
+    ("brain_waves", ["brain waves", "neural", "brain", "mind", "dopamine", "amygdala"]),
+    ("car_windshield", ["windshield", "car", "wiper", "headlight", "car glass"]),
+    ("bar_chart", ["bar chart", "graph", "stats", "statistics", "data"]),
+    ("split_pedestals", ["versus", "vs", "split", "myth", "fact", "before", "after"]),
+    ("walking_character", ["walk", "walking", "habit", "routine", "human", "person"]),
+]
+
+
+def extract_topic(text: str) -> str | None:
+    """Return the topic-specific scene type for a line, or None.
+
+    First match wins; longer phrases take precedence so "fiber optic" beats
+    the bare "cable". Returns None when no topic keyword is present.
+    """
+    tl = " " + text.lower() + " "
+    best = None
+    best_len = 0
+    for otype, triggers in TOPIC_TRIGGERS:
+        for trig in triggers:
+            if re.search(r"(?<![a-z])" + re.escape(trig) + r"(?![a-z])", tl):
+                if len(trig) > best_len:
+                    best, best_len = otype, len(trig)
+    return best
 
 
 # ─────────────────────────── SMALL HELPERS ───────────────────────────
@@ -592,7 +632,14 @@ def fallback_plan(lines: list, theme_name: str) -> list:
             alt = [t for t in TEMPLATES if t != best]
             best = alt[i % len(alt)]
 
-        otype = extract_object_type(text) if best == "object" else ("chart" if best == "comparison" else "cube")
+        # A topic-specific keyword wins: the visual must depict the actual
+        # topic mentioned, not a generic box/gear/cube.
+        topic = extract_topic(text)
+        if topic:
+            best = "object"
+            otype = topic
+        else:
+            otype = extract_object_type(text) if best == "object" else ("chart" if best == "comparison" else "cube")
         number = extract_number(text)
         pair = extract_pair(text) if best == "comparison" else None
         if best == "comparison" and not pair:
@@ -684,6 +731,21 @@ For EVERY narration line you must choose:
                 orb   = ball, magnet, wave, signal, energy, radiation
                 cube  = solid block, window, glass panel, sensor, chip, screen
                 lock  = lock, latch, keyhole
+                 # Topic-specific scenes — use these when the narration names the topic:
+                 undersea_cable   = multi-layered cable (armor/copper/glass core) with laser pulses
+                 ocean_globe      = Earth sphere with glowing fiber-optic arcs across continents
+                 shark_ocean      = dark ocean with a shark dorsal fin heading to a glowing seabed line
+                 ship_anchor      = metallic anchor descending through deep water snagging a glowing cable
+                 laser_beam       = laser pulse bouncing inside a transparent glass tube (total internal reflection)
+                 garden_hose      = flexible curved tube bending/snapping under tension
+                 fridge_door      = fridge door swinging open with interior light snapping on
+                 mechanical_switch= toggle switch lever snapping down to complete a glowing circuit
+                 brain_waves      = human brain with pulsing neural wave activity radiating outward
+                 car_windshield   = car hood + windshield glass with a sweeping light streak
+                 bar_chart        = animated 3D bar chart with rising bars and value markers
+                 split_pedestals  = two floating pedestals with a glowing energy gap between them
+                 walking_character= stylized 3D humanoid walking a lit road — ONLY for human habit/walking lines,
+                                   max 1-2 times per video
   camera       : orbit-low, orbit-high, close-up, wide, top-down, side, dolly-in
   color_theme  : use the exact theme supplied in the prompt for every scene
   mood         : curious, dramatic, energizing, calm, mysterious, playful
@@ -699,6 +761,10 @@ DIRECTING RULES:
 - Use the most specific supported object_type. Use box only as a true fallback.
 - The keyword must occur in the line so the label and spoken words agree.
 - Keep visual variety: never use the same template more than twice in a row.
+- Never use the same scene type more than twice in a single video, and never
+  repeat the same scene within 5 consecutive segments.
+- Use a topic-specific scene type whenever the narration names it (cable, shark,
+  laser, fridge, brain, car, anchor, etc.) instead of a generic box/gear/cube.
 - Keep one stable colour theme for the whole video.
 - Always keep the original narration meaning intact — you are only staging it."""
 
@@ -1009,7 +1075,69 @@ def merge_plan(lines: list, llm_plan: list, theme_name: str) -> list:
     return out
 
 
-# ─────────────────────────── TIMING ───────────────────────────
+def enforce_scene_variety(plan: list, lines: list) -> list:
+    """Strict anti-repetition + topic-accuracy pass over the finished plan.
+
+    Rules:
+      * A line whose text matches a topic keyword (cable, shark, laser, ...)
+        must use that topic's scene type (template 'object').
+      * Never use the same scene type more than twice in a single video.
+      * Never repeat the same scene type within 5 consecutive segments.
+    The walking_character scene is capped at 2 uses total and only for
+    human habit/walking lines.
+    """
+    topic_of = {i: extract_topic(t) for i, t in enumerate(lines)}
+    usage: dict = {}  # scene_type -> count used so far
+    recent: list = []  # last 5 scene types
+
+    out = []
+    for i, base in enumerate(plan):
+        text = lines[i]
+        scene_type = base["object_type"]
+        template = base["template"]
+
+        # ── 1. topic accuracy ──
+        topic = topic_of.get(i)
+        if topic:
+            scene_type = topic
+            # topic scenes are object-style mechanisms unless it's an explicit comparison
+            if base.get("template") != "comparison" or not extract_pair(text):
+                template = "object"
+
+        # walking character: only for walking/habit lines, max 2 total
+        if scene_type == "walking_character":
+            is_walk = bool(re.search(r"\b(walk|walking|habit|routine|human|person)\b", text.lower()))
+            if not is_walk or usage.get("walking_character", 0) >= 2:
+                scene_type = "box"
+                template = "object"
+
+        # ── 2. max twice per video ──
+        if usage.get(scene_type, 0) >= 2:
+            # pick a least-used alternative scene type
+            alts = [t for t in OBJECT_TYPES if usage.get(t, 0) < 2 and t != scene_type]
+            if alts:
+                scene_type = alts[0]
+                template = "object"
+            else:
+                # everything's at cap; allow one more but space it out
+                scene_type = "box"
+                template = "object"
+
+        # ── 3. no repeat within 5 consecutive segments ──
+        if scene_type in recent:
+            alts = [t for t in OBJECT_TYPES if t not in recent and usage.get(t, 0) < 2]
+            if alts:
+                scene_type = alts[0]
+                template = "object"
+
+        base["object_type"] = scene_type
+        base["template"] = template
+        usage[scene_type] = usage.get(scene_type, 0) + 1
+        recent.append(scene_type)
+        if len(recent) > 5:
+            recent.pop(0)
+        out.append(base)
+    return out
 # Fast micro-scenes: the visuals change on every new thought instead of
 # lingering on one line for five seconds.
 MICRO_SCENE_MIN = 2.0        # shortest scene we aim for (seconds)
@@ -1287,6 +1415,9 @@ def build_props(spec: dict) -> dict:
     if plan is None:
         plan = merge_plan(expanded, [], theme_name)
         planner_used = "fallback:keywords"
+
+    # Strict topic accuracy + anti-repetition over the final plan.
+    plan = enforce_scene_variety(plan, expanded)
 
     # ── timings ──
     if not buckets:

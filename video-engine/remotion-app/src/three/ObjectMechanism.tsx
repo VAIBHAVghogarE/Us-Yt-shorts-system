@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type {ThemePalette} from '../theme';
 import {getMoodTuning} from '../theme';
 import type {ObjectType} from '../types';
+import {TopicScenes} from './TopicScenes';
 
 type Props = {
   objectType: ObjectType;
@@ -696,6 +697,21 @@ export const ObjectMechanism: React.FC<Props> = (props) => {
       return <CubeMechanism {...props} />;
     case 'lock':
       return <LockMechanism {...props} />;
+    // Topic-specific procedural 3D scenes
+    case 'undersea_cable':
+    case 'ocean_globe':
+    case 'shark_ocean':
+    case 'ship_anchor':
+    case 'laser_beam':
+    case 'garden_hose':
+    case 'fridge_door':
+    case 'mechanical_switch':
+    case 'brain_waves':
+    case 'car_windshield':
+    case 'bar_chart':
+    case 'split_pedestals':
+    case 'walking_character':
+      return <TopicScenes {...props} />;
     case 'box':
     default:
       return <GlowBox {...props} />;

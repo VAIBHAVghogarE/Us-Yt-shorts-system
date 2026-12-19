@@ -2173,5 +2173,12 @@
     "sourceTitle": "Test Outlier",
     "topic": "habit autopilot loop",
     "added": "2026-12-19-3"
+  },
+  {
+    "hook": "You do this every night even when you know the answer. Why?",
+    "type": "Question",
+    "sourceTitle": "Test Outlier",
+    "topic": "habit autopilot loop",
+    "added": "2026-12-19-4"
   }
 ]

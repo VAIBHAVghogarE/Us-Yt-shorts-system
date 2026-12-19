@@ -81,6 +81,21 @@ PRIMITIVE_KINDS = (
     "box", "sphere", "cylinder", "torus", "cone", "ring",
     "tube_arc", "arrow", "particle_stream", "wave_plane",
 )
+# Custom 3D asset concepts (complex assemblies beyond basic primitives).
+# NIM picks one per custom_dynamic scene based on the narration topic.
+ASSET_CONCEPTS = (
+    "gear_mechanism",
+    "circuit_board",
+    "brain_section",
+    "liquid_tank",
+    "cable_cross_section",
+    "engine_piston",
+    "atom_model",
+    "door_lock",
+    "heart_rate",
+    "data_stream",
+    "none",
+)
 COLOR_THEMES = ("box-world", "box-world neon", "box-world chapters")
 MOODS = ("curious", "dramatic", "energizing", "calm", "mysterious", "playful")
 
@@ -896,6 +911,7 @@ RESPONSE_SCHEMA = {
             "camera_choreography": {"type": "string", "enum": list(CAMERA_CHOREOGRAPHY)},
             "label": {"type": "string"},
             "label_position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+            "asset_concept": {"type": "string", "enum": list(ASSET_CONCEPTS)},
         },
         "required": [
             "line_index", "template", "object_type", "camera",
@@ -998,6 +1014,19 @@ CAMERA CHOREOGRAPHY (per-scene camera move):
 - orbit_sweep     : smooth 25° cinematic arc around 3D models.
 - impact_shake    : subtle micro-shake synced with shatter_burst / collide_impact.
 - isometric_pan   : clean angled overview for diagrams/comparisons.
+
+CUSTOM 3D ASSET CONCEPTS (complex assemblies beyond basic primitives, for custom_dynamic):
+- gear_mechanism   : three interlocking gears of different sizes rotating (mechanics, engines).
+- circuit_board    : circuit traces with glowing nodes (electronics, computing, data).
+- brain_section    : cross-section brain with neural filaments (psychology, mind, memory).
+- liquid_tank      : tank container with liquid level and bubbles (fluid, blood, chemistry).
+- cable_cross_section : multi-layered cable: armor, copper, glass core (internet, fiber, wiring).
+- engine_piston    : piston inside cylinder with connecting rod (compression, engines, pressure).
+- atom_model       : nucleus with orbiting electrons on elliptical paths (physics, science, space).
+- door_lock        : door frame with lock and keyhole (security, access, entry).
+- heart_rate       : heart shape with pulse line (health, biology, emotion).
+- data_stream      : flowing data particles in a tube (digital, network, information).
+- none             : no custom asset (use primitives only).
 
 DIRECTING RULES:
 - The visual must depict what the narration says. Never stage a generic chart for
@@ -1249,6 +1278,10 @@ def merge_plan(lines: list, llm_plan: list, theme_name: str) -> list:
             lp = item.get("label_position")
             if isinstance(lp, (list, tuple)) and len(lp) == 3 and all(isinstance(v, (int, float)) for v in lp):
                 base["label_position"] = [float(lp[0]), float(lp[1]), float(lp[2])]
+
+            ac = str(item.get("asset_concept") or "").strip().replace("-", "_")
+            if ac in ASSET_CONCEPTS:
+                base["asset_concept"] = ac
 
             prims = item.get("primitives")
             if isinstance(prims, list) and len(prims):
@@ -1654,6 +1687,7 @@ def build_props(spec: dict) -> dict:
         _choreo = p.get("camera_choreography") or "none"
         _label = p.get("label") or None
         _label_pos = p.get("label_position") or None
+        _asset_concept = p.get("asset_concept") or "none"
         _style = scene_theme
         if not _is_nim:
             # Fallback: use narration matching heuristic when NIM is unavailable
@@ -1688,6 +1722,7 @@ def build_props(spec: dict) -> dict:
             "primitives": p.get("primitives") or [],
             "customLabel": _label,
             "customLabelPosition": _label_pos,
+            "assetConcept": _asset_concept,
             "accent": accent,
             "accentRgb": _hex_to_rgb(accent),
             "words": [

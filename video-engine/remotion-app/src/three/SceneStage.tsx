@@ -97,6 +97,7 @@ export const SceneStage: React.FC<Props> = ({props, scene, localFrame}) => {
             camera: scene.cameraChoreography ?? 'none',
             label: scene.customLabel ?? undefined,
             labelPosition: scene.customLabelPosition ?? [0, 2.4, 0],
+            assetConcept: scene.assetConcept ?? 'none',
           }}
         />
       ) : null}

@@ -71,12 +71,27 @@ export type PrimitiveDef = {
   segments?: number;
 };
 
+export type AssetConcept =
+  | 'gear_mechanism'
+  | 'circuit_board'
+  | 'brain_section'
+  | 'liquid_tank'
+  | 'cable_cross_section'
+  | 'engine_piston'
+  | 'atom_model'
+  | 'door_lock'
+  | 'heart_rate'
+  | 'data_stream'
+  | 'none';
+
 export type CustomDynamicScene = {
   primitives: PrimitiveDef[];
   action: ActionAnimation;
   camera: CameraChoreography;
   label?: string;
   labelPosition?: [number, number, number];
+  // Custom 3D asset concept (beyond basic primitives) decided by NIM:
+  assetConcept?: AssetConcept;
 };
 
 export type CameraAngle =
@@ -144,6 +159,8 @@ export type Scene = {
   primitives?: PrimitiveDef[];
   customLabel?: string;
   customLabelPosition?: [number, number, number];
+  // Custom 3D asset concept decided by NIM:
+  assetConcept?: AssetConcept;
 };
 
 export type Transition = {

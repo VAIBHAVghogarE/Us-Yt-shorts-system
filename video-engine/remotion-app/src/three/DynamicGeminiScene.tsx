@@ -6,6 +6,7 @@ import type {ThemePalette} from '../theme';
 import {getMoodTuning} from '../theme';
 import type {
   ActionAnimation,
+  AssetConcept,
   CustomDynamicScene,
   PrimitiveDef,
 } from '../types';
@@ -106,7 +107,335 @@ const Primitive: React.FC<{
   );
 };
 
-/** Action animation driver: applies the action transform + renders children. */
+/** A custom 3D asset concept (beyond basic primitives) decided by NIM.
+ * Builds complex assemblies: gear_mechanism, circuit_board, brain_section,
+ * liquid_tank, cable_cross_section, engine_piston, atom_model, door_lock,
+ * heart_rate, data_stream. */
+const CustomAsset: React.FC<{
+  concept: AssetConcept;
+  accent: string;
+  palette: ThemePalette;
+  t: number;
+  pulse: number;
+  action: ActionAnimation;
+}> = ({concept, accent, palette, t, pulse, action}) => {
+  const glowMat = (color: string, intensity: number) => (
+    <meshBasicMaterial
+      color={color}
+      transparent
+      toneMapped={false}
+      opacity={0.9}
+    />
+  );
+  const stdMat = (color: string, emissive: string, intensity: number) => (
+    <meshStandardMaterial
+      color={color}
+      emissive={emissive}
+      emissiveIntensity={intensity * pulse}
+      roughness={0.3}
+      metalness={0.55}
+    />
+  );
+
+  switch (concept) {
+    case 'gear_mechanism': {
+      // Three interlocking gears of different sizes
+      const gear = (r: number, teeth: number, speed: number, color: string, x: number, z: number) => (
+        <group key={r} position={[x, 0, z]} rotation={[0, 0, t * speed]}>
+          <mesh>
+            <cylinderGeometry args={[r, r, 0.4, 32]} />
+            {stdMat(color, accent, 1.2)}
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[r * 0.65, r * 0.09, 8, 32]} />
+            {stdMat(color, accent, 1.0)}
+          </mesh>
+          {Array.from({length: teeth}).map((_, i) => {
+            const a = (i / teeth) * Math.PI * 2;
+            return (
+              <mesh key={i} position={[Math.cos(a) * (r + r * 0.13), 0, Math.sin(a) * (r + r * 0.13)]} rotation={[0, -a, 0]}>
+                <boxGeometry args={[r * 0.22, 0.42, r * 0.25]} />
+                {stdMat(color, accent, 1.1)}
+              </mesh>
+            );
+          })}
+        </group>
+      );
+      return (
+        <group>
+          {gear(0.85, 14, 1.4, '#3a3a3a', -1.1, 0)}
+          {gear(0.62, 10, -2.1, palette.accent2, 1.05, 0.25)}
+          {gear(0.45, 8, 3.2, accent, 0.1, 0.9)}
+        </group>
+      );
+    }
+    case 'circuit_board': {
+      // Circuit traces with glowing nodes
+      return (
+        <group>
+          <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+            <planeGeometry args={[3.4, 3.4]} />
+            <meshStandardMaterial color="#111520" emissive="#1f2430" emissiveIntensity={0.4} roughness={0.5} metalness={0.3} />
+          </mesh>
+          {/* traces */}
+          {[-1.1, 0, 1.1].map((x) => (
+            <mesh key={x} position={[x, 0.03, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <boxGeometry args={[0.05, 2.6, 0.05]} />
+              <meshBasicMaterial color={accent} toneMapped={false} opacity={0.7} />
+            </mesh>
+          ))}
+          {[0, 1, 2, 3].map((i) => {
+            const a = (i / 4) * Math.PI * 2;
+            return (
+              <mesh key={i} position={[Math.cos(a) * 1.3, 0.04, Math.sin(a) * 1.3]}>
+                <sphereGeometry args={[0.14, 16, 12]} />
+                <meshBasicMaterial color={accent} toneMapped={false} opacity={0.95} />
+              </mesh>
+            );
+          })}
+          <pointLight intensity={40 * pulse} distance={6} decay={2} color={accent} />
+        </group>
+      );
+    }
+    case 'brain_section': {
+      // Cross-section brain with lobes and neural filaments
+      const lobes = [
+        [0, 0.3, 0, 0.7], [-0.55, 0.05, 0.25, 0.55], [0.55, 0.08, 0.2, 0.52],
+        [-0.3, -0.45, -0.1, 0.48], [0.32, -0.42, 0.05, 0.46], [0, 0.05, -0.55, 0.5],
+      ];
+      return (
+        <group position={[0, 0.2, 0]}>
+          {lobes.map(([x, y, z, r], i) => (
+            <mesh key={i} position={[x, y, z]}>
+              <sphereGeometry args={[r, 24, 18]} />
+              {stdMat(palette.floor, i % 2 === 0 ? accent : palette.accent2, 0.8)}
+            </mesh>
+          ))}
+          {/* neural filaments */}
+          {Array.from({length: 6}).map((_, i) => {
+            const a = (i / 6) * Math.PI * 2 + t * 0.5;
+            return (
+              <mesh key={i} position={[Math.cos(a) * 1.1, Math.sin(a * 1.2) * 0.4, Math.sin(a) * 1.1]}>
+                <sphereGeometry args={[0.1, 12, 10]} />
+                <meshBasicMaterial color={palette.glow} toneMapped={false} opacity={0.8} />
+              </mesh>
+            );
+          })}
+          <pointLight intensity={30 * pulse} distance={8} decay={2} color={accent} />
+        </group>
+      );
+    }
+    case 'liquid_tank': {
+      // Tank container with liquid level and bubbles
+      return (
+        <group>
+          <mesh position={[0, 0, 0]}>
+            <boxGeometry args={[2.2, 0.1, 2.2]} />
+            {stdMat('#2a2a35', accent, 0.6)}
+          </mesh>
+          {[-1.05, 1.05].map((x) => (
+            <mesh key={x} position={[x, 0, 0]} rotation={[0, 0, 0]}>
+              <boxGeometry args={[0.1, 1.6, 0.1]} />
+              {stdMat('#3a3a3a', accent, 0.5)}
+            </mesh>
+          ))}
+          {/* liquid */}
+          <mesh position={[0, 0.3, 0]}>
+            <boxGeometry args={[1.9, 0.6, 1.9]} />
+            <meshStandardMaterial
+              color={accent}
+              emissive={accent}
+              emissiveIntensity={1.4}
+              roughness={0.15}
+              metalness={0.1}
+              transparent
+              opacity={0.85}
+            />
+          </mesh>
+          {/* bubbles */}
+          {Array.from({length: 5}).map((_, i) => {
+            const bx = (Math.sin(t * 2 + i) * 0.5);
+            const by = ((t * 1.5 + i * 0.7) % 1.2);
+            return (
+              <mesh key={i} position={[bx, by, 0]}>
+                <sphereGeometry args={[0.07, 10, 8]} />
+                <meshBasicMaterial color="#ffffff" transparent opacity={0.7} toneMapped={false} />
+              </mesh>
+            );
+          })}
+          <pointLight intensity={35 * pulse} distance={7} decay={2} color={accent} />
+        </group>
+      );
+    }
+    case 'cable_cross_section': {
+      // Multi-layered cable: armor, copper, glass core
+      return (
+        <group rotation={[Math.PI / 2, 0, 0]}>
+          {/* outer armor */}
+          <mesh>
+            <cylinderGeometry args={[0.85, 0.85, 0.4, 32]} />
+            <meshStandardMaterial color="#1a1f2e" emissive="#2a334a" emissiveIntensity={0.4} roughness={0.4} metalness={0.85} />
+          </mesh>
+          {/* copper */}
+          <mesh>
+            <cylinderGeometry args={[0.6, 0.6, 0.42, 32]} />
+            <meshStandardMaterial color="#b87333" emissive="#7a4a15" emissiveIntensity={0.9} roughness={0.3} metalness={0.9} />
+          </mesh>
+          {/* glass core */}
+          <mesh>
+            <cylinderGeometry args={[0.32, 0.32, 0.44, 24]} />
+            <meshStandardMaterial
+              color="#e0f7ff"
+              emissive={palette.glow}
+              emissiveIntensity={1.8}
+              roughness={0.05}
+              metalness={0.1}
+              transparent
+              opacity={0.9}
+            />
+          </mesh>
+          {/* segments */}
+          {Array.from({length: 8}).map((_, i) => {
+            const z = -0.2 + i * (0.4 / 7);
+            return (
+              <mesh key={i} position={[0, 0, z]} rotation={[Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[0.55, 0.9, 32]} />
+                <meshBasicMaterial color={palette.accent2} transparent opacity={0.85} toneMapped={false} />
+              </mesh>
+            );
+          })}
+          <pointLight intensity={45 * pulse} distance={6} decay={2} color={palette.glow} />
+        </group>
+      );
+    }
+    case 'engine_piston': {
+      // Piston inside cylinder with connecting rod
+      return (
+        <group>
+          <mesh position={[0, 0, 0]}>
+            <cylinderGeometry args={[0.9, 0.9, 1.8, 32]} />
+            {stdMat('#2a2a35', accent, 0.6)}
+          </mesh>
+          <mesh position={[0, -0.9 + pulse * 0.6, 0]}>
+            <cylinderGeometry args={[0.5, 0.5, 0.9, 24]} />
+            {stdMat(accent, accent, 1.3)}
+          </mesh>
+          <mesh position={[0, -0.4 + pulse * 0.6, 0]}>
+            <boxGeometry args={[0.35, 0.08, 0.35]} />
+            {stdMat('#4a4a4a', accent, 0.5)}
+          </mesh>
+          <pointLight position={[0, -0.5, 0]} intensity={40 * pulse} distance={6} decay={2} color={accent} />
+        </group>
+      );
+    }
+    case 'atom_model': {
+      // Nucleus with orbiting electrons on elliptical paths
+      return (
+        <group>
+          <mesh position={[0, 0, 0]}>
+            <sphereGeometry args={[0.35, 24, 18]} />
+            {stdMat(accent, accent, 1.6)}
+          </mesh>
+          {/* orbit rings */}
+          {[1.1, 1.6, 2.1].map((r, i) => (
+            <mesh key={i} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[r, 0.02, 12, 64]} />
+              <meshBasicMaterial color={i % 2 === 0 ? accent : palette.accent2} transparent opacity={0.4} toneMapped={false} />
+            </mesh>
+          ))}
+          {/* electrons */}
+          {Array.from({length: 3}).map((_, i) => {
+            const r = [1.1, 1.6, 2.1][i];
+            const speed = [1.2, -0.9, 1.5][i];
+            const a = t * speed + i * 2.1;
+            return (
+              <mesh key={i} position={[Math.cos(a) * r, Math.sin(a * 0.7) * 0.25, Math.sin(a) * r]}>
+                <sphereGeometry args={[0.12, 12, 10]} />
+                <meshBasicMaterial color="#ffffff" toneMapped={false} opacity={0.95} />
+              </mesh>
+            );
+          })}
+          <pointLight intensity={50 * pulse} distance={7} decay={2} color={accent} />
+        </group>
+      );
+    }
+    case 'door_lock': {
+      // Door frame with lock and keyhole
+      return (
+        <group>
+          <mesh position={[0, 1.0, 0]}>
+            <boxGeometry args={[2.4, 2.4, 0.5]} />
+            {stdMat('#2a2a35', accent, 0.5)}
+          </mesh>
+          <mesh position={[0.85, 0, 0.26]}>
+            <boxGeometry args={[0.7, 1.1, 0.1]} />
+            {stdMat('#4a4a4a', accent, 0.6)}
+          </mesh>
+          <mesh position={[0.85, 0, 0.31]}>
+            <cylinderGeometry args={[0.14, 0.14, 0.1, 24]} />
+            {stdMat(accent, accent, 1.5)}
+          </mesh>
+          <mesh position={[0.85, -0.35, 0.31]}>
+            <boxGeometry args={[0.06, 0.18, 0.02]} />
+            <meshStandardMaterial color="#1a1f2e" roughness={0.8} metalness={0.2} />
+          </mesh>
+          <pointLight position={[0.85, 0, 0.6]} intensity={35 * pulse} distance={6} decay={2} color={palette.accent2} />
+        </group>
+      );
+    }
+    case 'heart_rate': {
+      // Heart shape with pulse line
+      return (
+        <group position={[0, 0.1, 0]}>
+          <mesh>
+            <sphereGeometry args={[0.5, 24, 16]} />
+            <meshStandardMaterial color={palette.floor} emissive={accent} emissiveIntensity={1.2} roughness={0.3} metalness={0.4} />
+          </mesh>
+          <mesh position={[0, 0.35, 0]} scale={[1, 0.85, 1]}>
+            <sphereGeometry args={[0.5, 24, 16]} />
+            <meshStandardMaterial color={palette.floor} emissive={accent} emissiveIntensity={1.2} roughness={0.3} metalness={0.4} />
+          </mesh>
+          <mesh position={[0, -0.55, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <torusGeometry args={[0.25, 0.05, 8, 32]} />
+            {stdMat(accent, accent, 1.4)}
+          </mesh>
+          <pointLight intensity={55 * pulse} distance={8} decay={2} color={accent} />
+        </group>
+      );
+    }
+    case 'data_stream': {
+      // Flowing data particles in a tube
+      return (
+        <group>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.35, 0.35, 2.2, 24]} />
+            <meshStandardMaterial
+              color="#111827"
+              emissive="#1f2937"
+              emissiveIntensity={0.4}
+              roughness={0.5}
+              metalness={0.3}
+              transparent
+              opacity={0.6}
+            />
+          </mesh>
+          {Array.from({length: 6}).map((_, i) => {
+            const p = ((t * 2.2 + i * 0.17) % 1);
+            return (
+              <mesh key={i} position={[0, 0, -1.1 + p * 2.2]}>
+                <sphereGeometry args={[0.09, 14, 12]} />
+                <meshBasicMaterial color={accent} toneMapped={false} opacity={0.95} />
+              </mesh>
+            );
+          })}
+          <pointLight intensity={45 * pulse} distance={7} decay={2} color={accent} />
+        </group>
+      );
+    }
+    default:
+      return null;
+  }
+};
 const ActionDriver: React.FC<{
   action: ActionAnimation;
   localFrame: number;
@@ -242,6 +571,7 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
 
   const action: ActionAnimation = scene.action ?? 'none';
   const choreography = scene.camera ?? 'none';
+  const assetConcept: AssetConcept = scene.assetConcept ?? 'none';
 
   const primitives = useMemo(() => {
     const arr = scene.primitives || [];
@@ -367,6 +697,16 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
             index={i}
           />
         ))}
+        {assetConcept !== 'none' && (
+          <CustomAsset
+            concept={assetConcept}
+            accent={accent}
+            palette={palette}
+            t={t}
+            pulse={pulse}
+            action={action}
+          />
+        )}
 
         {action === 'shatter_burst' && (
           <group>

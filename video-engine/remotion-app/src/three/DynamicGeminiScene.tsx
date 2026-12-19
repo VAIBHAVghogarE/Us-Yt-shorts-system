@@ -89,8 +89,8 @@ const Primitive: React.FC<{
           color={color}
           emissive={emissive}
           emissiveIntensity={emissiveIntensity * pulse}
-          roughness={0.3}
-          metalness={0.5}
+          roughness={0.25}
+          metalness={0.55}
           transparent={opacity < 1}
           opacity={opacity}
         />
@@ -132,47 +132,47 @@ const ActionDriver: React.FC<{
 
   switch (action) {
     case 'swing_door': {
-      const open = interpolate(pulse, [0, 1], [0, 1.6]);
+      const open = interpolate(pulse, [0, 1], [0, 1.7]);
       rotY = open;
       break;
     }
     case 'piston_press': {
-      const press = interpolate(pulse, [0, 1], [0, -0.9]);
+      const press = interpolate(pulse, [0, 1], [0, -1.0]);
       posY = press;
       break;
     }
     case 'shatter_burst': {
       const burst = interpolate(pulse, [0, 1], [0, 1]);
-      sx = sy = sz = 1 + 2 * burst;
+      sx = sy = sz = 1 + 2.5 * burst;
       break;
     }
     case 'collide_impact': {
-      const slam = interpolate(pulse, [0, 1], [0, -1.4]);
+      const slam = interpolate(pulse, [0, 1], [0, -1.6]);
       posY = slam;
       break;
     }
     case 'zoom_cutaway': {
-      opacity = interpolate(pulse, [0, 1], [1, 0.15]);
+      opacity = interpolate(pulse, [0, 1], [1, 0.12]);
       break;
     }
     case 'pulse_wave': {
       const ring = (t * 1.8) % 2.2;
-      sx = sy = sz = 1 + ring * 1.6;
+      sx = sy = sz = 1 + ring * 1.8;
       opacity = Math.max(0, 1 - ring / 2.2);
       break;
     }
     case 'liquid_flow':
     case 'flow_particles': {
       const flow = ((t * 2) % 1);
-      posZ = flow * 2;
+      posZ = flow * 2.2;
       break;
     }
     case 'orbit_spin': {
-      rotY = t * tuning.pulseSpeed * 2;
+      rotY = t * tuning.pulseSpeed * 2.2;
       break;
     }
     case 'float': {
-      posY = Math.sin(t * tuning.pulseSpeed * 2.4) * 0.18;
+      posY = Math.sin(t * tuning.pulseSpeed * 2.6) * 0.2;
       break;
     }
     default:
@@ -190,46 +190,36 @@ const ActionDriver: React.FC<{
   );
 };
 
-/** A billboard sprite badge that always faces the camera. */
+/** A billboard sprite badge that always faces the camera, drawn on an offscreen canvas. */
 const SpriteLabel: React.FC<{
   position: [number, number, number];
   text: string;
   accent: string;
 }> = ({position, text, accent}) => {
-  const {camera} = useThree();
-  const canvasRef = useRef<HTMLCanvasElement>(null!);
   const texRef = useRef<THREE.Texture | null>(null);
 
-  // Draw the badge text onto a canvas once (lazily).
-  if (!texRef.current && canvasRef.current) {
-    const c = canvasRef.current;
+  React.useEffect(() => {
+    if (texRef.current) return;
+    // Offscreen canvas for the badge text.
+    const c = document.createElement('canvas');
     c.width = 256;
     c.height = 96;
     const ctx = c.getContext('2d')!;
+    // Dark rounded badge background.
     ctx.fillStyle = '#0a0c18';
     ctx.fillRect(0, 0, c.width, c.height);
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+    ctx.lineWidth = 7;
+    ctx.strokeRect(5, 5, c.width - 10, c.height - 10);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 42px sans-serif';
+    ctx.font = 'bold 40px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, c.width / 2, c.height / 2 + 2);
     const tex = new THREE.CanvasTexture(c);
     tex.needsUpdate = true;
     texRef.current = tex;
-  }
-
-  // Billboard: face the camera.
-  React.useEffect(() => {
-    const handle = () => {
-      // handled by lookAt below each frame via the sprite's built-in behavior is
-      // not automatic; we rotate manually in the render loop is not available here,
-      // so we just let it be a fixed-facing sprite.
-    };
-    handle();
-  }, []);
+  }, [text, accent]);
 
   return (
     <sprite
@@ -239,7 +229,7 @@ const SpriteLabel: React.FC<{
         transparent: true,
         toneMapped: false,
       })}
-      scale={[1.6, 0.6, 1]}
+      scale={[1.8, 0.65, 1]}
     />
   );
 };
@@ -331,23 +321,23 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
   const cameraPivot = React.useMemo<[number, number, number]>(() => {
     switch (choreography) {
       case 'dolly_in':
-        return [0, 0, interpolate(pulse, [0, 1], [0, -1.6])];
+        return [0, 0, interpolate(pulse, [0, 1], [0, -1.8])];
       case 'orbit_sweep':
         return [
-          Math.sin(t * tuning.cameraSpeed * 0.5) * 1.2,
+          Math.sin(t * tuning.cameraSpeed * 0.5) * 1.4,
           0,
-          Math.cos(t * tuning.cameraSpeed * 0.5) * 1.2,
+          Math.cos(t * tuning.cameraSpeed * 0.5) * 1.4,
         ];
       case 'impact_shake': {
         const shake = (action === 'shatter_burst' || action === 'collide_impact') ? pulse : 0;
         return [
-          (Math.sin(t * 45) - 0.5) * 0.12 * shake,
-          (Math.cos(t * 31) - 0.5) * 0.12 * shake,
+          (Math.sin(t * 45) - 0.5) * 0.15 * shake,
+          (Math.cos(t * 31) - 0.5) * 0.15 * shake,
           0,
         ];
       }
       case 'isometric_pan':
-        return [0, interpolate(pulse, [0, 1], [0, 0.9]), 0];
+        return [0, interpolate(pulse, [0, 1], [0, 1.0]), 0];
       default:
         return [0, 0, 0];
     }
@@ -380,31 +370,31 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
 
         {action === 'shatter_burst' && (
           <group>
-            {Array.from({length: 10}).map((_, i) => {
-              const ang = (i / 10) * Math.PI * 2;
-              const fly = interpolate(pulse, [0, 1], [0, 2.4]);
+            {Array.from({length: 12}).map((_, i) => {
+              const ang = (i / 12) * Math.PI * 2;
+              const fly = interpolate(pulse, [0, 1], [0, 2.8]);
               return (
                 <mesh
                   key={i}
-                  position={[Math.cos(ang) * fly, Math.sin(ang) * 0.6, Math.sin(ang) * fly]}
-                  rotation={[0, 0, t * 10 + i]}
+                  position={[Math.cos(ang) * fly, Math.sin(ang) * 0.8, Math.sin(ang) * fly]}
+                  rotation={[0, 0, t * 12 + i]}
                 >
-                  <boxGeometry args={[0.14, 0.14, 0.3]} />
+                  <boxGeometry args={[0.16, 0.16, 0.35]} />
                   <meshStandardMaterial
                     color={accent}
                     emissive={accent}
-                    emissiveIntensity={2 * pulse}
+                    emissiveIntensity={2.5 * pulse}
                     toneMapped={false}
                   />
                 </mesh>
               );
             })}
-            <pointLight intensity={60 * pulse} distance={7} decay={2} color={accent} />
+            <pointLight intensity={80 * pulse} distance={8} decay={2} color={accent} />
           </group>
         )}
         {action === 'collide_impact' && (
           <mesh position={[0, 0.2, 0]}>
-            <sphereGeometry args={[0.35 + 0.9 * pulse, 16, 12]} />
+            <sphereGeometry args={[0.4 + 1.0 * pulse, 18, 14]} />
             <meshBasicMaterial
               color="#ffffff"
               transparent
@@ -415,20 +405,20 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
         )}
         {action === 'piston_press' && (
           <group>
-            <mesh position={[0, -0.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
-              <ringGeometry args={[0.35, 0.62, 24]} />
+            <mesh position={[0, -1.0, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[0.4, 0.7, 28]} />
               <meshBasicMaterial
                 color={accent}
                 transparent
-                opacity={0.7 + 0.3 * pulse}
+                opacity={0.75 + 0.25 * pulse}
                 toneMapped={false}
               />
             </mesh>
-            <pointLight position={[0, -1, 0]} intensity={45 * pulse} distance={6} decay={2} color={accent} />
+            <pointLight position={[0, -1.1, 0]} intensity={55 * pulse} distance={7} decay={2} color={accent} />
           </group>
         )}
         {action === 'zoom_cutaway' && (
-          <pointLight position={[0, 0, 0]} intensity={50 * pulse} distance={8} decay={2} color={accent} />
+          <pointLight position={[0, 0, 0]} intensity={60 * pulse} distance={9} decay={2} color={accent} />
         )}
         {action === 'pulse_wave' && (
           <group>
@@ -438,11 +428,11 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
                 position={[0, 0.02, 0]}
                 rotation={[Math.PI / 2, 0, 0]}
               >
-                <ringGeometry args={[0.6 + i * 0.5, 0.7 + i * 0.5, 48]} />
+                <ringGeometry args={[0.7 + i * 0.55, 0.8 + i * 0.55, 48]} />
                 <meshBasicMaterial
                   color={i % 2 === 0 ? accent : palette.glow}
                   transparent
-                  opacity={0.7 * (1 - ((t * 1.8 + i * 1.1) % 2.2) / 2.2)}
+                  opacity={0.75 * (1 - ((t * 1.8 + i * 1.1) % 2.2) / 2.2)}
                   toneMapped={false}
                 />
               </mesh>
@@ -451,14 +441,14 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
         )}
         {(action === 'liquid_flow' || action === 'flow_particles') && (
           <group>
-            {Array.from({length: 6}).map((_, i) => {
-              const p = ((t * 2 + i * 0.18) % 1);
+            {Array.from({length: 8}).map((_, i) => {
+              const p = ((t * 2 + i * 0.15) % 1);
               return (
                 <mesh
                   key={i}
-                  position={[0, 0, -0.6 + p * 2.4]}
+                  position={[0, 0, -0.7 + p * 2.6]}
                 >
-                  <sphereGeometry args={[0.09, 12, 10]} />
+                  <sphereGeometry args={[0.1, 14, 12]} />
                   <meshBasicMaterial
                     color={accent}
                     toneMapped={false}
@@ -471,18 +461,18 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
         )}
         {action === 'orbit_spin' && (
           <group>
-            {Array.from({length: 3}).map((_, i) => {
-              const ang = t * 0.9 + (i * Math.PI * 2) / 3;
+            {Array.from({length: 4}).map((_, i) => {
+              const ang = t * 0.9 + (i * Math.PI * 2) / 4;
               return (
                 <mesh
                   key={i}
-                  position={[Math.cos(ang) * 1.1, Math.sin(ang) * 0.35, Math.sin(ang) * 1.1]}
+                  position={[Math.cos(ang) * 1.2, Math.sin(ang) * 0.4, Math.sin(ang) * 1.2]}
                 >
-                  <sphereGeometry args={[0.16, 14, 10]} />
+                  <sphereGeometry args={[0.18, 16, 12]} />
                   <meshStandardMaterial
                     color={accent}
                     emissive={accent}
-                    emissiveIntensity={1.4}
+                    emissiveIntensity={1.5}
                   />
                 </mesh>
               );
@@ -492,12 +482,12 @@ export const DynamicGeminiScene: React.FC<Props> = (props) => {
         {action === 'float' && (
           <group>
             {[0, 1].map((i) => (
-              <mesh key={i} position={[0, 0, i === 0 ? -0.5 : 0.5]}>
-                <torusGeometry args={[0.55 + i * 0.2, 0.04, 8, 32]} />
+              <mesh key={i} position={[0, 0, i === 0 ? -0.6 : 0.6]}>
+                <torusGeometry args={[0.6 + i * 0.25, 0.05, 10, 36]} />
                 <meshBasicMaterial
                   color={accent}
                   transparent
-                  opacity={0.7}
+                  opacity={0.75}
                   toneMapped={false}
                 />
               </mesh>

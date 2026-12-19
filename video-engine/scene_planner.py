@@ -1646,25 +1646,25 @@ def build_props(spec: dict) -> dict:
         if p["template"] == "comparison" and not pair:
             pair = ["EXPECTED", "ACTUAL"]
 
-        # ── apply narration-to-visual matching ──
-        _vis = match_narration_to_visual(text)
+        # ── NIM decides scenes based on the script ──
+        # In NIM mode, respect the LLM's action/choreography/label/style choices.
+        # In fallback mode, apply narration-to-visual matching as a heuristic.
+        _is_nim = planner_used.startswith("nvidia-nim")
         _action = p.get("action") or "none"
         _choreo = p.get("camera_choreography") or "none"
         _label = p.get("label") or None
         _label_pos = p.get("label_position") or None
         _style = scene_theme
-        if _vis:
-            # Narration match takes priority for action/camera/label/style
-            _action = _vis["action_animation"]
-            _choreo = _vis["camera_choreography"]
-            _label = _vis["label_hint"]
-            _style = _vis["style_preference"]
-        elif p.get("color_theme"):
-            # Respect LLM-assigned theme
-            _style = scene_theme
-        else:
-            # Per-video style rotation so every video looks different
-            _style = _video_style
+        if not _is_nim:
+            # Fallback: use narration matching heuristic when NIM is unavailable
+            _vis = match_narration_to_visual(text)
+            if _vis:
+                _action = _vis["action_animation"]
+                _choreo = _vis["camera_choreography"]
+                _label = _vis["label_hint"]
+                _style = _vis["style_preference"]
+            else:
+                _style = _video_style
 
         scenes.append({
             "id": i,
@@ -1677,7 +1677,7 @@ def build_props(spec: dict) -> dict:
             "template": p["template"],
             "objectType": p["object_type"],
             "camera": p["camera"],
-            "colorTheme": _style if _vis else scene_theme,
+            "colorTheme": _style,
             "mood": p["mood"],
             "keyword": p.get("keyword") or extract_keyword(text, number, p["object_type"]),
             "number": number,

@@ -5,7 +5,7 @@
  * (written to `props.json`) and consumed by `src/Root.tsx`.
  */
 
-export type SceneTemplate = 'human' | 'object' | 'comparison';
+export type SceneTemplate = 'human' | 'object' | 'comparison' | 'custom_dynamic';
 
 export type ObjectType =
   | 'box'
@@ -32,6 +32,52 @@ export type ObjectType =
   | 'bar_chart'
   | 'split_pedestals'
   | 'walking_character';
+
+export type ActionAnimation =
+  | 'swing_door'
+  | 'shatter_burst'
+  | 'piston_press'
+  | 'liquid_flow'
+  | 'flow_particles'
+  | 'zoom_cutaway'
+  | 'pulse_wave'
+  | 'collide_impact'
+  | 'orbit_spin'
+  | 'float'
+  | 'none';
+
+export type CameraChoreography =
+  | 'dolly_in'
+  | 'orbit_sweep'
+  | 'impact_shake'
+  | 'isometric_pan'
+  | 'none';
+
+export type PrimitiveDef = {
+  kind: 'box' | 'sphere' | 'cylinder' | 'torus' | 'cone' | 'ring' | 'tube_arc' | 'arrow' | 'particle_stream' | 'wave_plane';
+  position: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: [number, number, number];
+  color?: string;
+  emissive?: string;
+  emissiveIntensity?: number;
+  opacity?: number;
+  radius?: number;
+  length?: number;
+  width?: number;
+  height?: number;
+  arc?: number;
+  tube?: number;
+  segments?: number;
+};
+
+export type CustomDynamicScene = {
+  primitives: PrimitiveDef[];
+  action: ActionAnimation;
+  camera: CameraChoreography;
+  label?: string;
+  labelPosition?: [number, number, number];
+};
 
 export type CameraAngle =
   | 'orbit-low'
@@ -92,6 +138,12 @@ export type Scene = {
   accent: string;
   accentRgb: [number, number, number];
   words: TimedWord[];
+  // Custom dynamic 3D action scene (template === 'custom_dynamic'):
+  actionAnimation?: ActionAnimation;
+  cameraChoreography?: CameraChoreography;
+  primitives?: PrimitiveDef[];
+  customLabel?: string;
+  customLabelPosition?: [number, number, number];
 };
 
 export type Transition = {

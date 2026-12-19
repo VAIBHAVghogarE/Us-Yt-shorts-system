@@ -44,7 +44,7 @@ REQUEST_TIMEOUT = int(os.getenv("GEMINI_TIMEOUT", "45"))
 MAX_LINES_PER_LLM_CALL = int(os.getenv("GEMINI_MAX_LINES", "40"))
 PLANNER_MODE = os.getenv("PLANNER", "gemini").strip().lower()
 
-TEMPLATES = ("human", "object", "comparison")
+TEMPLATES = ("human", "object", "comparison", "custom_dynamic")
 OBJECT_TYPES = (
     "box", "door", "switch", "gear", "brain", "chart",
     "bulb", "orb", "cube", "lock",
@@ -54,8 +54,37 @@ OBJECT_TYPES = (
     "brain_waves", "car_windshield", "bar_chart", "split_pedestals",
     "walking_character",
 )
+# Action animations available to custom_dynamic scenes (driven by Remotion
+# spring() & interpolate() inside DynamicGeminiScene).
+ACTION_ANIMATIONS = (
+    "swing_door",
+    "shatter_burst",
+    "piston_press",
+    "liquid_flow",
+    "flow_particles",
+    "zoom_cutaway",
+    "pulse_wave",
+    "collide_impact",
+    "orbit_spin",
+    "float",
+    "none",
+)
 CAMERA_ANGLES = (
     "orbit-low", "orbit-high", "close-up", "wide", "top-down", "side", "dolly-in",
+)
+# Per-scene camera choreography for custom_dynamic scenes (handled by
+# CameraRig.tsx).
+CAMERA_CHOREOGRAPHY = (
+    "dolly_in",
+    "orbit_sweep",
+    "impact_shake",
+    "isometric_pan",
+    "none",
+)
+# Composable 3D primitive kinds for custom_dynamic assemblies (3-7 per scene).
+PRIMITIVE_KINDS = (
+    "box", "sphere", "cylinder", "torus", "cone", "ring",
+    "tube_arc", "arrow", "particle_stream", "wave_plane",
 )
 COLOR_THEMES = ("box-world", "box-world neon", "box-world chapters")
 MOODS = ("curious", "dramatic", "energizing", "calm", "mysterious", "playful")
@@ -515,8 +544,13 @@ def _norm_enum(value: str, allowed, fallback: str) -> str:
     v = str(value or "").strip().lower().replace("_", "-").replace(" ", "-")
     if v in allowed:
         return v
+    # Some vocabularies (templates, object types, actions) store underscores;
+    # accept both "swing_door" and "swing-dollar"-style spellings.
+    underscore = v.replace("-", "_")
+    if underscore in allowed:
+        return underscore
     for a in allowed:
-        if v and (v in a or a in v):
+        if v and (v in a or a in v or underscore in a or a in underscore):
             return a
     return fallback
 
@@ -666,6 +700,12 @@ def fallback_plan(lines: list, theme_name: str) -> list:
             "keyword": extract_keyword(text, number, otype),
             "number": number,
             "pair": pair,
+            # Custom dynamic fields (fallback never emits custom_dynamic, so these
+            # default to 'none' / empty and are filled in only by Gemini).
+            "action": "none",
+            "camera_choreography": "none",
+            "label": "",
+            "label_position": None,
             "accent": accent,
         })
     return plan
@@ -686,6 +726,11 @@ RESPONSE_SCHEMA = {
             "keyword": {"type": "string"},
             "number": {"type": "string"},
             "pair": {"type": "array", "items": {"type": "string"}, "minItems": 0, "maxItems": 2},
+            # Custom dynamic 3D action scene (template === 'custom_dynamic'):
+            "action": {"type": "string", "enum": list(ACTION_ANIMATIONS)},
+            "camera_choreography": {"type": "string", "enum": list(CAMERA_CHOREOGRAPHY)},
+            "label": {"type": "string"},
+            "label_position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
         },
         "required": [
             "line_index", "template", "object_type", "camera",
@@ -702,7 +747,10 @@ NIM_RESPONSE_SCHEMA = {
     "items": {
         "type": "object",
         "properties": RESPONSE_SCHEMA["items"]["properties"],
-        "required": list(RESPONSE_SCHEMA["items"]["properties"].keys()),
+        "required": [
+            "line_index", "template", "object_type", "camera",
+            "color_theme", "mood", "keyword",
+        ],
         "additionalProperties": False,
     },
 }
@@ -720,6 +768,13 @@ For EVERY narration line you must choose:
                  "comparison" -> two floating 3D pedestals with animated bars and number
                                 callouts. Use ONLY for an explicit expected-vs-actual,
                                 myth-vs-fact, before-vs-after, or measured A-vs-B contrast.
+                  "custom_dynamic" -> a composable 3D action assembly (3 to 7 primitives:
+                                box, sphere, cylinder, torus, cone, ring, tube_arc, arrow,
+                                particle_stream, wave_plane) driven by ONE action animation
+                                below. Use this whenever the line describes a specific
+                                physical action (a door opening, glass shattering, a piston
+                                pressing, liquid flowing, a shell peeling away, a pulse
+                                radiating, two objects colliding, an orbit, a float).
   object_type  : one of box, door, switch, gear, brain, chart, bulb, orb, cube, lock
                 box   = generic container/enclosure
                 door  = door, lid, hatch, flap
@@ -753,6 +808,32 @@ For EVERY narration line you must choose:
   number       : the statistic in the line as a short string, or "" when there is none
   pair         : exactly 2 short labels for a real comparison scene, or []
 
+ACTION ANIMATIONS (each driven by Remotion spring() & interpolate()):
+- swing_door   : hinged 90° smooth opening/closing with interior light reveal
+                 (fridge door, box lid, hatch).
+- shatter_burst: pieces/shards flying outward on impact + slight camera shake
+                 (glass shattering, cable snapping, pressure bursting).
+- piston_press : one part pressing/squeezing into another to trigger a glowing
+                 reaction (door pressing a switch, compression, layers bonding).
+- liquid_flow / flow_particles : glowing particles/droplets streaming smoothly
+                 along a path or tube (blood flow, electricity, laser pulses,
+                 water in a hose).
+- zoom_cutaway : outer shell sliding/fading away (opacity transition) to reveal
+                 an inner glowing core (peeling back cable armor, inside a
+                 brain/machine).
+- pulse_wave   : expanding concentric energy/sound/heat rings radiating outward
+                 (Wi-Fi, heartbeats, pain/nerve signals, microwave heat).
+- collide_impact: two objects moving toward each other and colliding with a
+                 flash (hammer hitting glass, anchor snagging a cable).
+- orbit_spin   : smooth continuous orbital motion (space, atoms, abstract).
+- float        : smooth continuous floating motion.
+
+CAMERA CHOREOGRAPHY (per-scene camera move):
+- dolly_in        : slow dramatic push-in on secrets/reveals.
+- orbit_sweep     : smooth 25° cinematic arc around 3D models.
+- impact_shake    : subtle micro-shake synced with shatter_burst / collide_impact.
+- isometric_pan   : clean angled overview for diagrams/comparisons.
+
 DIRECTING RULES:
 - The visual must depict what the narration says. Never stage a generic chart for
   a mechanism line merely because the line contains a number.
@@ -760,9 +841,11 @@ DIRECTING RULES:
 - Never use "comparison" unless the line itself contains two comparable sides.
 - Use the most specific supported object_type. Use box only as a true fallback.
 - The keyword must occur in the line so the label and spoken words agree.
-- Keep visual variety: never use the same template more than twice in a row.
-- Never use the same scene type more than twice in a single video, and never
-  repeat the same scene within 5 consecutive segments.
+- ANTI-REPETITION (strict): never repeat the same objectType twice in a row, and
+  never repeat the same action animation twice in a row. Vary templates, object
+  types, camera angles, and actions across consecutive scenes.
+- walking_character is capped at max 1-2 appearances per video and ONLY for
+  walking/habit lines.
 - Use a topic-specific scene type whenever the narration names it (cable, shark,
   laser, fridge, brain, car, anchor, etc.) instead of a generic box/gear/cube.
 - Keep one stable colour theme for the whole video.
@@ -1054,6 +1137,27 @@ def merge_plan(lines: list, llm_plan: list, theme_name: str) -> list:
             if isinstance(pair, (list, tuple)) and len(pair) >= 2:
                 base["pair"] = [str(pair[0]).strip().upper()[:14], str(pair[1]).strip().upper()[:14]]
 
+            # Custom dynamic scene fields (only meaningful for template == 'custom_dynamic').
+            # Accept both "swing_door" and "swing-door" spellings; store canonical underscore form.
+            action_raw = str(item.get("action") or "").strip()
+            action = action_raw.replace("-", "_")
+            if action in ACTION_ANIMATIONS:
+                base["action"] = action
+            choreo_raw = str(item.get("camera_choreography") or "").strip()
+            choreo = choreo_raw.replace("-", "_")
+            if choreo in CAMERA_CHOREOGRAPHY:
+                base["camera_choreography"] = choreo
+            label = str(item.get("label") or "").strip().upper()
+            if label:
+                base["label"] = label[:24]
+            lp = item.get("label_position")
+            if isinstance(lp, (list, tuple)) and len(lp) == 3 and all(isinstance(v, (int, float)) for v in lp):
+                base["label_position"] = [float(lp[0]), float(lp[1]), float(lp[2])]
+
+            prims = item.get("primitives")
+            if isinstance(prims, list) and len(prims):
+                base["primitives"] = prims
+
         # Enforce the semantic contract even when Gemini ignores it: a
         # comparison needs two sides in the line, and a mechanism line must
         # not become a generic chart just because it contains a measurement.
@@ -1089,16 +1193,20 @@ def enforce_scene_variety(plan: list, lines: list) -> list:
     topic_of = {i: extract_topic(t) for i, t in enumerate(lines)}
     usage: dict = {}  # scene_type -> count used so far
     recent: list = []  # last 5 scene types
+    prev_action: str | None = None  # previous action animation (anti-repetition)
 
     out = []
     for i, base in enumerate(plan):
         text = lines[i]
         scene_type = base["object_type"]
         template = base["template"]
+        action = base.get("action") or "none"
 
         # ── 1. topic accuracy ──
+        # custom_dynamic scenes keep their action-driven staging; topic keywords
+        # only retarget generic object/human/comparison templates.
         topic = topic_of.get(i)
-        if topic:
+        if topic and template != "custom_dynamic":
             scene_type = topic
             # topic scenes are object-style mechanisms unless it's an explicit comparison
             if base.get("template") != "comparison" or not extract_pair(text):
@@ -1129,6 +1237,13 @@ def enforce_scene_variety(plan: list, lines: list) -> list:
             if alts:
                 scene_type = alts[0]
                 template = "object"
+
+        # ── 4. never repeat the same action animation twice in a row ──
+        if template == "custom_dynamic" and action == prev_action and action != "none":
+            alts = [a for a in ACTION_ANIMATIONS if a != prev_action and a != "none"]
+            action = alts[i % len(alts)] if alts else "none"
+        base["action"] = action
+        prev_action = action
 
         base["object_type"] = scene_type
         base["template"] = template
@@ -1456,6 +1571,12 @@ def build_props(spec: dict) -> dict:
             "keyword": p.get("keyword") or extract_keyword(text, number, p["object_type"]),
             "number": number,
             "pair": pair,
+            # Custom dynamic 3D action scene fields (template == 'custom_dynamic'):
+            "actionAnimation": p.get("action") or "none",
+            "cameraChoreography": p.get("camera_choreography") or "none",
+            "primitives": p.get("primitives") or [],
+            "customLabel": p.get("label") or None,
+            "customLabelPosition": p.get("label_position") or None,
             "accent": accent,
             "accentRgb": _hex_to_rgb(accent),
             "words": [

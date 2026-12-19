@@ -200,9 +200,15 @@ check("legacy stage direction is not spoken", SP.clean_lines([
 
 # ─────────────────────── 5. NVIDIA NIM planner contract ───────────────────────
 check("NIM schema is strict", SP.NIM_RESPONSE_SCHEMA["items"].get("additionalProperties") is False)
-check("NIM schema requires every scene field",
+check("NIM schema requires the core scene fields",
       set(SP.NIM_RESPONSE_SCHEMA["items"]["required"]) ==
-      set(SP.NIM_RESPONSE_SCHEMA["items"]["properties"]))
+      {"line_index", "template", "object_type", "camera",
+       "color_theme", "mood", "keyword"})
+# The custom_dynamic action fields are optional (fallback planner never emits
+# them; only Gemini sets them for template == 'custom_dynamic').
+check("NIM schema allows optional custom_dynamic fields",
+      {"action", "camera_choreography", "label", "label_position"}.issubset(
+          set(SP.NIM_RESPONSE_SCHEMA["items"]["properties"])))
 
 original_nim_call = SP._nim_call
 try:

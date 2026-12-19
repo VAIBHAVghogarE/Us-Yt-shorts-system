@@ -2,7 +2,7 @@ import React from 'react';
 import {useThree} from '@react-three/fiber';
 import {interpolate, spring, useVideoConfig} from 'remotion';
 import type * as THREE from 'three';
-import type {CameraAngle} from '../types';
+import type {CameraAngle, CameraChoreography} from '../types';
 import {getMoodTuning} from '../theme';
 import {drift} from '../utils/math';
 
@@ -91,6 +91,11 @@ type Props = {
    * preset like `close-up`.
    */
   fitHeight?: number;
+  /**
+   * Per-scene camera choreography layered on top of the base angle preset:
+   * dolly_in, orbit_sweep, impact_shake, isometric_pan, or none.
+   */
+  choreography?: CameraChoreography;
 };
 
 /**
@@ -105,6 +110,7 @@ export const CameraRig: React.FC<Props> = ({
   sceneDurationFrames,
   seed,
   fitHeight,
+  choreography = 'none',
 }) => {
   const camera = useThree((state) => state.camera) as THREE.PerspectiveCamera;
   const {fps} = useVideoConfig();
@@ -112,6 +118,54 @@ export const CameraRig: React.FC<Props> = ({
   const rig = CAMERA_RIGS[angle] ?? CAMERA_RIGS['orbit-low'];
   const tuning = getMoodTuning(mood);
   const t = localFrame / fps;
+
+  // ── Per-scene camera choreography ───────────────────────────────
+  let choreoDx = 0;
+  let choreoDy = 0;
+  let choreoDz = 0;
+  let choreoPush = 1;
+
+  switch (choreography) {
+    case 'dolly_in': {
+      // Slow dramatic push-in on secrets / reveals.
+      const push = interpolate(localFrame, [0, Math.max(1, sceneDurationFrames)], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
+      choreoPush = 1 - 0.3 * push;
+      break;
+    }
+    case 'orbit_sweep': {
+      // Smooth 25° cinematic arc around 3D models.
+      const arc = (t * tuning.cameraSpeed * 0.5) % (Math.PI * 2);
+      choreoDx = Math.sin(arc) * 1.5;
+      choreoDz = Math.cos(arc) * 1.5;
+      choreoDy = Math.sin(arc * 0.5) * 0.6;
+      break;
+    }
+    case 'impact_shake': {
+      // Subtle micro-shake synced with shatter_burst / collide_impact.
+      const shake = spring({
+        frame: Math.max(0, localFrame),
+        fps,
+        config: {damping: 16, mass: 0.5, stiffness: 300},
+      });
+      const amp = 0.14 * shake;
+      choreoDx = Math.sin(t * 52 + seed) * amp;
+      choreoDy = Math.cos(t * 41 + seed * 1.3) * amp;
+      choreoDz = Math.sin(t * 29 + seed * 2.1) * amp * 0.5;
+      break;
+    }
+    case 'isometric_pan': {
+      // Clean angled overview for diagrams and comparisons.
+      choreoDx = Math.sin(t * tuning.cameraSpeed * 0.35) * 0.9;
+      choreoDy = 1.1 + Math.cos(t * tuning.cameraSpeed * 0.22) * 0.5;
+      choreoDz = Math.cos(t * tuning.cameraSpeed * 0.35) * 0.9;
+      break;
+    }
+    default:
+      break;
+  }
 
   // Spring the camera into the shot.
   const enter = spring({
@@ -149,17 +203,17 @@ export const CameraRig: React.FC<Props> = ({
 
   const wobble = drift(t * 0.6, seed) * rig.drift;
 
-  const x = Math.sin(orbit) * radius;
-  const z = Math.cos(orbit) * radius;
-  const y = rig.height + Math.sin(t * tuning.cameraSpeed * 0.45 + seed) * 0.22 + wobble;
+  const x = Math.sin(orbit) * radius * choreoPush + choreoDx;
+  const z = Math.cos(orbit) * radius * choreoPush + choreoDz;
+  const y = rig.height + Math.sin(t * tuning.cameraSpeed * 0.45 + seed) * 0.22 + wobble + choreoDy;
 
   camera.position.set(x, y, z);
   camera.fov = rig.fov;
   camera.updateProjectionMatrix();
   camera.lookAt(
-    rig.target[0] + wobble * 0.4,
-    targetY + Math.sin(t * 0.4 + seed) * 0.06,
-    rig.target[2],
+    rig.target[0] + wobble * 0.4 + choreoDx * 0.3,
+    targetY + Math.sin(t * 0.4 + seed) * 0.06 + choreoDy * 0.3,
+    rig.target[2] + choreoDz * 0.3,
   );
 
   return null;

@@ -7,6 +7,7 @@ import {Environment} from './Environment';
 import {HumanScene} from './HumanScene';
 import {ObjectMechanism} from './ObjectMechanism';
 import {ComparisonScene} from './ComparisonScene';
+import {DynamicGeminiScene} from './DynamicGeminiScene';
 
 type Props = {
   props: VideoProps;
@@ -45,6 +46,7 @@ export const SceneStage: React.FC<Props> = ({props, scene, localFrame}) => {
         sceneDurationFrames={duration}
         seed={seed}
         fitHeight={scene.template === 'human' ? HUMAN_FIT_HEIGHT : undefined}
+        choreography={scene.template === 'custom_dynamic' ? (scene.cameraChoreography ?? 'none') : 'none'}
       />
 
       {scene.template === 'human' ? (
@@ -78,6 +80,24 @@ export const SceneStage: React.FC<Props> = ({props, scene, localFrame}) => {
           sceneDurationFrames={duration}
           mood={scene.mood}
           seed={seed}
+        />
+      ) : null}
+
+      {scene.template === 'custom_dynamic' ? (
+        <DynamicGeminiScene
+          palette={palette}
+          accent={scene.accent}
+          localFrame={localFrame}
+          sceneDurationFrames={duration}
+          mood={scene.mood}
+          seed={seed}
+          scene={{
+            primitives: scene.primitives ?? [],
+            action: scene.actionAnimation ?? 'none',
+            camera: scene.cameraChoreography ?? 'none',
+            label: scene.customLabel ?? undefined,
+            labelPosition: scene.customLabelPosition ?? [0, 2.4, 0],
+          }}
         />
       ) : null}
     </>

@@ -18,7 +18,8 @@
     "3:41:39 PM hooks: +1 hooks in the bank (245 total)",
     "3:46:36 PM strategy FAILED: strategy kept selecting a made/duplicate topic: mock topic",
     "3:49:04 PM strategy FAILED: This operation was aborted",
-    "3:56:34 PM strategy FAILED: This operation was aborted"
+    "3:56:34 PM strategy FAILED: This operation was aborted",
+    "4:05:11 PM strategy FAILED: This operation was aborted"
   ],
   "current": null,
   "failed": "strategy",

@@ -1,0 +1,41 @@
+{
+  "episode": "e16",
+  "slug": "maybe-loop-fridge",
+  "title": "Why do you open the fridge when nothing is inside?",
+  "lines": [
+    "Can your own hand betray you within three seconds of walking into a kitchen?",
+    "You walk to the kitchen and grip the cold handle before you even think.",
+    "Clunk. The heavy door swings wide open into the bright white light.",
+    "Shelves of empty condiment jars stare back at you in total silence.",
+    "You scan the exact same empty shelf you checked just ten minutes ago.",
+    "Zero new snacks have magically spawned behind the mustard bottle.",
+    "Your eyes signal the visual cortex that the mission has completely failed.",
+    "A tiny electrical spark fires deep inside your neural pathways.",
+    "Researchers found this is not about hunger or searching for actual food.",
+    "But here's the part everybody gets wrong about your daily routine.",
+    "Your brain hits a sudden wall of boredom and craves a tiny reward.",
+    "It treats the kitchen appliance like a slot machine lever you pull.",
+    "Every peek delivers a micro-dose of dopamine to wake you up.",
+    "So your hand moves again because..."
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

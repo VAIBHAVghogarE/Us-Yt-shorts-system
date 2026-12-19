@@ -7,7 +7,7 @@
 ║  Maps every narration line to a 3D scene template, 3D object type,   ║
 ║  camera angle, colour theme and mood.                                ║
 ║                                                                      ║
-║  Primary planner : Gemini 3.5 Flash Lite  (GEMINI_API_KEY)           ║
+║  Primary planner : NVIDIA NIM  (NVIDIA_NIM_API_KEY)                   ║
 ║  Fallback planner: deterministic smart keyword scoring (offline)     ║
 ║                                                                      ║
 ║  Output: props.json — the Remotion input-props document consumed by  ║
@@ -32,17 +32,12 @@ import urllib.request
 from pathlib import Path
 
 # ─────────────────────────── CONFIG ───────────────────────────
-GEMINI_MODEL = os.getenv("GEMINI_SCENE_MODEL", "gemini-3.5-flash-lite")
-GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_SCENE_FALLBACK_MODEL", "")
 NIM_API_BASE = os.getenv("NVIDIA_NIM_BASE_URL", "https://integrate.api.nvidia.com/v1")
 NIM_MODEL = os.getenv("NVIDIA_NIM_SCENE_MODEL", os.getenv("NVIDIA_NIM_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
 NIM_API_KEY = os.getenv("NVIDIA_NIM_API_KEY") or os.getenv("NVIDIA_API_KEY") or ""
-GEMINI_API_BASE = os.getenv(
-    "GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/models"
-)
-REQUEST_TIMEOUT = int(os.getenv("GEMINI_TIMEOUT", "45"))
-MAX_LINES_PER_LLM_CALL = int(os.getenv("GEMINI_MAX_LINES", "40"))
-PLANNER_MODE = os.getenv("PLANNER", "gemini").strip().lower()
+REQUEST_TIMEOUT = int(os.getenv("NIM_TIMEOUT", "45"))
+MAX_LINES_PER_LLM_CALL = int(os.getenv("NIM_MAX_LINES", "40"))
+PLANNER_MODE = os.getenv("PLANNER", "nim").strip().lower()
 
 TEMPLATES = ("human", "object", "comparison", "custom_dynamic")
 OBJECT_TYPES = (
@@ -653,7 +648,7 @@ def _score_line(text: str) -> dict:
 
 
 def fallback_plan(lines: list, theme_name: str) -> list:
-    """Deterministic keyword planner — used when GEMINI_API_KEY is absent."""
+    """Deterministic keyword planner — used when NIM is unavailable."""
     plan = []
     total = len(lines) or 1
     for i, text in enumerate(lines):
@@ -711,7 +706,7 @@ def fallback_plan(lines: list, theme_name: str) -> list:
     return plan
 
 
-# ─────────────────────────── GEMINI PLANNER ───────────────────────────
+# ─────────────────────────── NIM PLANNER ───────────────────────────
 RESPONSE_SCHEMA = {
     "type": "array",
     "items": {
@@ -938,75 +933,6 @@ def shown_texts(lines) -> list:
         spoken, shown = parse_markup(x)
         out.append(shown or spoken)
     return out
-
-
-def _gemini_call(prompt: str, api_key: str, model: str) -> str:
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-        "generationConfig": {
-            "temperature": 0.6,
-            "responseMimeType": "application/json",
-            "responseSchema": RESPONSE_SCHEMA,
-        },
-    }
-    url = f"{GEMINI_API_BASE}/{model}:generateContent?key={api_key}"
-    data = json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(
-        url, data=data, headers={"Content-Type": "application/json"}, method="POST"
-    )
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-    parts = (payload.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
-    out = "".join(p.get("text", "") for p in parts).strip()
-    if not out:
-        raise ValueError("Gemini returned an empty payload")
-    return out
-
-
-def gemini_plan(lines: list, theme_name: str, api_key: str, title: str = "", with_model: bool = False):
-    """Ask Gemini to stage every line. Raises on failure.
-
-    ``with_model`` returns ``(plan, model)`` so callers can report the model
-    that actually succeeded after primary-model quota rotation.
-    """
-    prompt = PROMPT_TEMPLATE.format(
-        n=len(lines),
-        last=len(lines) - 1,
-        title=title or "Untitled",
-        theme=theme_name,
-        lines="\n".join(f"{i}. {t}" for i, t in enumerate(lines)),
-    )
-    models = []
-    for m in (GEMINI_MODEL, GEMINI_FALLBACK_MODEL):
-        if m and m not in models:
-            models.append(m)
-    last_err = None
-    for model in models:
-        for attempt in range(3):
-            try:
-                raw = _gemini_call(prompt, api_key, model)
-                data = _extract_json(raw)
-                if isinstance(data, dict):
-                    data = data.get("scenes") or data.get("plan") or [data]
-                if not isinstance(data, list):
-                    raise ValueError("Gemini plan is not a list")
-                return (data, model) if with_model else data
-            except urllib.error.HTTPError as ex:
-                last_err = ex
-                if ex.code == 429:
-                    break  # quota is model-specific: rotate immediately
-                if ex.code in (500, 502, 503, 504) and attempt < 2:
-                    time.sleep(1.5 * (attempt + 1))
-                    continue
-                break
-            except Exception as ex:
-                last_err = ex
-                if attempt < 2:
-                    time.sleep(1.0 * (attempt + 1))
-                    continue
-                break
-    raise RuntimeError(f"Gemini scene planning failed: {last_err}")
 
 
 def _nim_call(prompt: str, api_key: str, model: str, response_mode: str = "schema") -> str:
@@ -1499,25 +1425,13 @@ def build_props(spec: dict) -> dict:
 
     # ── LLM or fallback staging ──
     # The narration is cut into fast micro-scenes first, so the planner and
-    # the Gemini call always work on exactly the same list of scenes.
+    # the NIM call always work on exactly the same list of scenes.
     expanded, buckets = plan_micro_scenes(lines, words, duration)
     if not expanded:
         expanded = split_long_lines(lines)
-    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     plan = None
     planner_used = "fallback"
-    if PLANNER_MODE != "fallback" and api_key and len(expanded) <= MAX_LINES_PER_LLM_CALL:
-        try:
-            raw, used_model = gemini_plan(expanded, theme_name, api_key, title, with_model=True)
-            plan = merge_plan(expanded, raw, theme_name)
-            planner_used = f"gemini:{used_model}"
-        except Exception as ex:
-            print(f"[PLANNER] Gemini failed ({ex}); trying NVIDIA NIM backup", file=sys.stderr)
-            plan = None
-
-    # NVIDIA NIM backup: same OpenAI-compatible model family, used when the
-    # Gemini quota for scene planning is exhausted.
-    if plan is None and PLANNER_MODE != "fallback" and NIM_API_KEY and len(expanded) <= MAX_LINES_PER_LLM_CALL:
+    if PLANNER_MODE != "fallback" and NIM_API_KEY and len(expanded) <= MAX_LINES_PER_LLM_CALL:
         try:
             raw = nvidia_plan(expanded, theme_name, NIM_API_KEY, title)
             plan = merge_plan(expanded, raw, theme_name)

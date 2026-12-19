@@ -4,9 +4,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-process.env.GEMINI_API_KEY = "test-gemini-key";
 process.env.NVIDIA_NIM_API_KEY = "test-nim-key";
-process.env.GEMINI_FALLBACK_MODELS = "gemini-2.5-flash";
 process.env.LLM_RETRY_BASE_MS = "1";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -151,92 +149,7 @@ test("multi-query web search includes claim-specific evidence", async () => {
     }
 });
 
-test("grounded Gemini sources are limited to URLs returned by grounding", async () => {
-    const real = "https://evidence.example/real";
-    const fake = "https://invented.example/fake";
-    const originalFetch = globalThis.fetch;
-    try {
-        globalThis.fetch = async (_url, init) => {
-            const body = JSON.parse(init.body);
-            if (body.tools?.length) {
-                return response(200, {
-                    candidates: [{
-                        content: { parts: [{ text: `VERDICT: PASS\n${real}` }] },
-                        groundingMetadata: {
-                            groundingChunks: [{ web: { uri: real } }],
-                            webSearchQueries: ["test query"],
-                        },
-                    }],
-                });
-            }
-            return response(200, {
-                candidates: [{
-                    content: { parts: [{ text: JSON.stringify({ pass: true, flags: [], sources: [real, fake] }) }] },
-                }],
-            });
-        };
-
-        const result = await ask("fact check this", { schema, tools: "WebSearch" });
-        assert.deepEqual(result.sources, [real]);
-        assert.deepEqual(result.groundingSources, [real]);
-        assert.match(result.llmProvider, /^gemini:/);
-    } finally {
-        globalThis.fetch = originalFetch;
-    }
-});
-
-test("Gemini quota failure rotates to the fallback Gemini model", async () => {
-    const real = "https://evidence.example/gemini-fallback";
-    const originalFetch = globalThis.fetch;
-    let primaryCalls = 0;
-    let fallbackCalls = 0;
-    let nimCalls = 0;
-    try {
-        globalThis.fetch = async (url, init) => {
-            const target = String(url);
-            if (target.includes("generativelanguage.googleapis.com")) {
-                if (target.includes("gemini-3.5-flash-lite")) {
-                    primaryCalls++;
-                    return response(429, { error: { message: "RESOURCE_EXHAUSTED" } });
-                }
-                fallbackCalls++;
-                const body = JSON.parse(init.body);
-                if (body.tools?.length) {
-                    return response(200, {
-                        candidates: [{
-                            content: { parts: [{ text: `VERDICT: PASS\n${real}` }] },
-                            groundingMetadata: {
-                                groundingChunks: [{ web: { uri: real } }],
-                                webSearchQueries: ["fallback query"],
-                            },
-                        }],
-                    });
-                }
-                return response(200, {
-                    candidates: [{
-                        content: { parts: [{ text: JSON.stringify({ pass: true, flags: [], sources: [real] }) }] },
-                    }],
-                });
-            }
-            if (target.includes("integrate.api.nvidia.com")) {
-                nimCalls++;
-                return response(500, { error: { message: "NIM should not be called" } });
-            }
-            throw new Error(`unexpected fetch: ${target}`);
-        };
-
-        const result = await ask("fact check this", { schema, tools: "WebSearch" });
-        assert.equal(primaryCalls, 1, "quota errors must rotate immediately");
-        assert.equal(fallbackCalls, 2, "fallback model needs one grounded + one structured call");
-        assert.equal(nimCalls, 0);
-        assert.match(result.llmProvider, /^gemini:gemini-2\.5-flash\+grounded$/);
-        assert.deepEqual(result.sources, [real]);
-    } finally {
-        globalThis.fetch = originalFetch;
-    }
-});
-
-test("Gemini quota failure automatically uses NIM with fetched evidence", async () => {
+test("NIM is called directly with fetched evidence and verifies sources", async () => {
     const real = "https://evidence.example/nim";
     const fake = "https://invented.example/nim-fake";
     const originalFetch = globalThis.fetch;
@@ -244,29 +157,20 @@ test("Gemini quota failure automatically uses NIM with fetched evidence", async 
     try {
         globalThis.fetch = async (url, init) => {
             const target = String(url);
-            if (target.includes("generativelanguage.googleapis.com")) {
-                return response(429, { error: { message: "RESOURCE_EXHAUSTED" } });
-            }
+            // Web search APIs
             if (target.includes("api.duckduckgo.com") ||
                 target.includes("en.wikipedia.org") ||
                 target.includes("searxng.world") ||
                 target.includes("semanticscholar.org")) {
                 return mockSearchFetch(target, real);
             }
+            // NIM API (sole provider — called directly, no Gemini beforehand)
             if (target.includes("integrate.api.nvidia.com")) {
                 nimCalls++;
                 const body = JSON.parse(init.body);
                 assert.match(body.messages.at(-1).content, /WEB EVIDENCE/);
                 assert.match(body.messages.at(-1).content, /evidence\.example\/nim/);
-                if (nimCalls === 1) {
-                    assert.equal(body.response_format.type, "json_schema");
-                    return response(400, { error: { message: "response_format unsupported" } });
-                }
-                if (nimCalls === 2) {
-                    assert.equal(body.response_format.type, "json_object");
-                    return response(400, { error: { message: "json_object unsupported" } });
-                }
-                assert.equal(body.response_format, undefined);
+                assert.equal(body.response_format.type, "json_schema");
                 return response(200, {
                     choices: [{ message: { content: JSON.stringify({ pass: true, flags: [], sources: [real, fake] }) } }],
                 });
@@ -279,15 +183,10 @@ test("Gemini quota failure automatically uses NIM with fetched evidence", async 
             tools: "WebSearch",
             searchQueries: ["barcode reader"],
         });
-        assert.equal(nimCalls, 3);
+        assert.equal(nimCalls, 1);
         assert.match(result.llmProvider, /^nvidia-nim:/);
+        // NIM cited a fake source too, but verification keeps only fetched evidence.
         assert.deepEqual(result.sources, [real]);
-        assert.deepEqual(result.groundingSources, [
-            real,
-            "https://wikipedia.example/topic",
-            "https://searx.example/source",
-            "https://paper.example/source",
-        ]);
     } finally {
         globalThis.fetch = originalFetch;
     }

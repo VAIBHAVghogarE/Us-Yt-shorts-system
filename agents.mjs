@@ -593,9 +593,9 @@ export async function framecheck(s) {
             const maxScene = Math.max(...sceneDurations);
             if (maxScene > 10.0) throw new Error(`framecheck failed: a scene lasts ${maxScene.toFixed(2)}s`);
 
-            const wantedPlanner = String(process.env.PLANNER || "gemini").toLowerCase();
+            const wantedPlanner = String(process.env.PLANNER || "nim").toLowerCase();
             const planner = String(s.render?.planner || "");
-            const plannerIsLLM = planner.startsWith("gemini:") || planner.startsWith("nvidia-nim:");
+            const plannerIsLLM = planner.startsWith("nvidia-nim:");
             if (wantedPlanner !== "fallback" && !plannerIsLLM) {
                 throw new Error(`framecheck failed: an LLM scene planner was requested but got ${planner || "no planner"}`);
             }

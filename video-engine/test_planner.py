@@ -268,44 +268,21 @@ try:
 finally:
     SP.urllib.request.urlopen = original_urlopen
 
-# The primary Gemini model can be quota-limited while the fallback model is
-# healthy. Rotation must be immediate and the metadata must name the model
-# that actually produced the plan.
-original_gemini_call = SP._gemini_call
-original_primary = SP.GEMINI_MODEL
-original_fallback = SP.GEMINI_FALLBACK_MODEL
+# NIM failure raises so the caller (build_props) can fall back to keywords.
+original_nim_call = SP._nim_call
 try:
-    SP.GEMINI_MODEL = "primary-model"
-    SP.GEMINI_FALLBACK_MODEL = "fallback-model"
-    gemini_models = []
-
-    def rotating_gemini_call(_prompt, _api_key, model):
-        gemini_models.append(model)
-        if model == "primary-model":
-            raise urllib.error.HTTPError(
-                "https://gemini.test", 429, "RESOURCE_EXHAUSTED", {}, io.BytesIO(b"{}"))
-        return json.dumps([{
-            "line_index": 0,
-            "template": "object",
-            "object_type": "door",
-            "camera": "close-up",
-            "color_theme": "box-world",
-            "mood": "curious",
-            "keyword": "DOOR",
-            "number": "",
-            "pair": [],
-        }])
-
-    SP._gemini_call = rotating_gemini_call
-    _fallback_plan, used_model = SP.gemini_plan(
-        ["The door opens."], "box-world", "test-key", with_model=True)
-    check("Gemini quota failure rotates immediately to fallback model",
-          used_model == "fallback-model" and gemini_models == ["primary-model", "fallback-model"],
-          (used_model, gemini_models))
+    def failing_nim_call(_prompt, _api_key, _model, response_mode="schema"):
+        raise urllib.error.HTTPError(
+            "https://nim.test", 502, "Bad Gateway", {}, io.BytesIO(b"{}"))
+    SP._nim_call = failing_nim_call
+    raised = False
+    try:
+        SP.nvidia_plan(["The door opens."], "box-world", "test-key")
+    except RuntimeError:
+        raised = True
+    check("NIM failure raises RuntimeError (caller handles fallback)", raised)
 finally:
-    SP._gemini_call = original_gemini_call
-    SP.GEMINI_MODEL = original_primary
-    SP.GEMINI_FALLBACK_MODEL = original_fallback
+    SP._nim_call = original_nim_call
 
 # ─────────────────────── 6. SRT ───────────────────────
 srt_path = Path("/tmp/_planner_test.srt")

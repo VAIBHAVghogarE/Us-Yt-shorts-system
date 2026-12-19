@@ -2,7 +2,11 @@
   "date": "2026-12-19-4",
   "done": [
     "research",
-    "hooks"
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style"
   ],
   "log": [
     "2:56:05 PM research: Zack D. Films: 29 videos, normal 3,200,306 views",
@@ -19,10 +23,14 @@
     "2:57:11 PM strategy FAILED: strategy kept selecting a made/duplicate topic: Why we check an empty fridge",
     "2:59:00 PM strategy FAILED: strategy kept selecting a made/duplicate topic: Why we check an empty fridge",
     "3:05:14 PM strategy FAILED: strategy kept selecting a made/duplicate topic: Why we check an empty fridge",
-    "3:21:04 PM strategy FAILED: strategy kept selecting a made/duplicate topic: Why we check an empty fridge"
+    "3:21:04 PM strategy FAILED: strategy kept selecting a made/duplicate topic: Why we check an empty fridge",
+    "3:25:31 PM strategy: \"mock topic\" because Mock why",
+    "3:27:10 PM script: \"Mock Topic\", 2 lines, 28 words (hook type Story)",
+    "3:30:22 PM factcheck: passed (1 sources, provider fallback:safe)",
+    "3:30:22 PM style: box-world"
   ],
   "current": null,
-  "failed": "strategy",
+  "failed": null,
   "outliers": [
     {
       "id": "q3nD5qD758o",
@@ -168,5 +176,42 @@
       "channel": "Marques Brownlee",
       "multiple": 3.1
     }
-  ]
+  ],
+  "topic": {
+    "topic": "mock topic",
+    "angle": "Mock angle",
+    "twist": "Mock twist",
+    "why": "Mock why",
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "fallback:safe",
+    "fallbackReason": "This operation was aborted"
+  },
+  "script": {
+    "slug": "mock-topic",
+    "title": "Mock Topic",
+    "lines": [
+      "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+      "You already know the milk is finished and the shelf is empty."
+    ],
+    "fallbackReason": "This operation was aborted",
+    "hook": "I searched the globe and found a missing aircraft using only open-source maps.",
+    "hookType": "Story"
+  },
+  "llmProvider": "fallback:safe",
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "https://example.com/source"
+    ],
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "fallback:safe",
+    "fallbackReason": "This operation was aborted"
+  },
+  "style": {
+    "name": "box-world",
+    "flags": {}
+  }
 }

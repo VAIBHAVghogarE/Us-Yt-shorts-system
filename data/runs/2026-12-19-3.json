@@ -6,7 +6,8 @@
     "strategy",
     "script",
     "factcheck",
-    "style"
+    "style",
+    "video"
   ],
   "log": [
     "2:40:23 PM research: Zack D. Films: 29 videos, normal 3,199,041 views",
@@ -23,10 +24,14 @@
     "2:41:28 PM strategy: \"Why we check an empty fridge\" because Relatable daily habit with a clear twist",
     "2:42:31 PM script: \"Why you check an empty fridge?\", 2 lines, 28 words (hook type Challenge)",
     "2:43:38 PM factcheck: passed (1 sources, provider fallback:safe)",
-    "2:43:38 PM style: box-world"
+    "2:43:38 PM style: box-world",
+    "2:45:13 PM props: auto keyword mode (no LLM call)",
+    "2:45:13 PM video: rendering e17 (engine v3, auto-props)...",
+    "2:48:28 PM video: e17 ready (1.1 MB, props: none)",
+    "2:48:28 PM framecheck FAILED: framecheck failed: scene planner produced only 4 scenes"
   ],
   "current": null,
-  "failed": null,
+  "failed": "framecheck",
   "outliers": [
     {
       "id": "q3nD5qD758o",
@@ -209,5 +214,91 @@
   "style": {
     "name": "box-world",
     "flags": {}
-  }
+  },
+  "propPlan": null,
+  "episode": "e17",
+  "videoFile": "out/e17-empty-fridge-habit.mp4",
+  "coverFile": "out/e17-cover.jpg",
+  "render": {
+    "engine": "v9-3d-remotion-three",
+    "episode": "e17",
+    "slug": "empty-fridge-habit",
+    "title": "Why you check an empty fridge?",
+    "handle": "@TheMaybeLoop",
+    "duration": 8.616,
+    "frames": 258,
+    "fps": 30,
+    "width": 480,
+    "height": 854,
+    "theme": "box-world",
+    "planner": "fallback:keywords",
+    "voice": "en-US-BrianMultilingualNeural",
+    "gl": "swangle",
+    "video": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e17-empty-fridge-habit.mp4",
+    "cover": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e17-cover.jpg",
+    "srt": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out/e17-empty-fridge-habit.srt",
+    "captions": 8,
+    "words": 28,
+    "scenes": [
+      {
+        "idx": 0,
+        "template": "object",
+        "objectType": "fridge_door",
+        "camera": "close-up",
+        "colorTheme": "box-world",
+        "mood": "dramatic",
+        "keyword": "11",
+        "number": "11",
+        "pair": null,
+        "start": 0,
+        "end": 2.15,
+        "text": "You open the fridge at 11 PM when"
+      },
+      {
+        "idx": 1,
+        "template": "human",
+        "objectType": "cube",
+        "camera": "wide",
+        "colorTheme": "box-world neon",
+        "mood": "calm",
+        "keyword": "NOTHING",
+        "number": null,
+        "pair": null,
+        "start": 2.19,
+        "end": 4.34,
+        "text": "nothing is inside. Why do you still"
+      },
+      {
+        "idx": 2,
+        "template": "object",
+        "objectType": "box",
+        "camera": "wide",
+        "colorTheme": "box-world neon",
+        "mood": "energizing",
+        "keyword": "ALREADY",
+        "number": null,
+        "pair": null,
+        "start": 4.38,
+        "end": 6.49,
+        "text": "look? You already know the milk is"
+      },
+      {
+        "idx": 3,
+        "template": "object",
+        "objectType": "door",
+        "camera": "top-down",
+        "colorTheme": "box-world neon",
+        "mood": "playful",
+        "keyword": "FINISHED",
+        "number": null,
+        "pair": null,
+        "start": 6.53,
+        "end": 8.62,
+        "text": "finished and the shelf is empty."
+      }
+    ]
+  },
+  "srtFile": "out/e17-empty-fridge-habit.srt",
+  "propsUsed": [],
+  "previews": []
 }

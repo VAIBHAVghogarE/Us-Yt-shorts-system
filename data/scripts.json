@@ -328,5 +328,13 @@
       "Every peek delivers a micro-dose of dopamine to wake you up.",
       "So your hand moves again because..."
     ]
+  },
+  "e17": {
+    "slug": "empty-fridge-habit",
+    "title": "Why you check an empty fridge?",
+    "lines": [
+      "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+      "You already know the milk is finished and the shelf is empty."
+    ]
   }
 }

@@ -451,7 +451,7 @@
   },
   {
     "topic": "hidden physics in toys",
-    "status": "proven",
+    "status": "today",
     "proof": "The Insane Science Hidden in These Toys (3.6x)",
     "added": "2026-12-11"
   },
@@ -1075,5 +1075,53 @@
     "status": "proven",
     "proof": "The Chipotle Bowl Ordering Hack 😏 (10.5x)",
     "added": "2026-12-18-8"
+  },
+  {
+    "topic": "tracking lost planes",
+    "status": "proven",
+    "proof": "I Discovered a Lost Plane (11.7x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "restaurant ordering hacks",
+    "status": "proven",
+    "proof": "The Chipotle Bowl Ordering Hack 😏 (10.5x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "genius everyday inventions",
+    "status": "proven",
+    "proof": "My Genius Invention #markrober #invention (5.7x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "manufacturing computer chips",
+    "status": "proven",
+    "proof": "How GPUs Are Printed With Light (5.6x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "world flattest surfaces",
+    "status": "proven",
+    "proof": "The Flattest Surface in the World (4x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "atomic crystal defects",
+    "status": "proven",
+    "proof": "What is edge dislocation? (3.5x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "microchip architecture zoom",
+    "status": "proven",
+    "proof": "Zooming Into a CPU (It's Incredible) (3.2x)",
+    "added": "2026-12-19"
+  },
+  {
+    "topic": "dual screen phones",
+    "status": "proven",
+    "proof": "iPhone Duo is here (3.1x)",
+    "added": "2026-12-19"
   }
 ]

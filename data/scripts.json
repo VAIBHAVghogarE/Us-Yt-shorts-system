@@ -336,5 +336,13 @@
       "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
       "You already know the milk is finished and the shelf is empty."
     ]
+  },
+  "e18": {
+    "slug": "mock-topic",
+    "title": "Mock Topic",
+    "lines": [
+      "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+      "You already know the milk is finished and the shelf is empty."
+    ]
   }
 }

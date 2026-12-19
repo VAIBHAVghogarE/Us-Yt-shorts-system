@@ -1,0 +1,29 @@
+{
+  "episode": "e18",
+  "slug": "mock-topic",
+  "title": "Mock Topic",
+  "lines": [
+    "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+    "You already know the milk is finished and the shelf is empty."
+  ],
+  "style": "box-world",
+  "theme": "",
+  "handle": "@TheMaybeLoop",
+  "cta": true,
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "captions": {
+    "burn": true,
+    "maxChars": 22,
+    "maxWords": 4
+  },
+  "props": {
+    "enabled": true,
+    "max": 14,
+    "cooldown": 7,
+    "hints": []
+  },
+  "sfx": true,
+  "music": true,
+  "outDir": "/home/runner/work/Us-Yt-shorts-system/Us-Yt-shorts-system/out"
+}

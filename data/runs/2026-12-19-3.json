@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-19-3",
+  "done": [
+    "research",
+    "hooks",
+    "strategy",
+    "script",
+    "factcheck",
+    "style"
+  ],
+  "log": [
+    "2:40:23 PM research: Zack D. Films: 29 videos, normal 3,199,041 views",
+    "2:40:23 PM research: Veritasium: 22 videos, normal 1,493,590 views",
+    "2:40:24 PM research: Mark Rober: 25 videos, normal 4,580,235 views",
+    "2:40:24 PM research: Branch Education: 17 videos, normal 199,704 views",
+    "2:40:24 PM research: Fireship: 0 videos, normal 1 views",
+    "2:40:24 PM research: Linus Tech Tips: 10 videos, normal 688,031 views",
+    "2:40:25 PM research: Marques Brownlee: 6 videos, normal 2,911,184 views",
+    "2:40:25 PM research: @SteveMold failed: YouTube /playlistItems: The playlist identified with the request's <code>playlistId</code> parameter cannot be found.",
+    "2:40:25 PM research: SmarterEveryDay: 0 videos, normal 1 views",
+    "2:40:25 PM research: 12 outliers:\"I Discovered a Lost Plane\" 11.6x, \"The Chipotle Bowl Ordering Hack 😏\" 10.5x, \"The Most Dangerous Escalator In Europe\" 5.9x, \"My Genius Invention #markrober #invention\" 5.7x",
+    "2:41:28 PM hooks: +1 hooks in the bank (243 total)",
+    "2:41:28 PM strategy: \"Why we check an empty fridge\" because Relatable daily habit with a clear twist",
+    "2:42:31 PM script: \"Why you check an empty fridge?\", 2 lines, 28 words (hook type Challenge)",
+    "2:43:38 PM factcheck: passed (1 sources, provider fallback:safe)",
+    "2:43:38 PM style: box-world"
+  ],
+  "current": null,
+  "failed": null,
+  "outliers": [
+    {
+      "id": "q3nD5qD758o",
+      "title": "I Discovered a Lost Plane",
+      "description": "",
+      "published": "2026-07-10T13:00:23Z",
+      "seconds": 52,
+      "views": 53119336,
+      "likes": 375058,
+      "comments": 755,
+      "channel": "Mark Rober",
+      "multiple": 11.6
+    },
+    {
+      "id": "9AXOjHwur_w",
+      "title": "The Chipotle Bowl Ordering Hack 😏",
+      "description": "",
+      "published": "2026-12-12T22:30:15Z",
+      "seconds": 60,
+      "views": 33443166,
+      "likes": 1057392,
+      "comments": 4828,
+      "channel": "Zack D. Films",
+      "multiple": 10.5
+    },
+    {
+      "id": "oR94cicO7xM",
+      "title": "The Most Dangerous Escalator In Europe",
+      "description": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+      "published": "2026-09-06T13:00:26Z",
+      "seconds": 77,
+      "views": 8809784,
+      "likes": 240479,
+      "comments": 1753,
+      "channel": "Veritasium",
+      "multiple": 5.9
+    },
+    {
+      "id": "P2sZ6mdVERE",
+      "title": "My Genius Invention #markrober #invention",
+      "description": "",
+      "published": "2026-12-11T21:58:02Z",
+      "seconds": 8,
+      "views": 26244373,
+      "likes": 259834,
+      "comments": 2193,
+      "channel": "Mark Rober",
+      "multiple": 5.7
+    },
+    {
+      "id": "_gbDFq5h9KI",
+      "title": "How GPUs Are Printed With Light",
+      "description": "Inside this Nvidia graphics card is a GPU made from billions of transistors.\n\nBut before it becomes a chip, its microscopic design is printed onto a 300mm silicon wafer using an EUV photolithography system — a machine that can cost over $200 million.\n\nUsing extreme ultraviolet light, the machine prints one layer of each GPU chip at a time. In just seconds, it can pattern dozens of chips across a w",
+      "published": "2026-08-07T01:35:39Z",
+      "seconds": 59,
+      "views": 1114859,
+      "likes": 38653,
+      "comments": 574,
+      "channel": "Branch Education",
+      "multiple": 5.6
+    },
+    {
+      "id": "Q4nEdB1cfUk",
+      "title": "The Insane Science Hidden in These Toys",
+      "description": "Toys & gifts for kids of all ages are available at Walmart, delivered to your door as fast as 30 minutes! #walmartpartner",
+      "published": "2026-10-28T13:00:39Z",
+      "seconds": 118,
+      "views": 21454123,
+      "likes": 101801,
+      "comments": 322,
+      "channel": "Mark Rober",
+      "multiple": 4.7
+    },
+    {
+      "id": "3Y7o9IgliYk",
+      "title": "How To Keep a Skyscraper From Falling Over",
+      "description": "",
+      "published": "2026-05-28T13:00:20Z",
+      "seconds": 41,
+      "views": 20869219,
+      "likes": 378478,
+      "comments": 1173,
+      "channel": "Mark Rober",
+      "multiple": 4.6
+    },
+    {
+      "id": "VUPxowV0fsk",
+      "title": "The Flattest Surface in the World",
+      "description": "Inside an EUV lithography machine, mirrors have surface deviations smaller than 0.2 nanometers. That’s the incredible precision behind printing some of the world’s tiniest circuits.\n\n#Microchips #EUV #Engineering #HowItsMade #BranchEducation",
+      "published": "2026-10-16T20:56:05Z",
+      "seconds": 57,
+      "views": 790499,
+      "likes": 23991,
+      "comments": 337,
+      "channel": "Branch Education",
+      "multiple": 4
+    },
+    {
+      "id": "8KrRpYH5Wg8",
+      "title": "Display Ports Explained",
+      "description": "Display ports have changed a lot over the ages, so what's the difference between VGA, DVI, HDMI, DP and USB-C?",
+      "published": "2026-12-04T19:08:33Z",
+      "seconds": 71,
+      "views": 2452577,
+      "likes": 61331,
+      "comments": 730,
+      "channel": "Linus Tech Tips",
+      "multiple": 3.6
+    },
+    {
+      "id": "j9p3Sn8ROL4",
+      "title": "What is edge dislocation?",
+      "description": "We demonstrated a crystal lattice of atoms using bubbles.",
+      "published": "2026-10-09T13:00:03Z",
+      "seconds": 71,
+      "views": 5266694,
+      "likes": 141431,
+      "comments": 886,
+      "channel": "Veritasium",
+      "multiple": 3.5
+    },
+    {
+      "id": "Bez-2cvYja0",
+      "title": "Zooming Into a CPU (It's Incredible)",
+      "description": "When you zoom into a CPU, SoC, or any microchip in general, you'll find a nanoscopic sea of transistors, each just a few nanometers wide, grouped into logic gates called standard cells. To wire a full processor together, it takes 18 stacked layers upon layers of intricate wiring with the  transistors at the bottom and then progressively larger wires up top — all connected vertically by vias.\n\nWatc",
+      "published": "2026-07-09T17:18:38Z",
+      "seconds": 56,
+      "views": 647369,
+      "likes": 20011,
+      "comments": 289,
+      "channel": "Branch Education",
+      "multiple": 3.2
+    },
+    {
+      "id": "R6yNUnRXZ64",
+      "title": "iPhone Duo is here",
+      "description": "What to know about iPhone Duo",
+      "published": "2026-09-10T07:02:22Z",
+      "seconds": 70,
+      "views": 8977388,
+      "likes": 223703,
+      "comments": 4814,
+      "channel": "Marques Brownlee",
+      "multiple": 3.1
+    }
+  ],
+  "topic": {
+    "topic": "Why we check an empty fridge",
+    "angle": "Habit loops and boredom relief rather than hunger",
+    "twist": "People think it is about food, but it is a quick mental break",
+    "why": "Relatable daily habit with a clear twist",
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "fallback:safe",
+    "fallbackReason": "NVIDIA NIM HTTP 404 (gemini-3.5-flash-lite): 404 page not found\n"
+  },
+  "script": {
+    "slug": "empty-fridge-habit",
+    "title": "Why you check an empty fridge?",
+    "lines": [
+      "You open the fridge at 11 PM when nothing is inside. Why do you still look?",
+      "You already know the milk is finished and the shelf is empty."
+    ],
+    "fallbackReason": "This operation was aborted",
+    "hook": "We pitted human muscle against a cannon firing tennis balls at lethal speeds.",
+    "hookType": "Challenge"
+  },
+  "llmProvider": "fallback:safe",
+  "factcheck": {
+    "pass": true,
+    "flags": [],
+    "sources": [
+      "https://example.com/source"
+    ],
+    "groundingQueries": [],
+    "groundingSources": [],
+    "llmProvider": "fallback:safe",
+    "fallbackReason": "This operation was aborted"
+  },
+  "style": {
+    "name": "box-world",
+    "flags": {}
+  }
+}

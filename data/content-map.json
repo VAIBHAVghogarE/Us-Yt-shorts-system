@@ -1136,5 +1136,16 @@
     "status": "proven",
     "proof": "iPhone Duo is here (3.1x)",
     "added": "2026-12-19-2"
+  },
+  {
+    "topic": "habit autopilot loop",
+    "status": "proven",
+    "proof": "Test Outlier (undefinedx)",
+    "added": "2026-12-19-3"
+  },
+  {
+    "topic": "Why we check an empty fridge",
+    "status": "today",
+    "added": "2026-12-19-3"
   }
 ]

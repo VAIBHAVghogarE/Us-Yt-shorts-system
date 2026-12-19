@@ -9,7 +9,9 @@
     "style",
     "video",
     "framecheck",
-    "cover"
+    "cover",
+    "approval",
+    "publish"
   ],
   "log": [
     "1:02:41 PM research: Zack D. Films: 29 videos, normal 3,192,505 views",
@@ -31,7 +33,9 @@
     "1:05:41 PM video: rendering e16 (engine v3, auto-props)...",
     "1:09:32 PM video: e16 ready (7.1 MB, props: none)",
     "1:09:32 PM framecheck: passed — 480x854, 55.8s, audio aac, cover ready, 19 scenes, planner gemini:gemini-3.5-flash-lite",
-    "1:09:33 PM cover+caption: \"Why you keep opening the fridge for no reason\" (cover: attached)"
+    "1:09:33 PM cover+caption: \"Why you keep opening the fridge for no reason\" (cover: attached)",
+    "1:09:55 PM approval: auto-approved (direct publish mode)",
+    "1:09:55 PM publish: no valid YouTube login; upload by hand: out/upload-queue/e16-maybe-loop-fridge.mp4 (metadata in e16-maybe-loop-fridge.txt). Schedule for 20/12/2026, 9:30:00 pm"
   ],
   "current": null,
   "failed": null,
@@ -553,5 +557,7 @@
     "groundingQueries": [],
     "groundingSources": [],
     "llmProvider": "gemini:gemini-3.5-flash-lite"
-  }
+  },
+  "approved": true,
+  "manualUpload": "out/upload-queue/e16-maybe-loop-fridge.mp4"
 }

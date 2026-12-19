@@ -196,5 +196,16 @@
     "manualUpload": "out/upload-queue/e15-transatlantic-internet-cables.mp4",
     "postAt": "2026-12-19T16:00:00.000Z",
     "pinnedComment": "Would you trust your entire internet connection to a glass thread on the ocean floor?"
+  },
+  {
+    "episode": "e16",
+    "title": "Why you keep opening the fridge for no reason",
+    "topic": "Why we open the fridge when nothing is inside",
+    "hook": "Can your own hand betray you within three seconds of walking into a kitchen?",
+    "hookType": "Challenge",
+    "style": "box-world",
+    "manualUpload": "out/upload-queue/e16-maybe-loop-fridge.mp4",
+    "postAt": "2026-12-20T16:00:00.000Z",
+    "pinnedComment": "How many times did you check the fridge today before reading this?"
   }
 ]

@@ -6,7 +6,6 @@ import { execFileSync } from "node:child_process";
 import { ask } from "./lib/llm.mjs";
 import { cfg, ROOT, DATA, hookBank, contentMap, lessons, posted, readJSON, writeJSON } from "./lib/store.mjs";
 import * as yt from "./lib/youtube.mjs";
-import * as tg from "./lib/telegram.mjs";
 import { createHash } from "node:crypto";
 
 const prompt = (name, vars) =>
@@ -34,11 +33,6 @@ const topicSimilarity = (a, b) => {
 };
 const duplicateTopic = (topic, forbidden) => forbidden.some((x) =>
     normalizeTopic(topic) === normalizeTopic(x) || topicSimilarity(topic, x) >= 0.72);
-
-async function safeNotify(msg) {
-    if (!cfg().publish?.requireApproval) return;
-    try { await tg.notify(msg); } catch {}
-}
 
 // 1. RESEARCH: last N uploads of each niche channel -> outliers
 export async function research(s) {
@@ -778,7 +772,7 @@ export async function publish(s) {
     const map = contentMap.get(), m = map.find((x) => x.status === "today" && x.topic.toLowerCase() === s.topic.topic.toLowerCase()) || map.find((x) => x.status === "today");
     if (m) { m.status = "made"; m.episode = s.episode; contentMap.set(map); }
     
-    await safeNotify(s.manualUpload ? `Ready to upload by hand: ${s.meta.title}\n${s.manualUpload}` : `Scheduled: ${s.meta.title} (${formattedTime})`);
+    console.log(` publish: ${s.manualUpload ? "Ready to upload by hand: " + s.meta.title : "Scheduled: " + s.meta.title + " (" + formattedTime + ")"}`);
 }
 
 // 12. REPLY
@@ -844,7 +838,7 @@ export async function analytics() {
             });
             hookBank.set([...hookBank.get(), ...r.hooks.map((h) => ({ ...h, sourceTitle: "OUR HIT: " + p.title, multiple: p.multiple, added: new Date().toISOString().slice(0, 10) }))]);
             contentMap.set([...contentMap.get(), { topic: p.topic + " (remake)", status: "remix", proof: `our ${p.episode} did ${p.multiple}x`, hooks: r.hooks }]);
-            await safeNotify(`HIT: ${p.title} = ${p.multiple}x your normal. Queued a remake with 3 new hooks.`);
+            console.log(` analytics: HIT: ${p.title} = ${p.multiple}x your normal. Queued a remake with 3 new hooks.`);
         } else if (p.multiple <= a.flopMultiple) {
             p.result = "flop";
             const r = await ask(prompt("lesson", {
@@ -856,7 +850,7 @@ export async function analytics() {
                 schema: { type: "object", required: ["lesson"], properties: { lesson: { type: "string" } } }
             });
             lessons.set([...lessons.get(), { lesson: r.lesson, from: p.episode, date: new Date().toISOString().slice(0, 10) }]);
-            await safeNotify(`Flop: ${p.title} = ${p.multiple}x. Lesson saved: ${r.lesson}`);
+            console.log(` analytics: Flop: ${p.title} = ${p.multiple}x. Lesson saved: ${r.lesson}`);
         } else p.result = "normal";
     }
     posted.set(list);

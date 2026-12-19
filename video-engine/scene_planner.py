@@ -212,6 +212,187 @@ TOPIC_TRIGGERS = [
     ("walking_character", ["walk", "walking", "habit", "routine", "human", "person"]),
 ]
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# NARRATION → VISUAL MAPPING
+# Maps spoken concepts to (object_type, action_animation, camera_choreography,
+# label_hint, style_preference). Used so every narration line triggers the
+# matching 3D action instead of a generic placeholder.
+# ═══════════════════════════════════════════════════════════════════════════════
+NARRATION_TO_VISUAL = [
+    # ── door / fridge / hatch ──
+    ("fridge", "door", "swing_door", "dolly_in", "FRIDGE DOOR", "box-world"),
+    ("refrigerator", "door", "swing_door", "dolly_in", "FRIDGE DOOR", "box-world"),
+    ("door", "door", "swing_door", "dolly_in", "DOOR", "box-world"),
+    ("door hinge", "door", "swing_door", "dolly_in", "DOOR HINGE", "box-world"),
+    ("lid", "door", "swing_door", "dolly_in", "LID", "box-world"),
+    ("hatch", "door", "swing_door", "dolly_in", "HATCH", "box-world"),
+    ("gate", "door", "swing_door", "dolly_in", "GATE", "box-world"),
+    ("flap", "door", "swing_door", "dolly_in", "FLAP", "box-world"),
+
+    # ── switch / button / circuit ──
+    ("switch", "switch", "piston_press", "close-up", "SWITCH", "box-world neon"),
+    ("button", "switch", "piston_press", "close-up", "BUTTON", "box-world neon"),
+    ("lever", "switch", "piston_press", "close-up", "LEVER", "box-world neon"),
+    ("plunger", "switch", "piston_press", "close-up", "PLUNGER", "box-world neon"),
+    ("circuit", "switch", "piston_press", "close-up", "CIRCUIT", "box-world neon"),
+    ("wire", "switch", "piston_press", "close-up", "WIRE", "box-world neon"),
+    ("trigger", "switch", "piston_press", "close-up", "TRIGGER", "box-world neon"),
+
+    # ── glass / shatter ──
+    ("glass", "cube", "shatter_burst", "impact_shake", "GLASS", "box-world chapters"),
+    ("shatter", "cube", "shatter_burst", "impact_shake", "SHATTER", "box-world chapters"),
+    ("crack", "cube", "shatter_burst", "impact_shake", "CRACK", "box-world chapters"),
+    ("break", "cube", "shatter_burst", "impact_shake", "BREAK", "box-world chapters"),
+    ("snap", "cube", "shatter_burst", "impact_shake", "SNAP", "box-world chapters"),
+
+    # ── piston / press / compress ──
+    ("press", "box", "piston_press", "close-up", "PRESS", "box-world"),
+    ("piston", "gear", "piston_press", "close-up", "PISTON", "box-world"),
+    ("compress", "box", "piston_press", "close-up", "COMPRESS", "box-world"),
+    ("squeeze", "box", "piston_press", "close-up", "SQUEEZE", "box-world"),
+    ("bond", "box", "piston_press", "close-up", "BOND", "box-world"),
+    ("layer", "box", "piston_press", "close-up", "LAYER", "box-world"),
+
+    # ── flow / liquid / electricity / laser ──
+    ("flow", "orb", "flow_particles", "orbit_sweep", "FLOW", "box-world neon"),
+    ("liquid", "orb", "liquid_flow", "orbit_sweep", "LIQUID", "box-world"),
+    ("blood", "orb", "liquid_flow", "orbit_sweep", "BLOOD", "box-world chapters"),
+    ("electricity", "orb", "flow_particles", "orbit_sweep", "ELECTRICITY", "box-world neon"),
+    ("laser", "cube", "flow_particles", "orbit_sweep", "LASER", "box-world neon"),
+    ("water", "orb", "liquid_flow", "orbit_sweep", "WATER", "box-world"),
+    ("current", "orb", "flow_particles", "orbit_sweep", "CURRENT", "box-world neon"),
+
+    # ── pulse / wave / signal ──
+    ("pulse", "orb", "pulse_wave", "orbit_sweep", "PULSE", "box-world chapters"),
+    ("wave", "orb", "pulse_wave", "orbit_sweep", "WAVE", "box-world chapters"),
+    ("signal", "orb", "pulse_wave", "orbit_sweep", "SIGNAL", "box-world neon"),
+    ("heartbeat", "orb", "pulse_wave", "orbit_sweep", "HEARTBEAT", "box-world chapters"),
+    ("nerve", "brain", "pulse_wave", "orbit_sweep", "NERVE", "box-world chapters"),
+    ("wifi", "orb", "pulse_wave", "orbit_sweep", "WI-FI", "box-world neon"),
+    ("heat", "orb", "pulse_wave", "orbit_sweep", "HEAT", "box-world chapters"),
+
+    # ── collide / hit / impact ──
+    ("collide", "box", "collide_impact", "impact_shake", "COLLIDE", "box-world"),
+    ("impact", "box", "collide_impact", "impact_shake", "IMPACT", "box-world"),
+    ("hit", "box", "collide_impact", "impact_shake", "HIT", "box-world"),
+    ("hammer", "box", "collide_impact", "impact_shake", "HAMMER", "box-world"),
+    ("anchor", "ship_anchor", "collide_impact", "impact_shake", "ANCHOR", "box-world chapters"),
+    ("snag", "ship_anchor", "collide_impact", "impact_shake", "SNAG", "box-world chapters"),
+
+    # ── orbit / spin / space / atom ──
+    ("orbit", "orb", "orbit_spin", "orbit_sweep", "ORBIT", "box-world chapters"),
+    ("spin", "orb", "orbit_spin", "orbit_sweep", "SPIN", "box-world chapters"),
+    ("atom", "orb", "orbit_spin", "orbit_sweep", "ATOM", "box-world chapters"),
+    ("nucleus", "orb", "orbit_spin", "orbit_sweep", "NUCLEUS", "box-world chapters"),
+    ("space", "orb", "orbit_spin", "orbit_sweep", "SPACE", "box-world chapters"),
+    ("solar", "orb", "orbit_spin", "orbit_sweep", "SOLAR", "box-world chapters"),
+
+    # ── float / zero gravity ──
+    ("float", "orb", "float", "isometric_pan", "FLOAT", "box-world chapters"),
+    ("zero gravity", "orb", "float", "isometric_pan", "ZERO G", "box-world chapters"),
+    ("weightless", "orb", "float", "isometric_pan", "WEIGHTLESS", "box-world chapters"),
+
+    # ── cutaway / reveal / inside ──
+    ("cutaway", "cube", "zoom_cutaway", "dolly_in", "CORE", "box-world neon"),
+    ("reveal", "cube", "zoom_cutaway", "dolly_in", "REVEAL", "box-world neon"),
+    ("inside", "cube", "zoom_cutaway", "dolly_in", "INSIDE", "box-world neon"),
+    ("core", "cube", "zoom_cutaway", "dolly_in", "CORE", "box-world neon"),
+    ("armor", "cube", "zoom_cutaway", "dolly_in", "ARMOR", "box-world chapters"),
+
+    # ── brain / neural / mind ──
+    ("brain", "brain", "orbit_spin", "orbit_sweep", "BRAIN", "box-world chapters"),
+    ("neural", "brain", "pulse_wave", "orbit_sweep", "NEURAL", "box-world chapters"),
+    ("mind", "brain", "orbit_spin", "orbit_sweep", "MIND", "box-world chapters"),
+    ("thought", "brain", "pulse_wave", "orbit_sweep", "THOUGHT", "box-world chapters"),
+    ("memory", "brain", "orbit_spin", "orbit_sweep", "MEMORY", "box-world chapters"),
+    ("dopamine", "brain", "pulse_wave", "orbit_sweep", "DOPAMINE", "box-world chapters"),
+    ("amygdala", "brain", "pulse_wave", "orbit_sweep", "AMYGDALA", "box-world chapters"),
+
+    # ── chart / data / stats ──
+    ("chart", "chart", "orbit_spin", "isometric_pan", "CHART", "box-world chapters"),
+    ("graph", "chart", "orbit_spin", "isometric_pan", "GRAPH", "box-world chapters"),
+    ("data", "chart", "orbit_spin", "isometric_pan", "DATA", "box-world chapters"),
+    ("statistics", "chart", "orbit_spin", "isometric_pan", "STATS", "box-world chapters"),
+    ("percent", "chart", "orbit_spin", "isometric_pan", "PERCENT", "box-world chapters"),
+    ("number", "chart", "orbit_spin", "isometric_pan", "NUMBER", "box-world chapters"),
+
+    # ── comparison / myth vs fact ──
+    ("myth", "split_pedestals", "orbit_spin", "isometric_pan", "MYTH", "box-world"),
+    ("fact", "split_pedestals", "orbit_spin", "isometric_pan", "FACT", "box-world"),
+    ("before", "split_pedestals", "orbit_spin", "isometric_pan", "BEFORE", "box-world"),
+    ("after", "split_pedestals", "orbit_spin", "isometric_pan", "AFTER", "box-world"),
+    ("versus", "split_pedestals", "orbit_spin", "isometric_pan", "VS", "box-world"),
+    ("vs", "split_pedestals", "orbit_spin", "isometric_pan", "VS", "box-world"),
+
+    # ── bulb / light ──
+    ("bulb", "bulb", "orbit_spin", "close-up", "BULB", "box-world neon"),
+    ("lamp", "bulb", "orbit_spin", "close-up", "LAMP", "box-world neon"),
+    ("light", "bulb", "orbit_spin", "close-up", "LIGHT", "box-world neon"),
+    ("glow", "bulb", "orbit_spin", "close-up", "GLOW", "box-world neon"),
+    ("filament", "bulb", "orbit_spin", "close-up", "FILAMENT", "box-world neon"),
+
+    # ── lock ──
+    ("lock", "lock", "piston_press", "close-up", "LOCK", "box-world"),
+    ("padlock", "lock", "piston_press", "close-up", "PADLOCK", "box-world"),
+    ("latch", "lock", "piston_press", "close-up", "LATCH", "box-world"),
+    ("keyhole", "lock", "piston_press", "close-up", "KEYHOLE", "box-world"),
+
+    # ── car / vehicle ──
+    ("car", "cube", "orbit_spin", "orbit_sweep", "CAR", "box-world chapters"),
+    ("windshield", "cube", "orbit_spin", "orbit_sweep", "WINDSHIELD", "box-world chapters"),
+    ("headlight", "cube", "orbit_spin", "close-up", "HEADLIGHT", "box-world chapters"),
+    ("wiper", "cube", "orbit_spin", "orbit_sweep", "WIPER", "box-world chapters"),
+
+    # ── walking / habit / human ──
+    ("walk", "walking_character", "none", "orbit-low", "WALK", "box-world"),
+    ("walking", "walking_character", "none", "orbit-low", "WALK", "box-world"),
+    ("habit", "walking_character", "none", "orbit-low", "HABIT", "box-world"),
+    ("routine", "walking_character", "none", "orbit-low", "ROUTINE", "box-world"),
+    ("human", "walking_character", "none", "orbit-low", "HUMAN", "box-world"),
+    ("person", "walking_character", "none", "orbit-low", "PERSON", "box-world"),
+]
+
+
+def match_narration_to_visual(text: str) -> dict | None:
+    """Match a narration line to a 3D visual configuration.
+
+    Returns a dict with object_type, action_animation, camera_choreography,
+    label_hint, style_preference, or None when no concept matches.
+    Longest trigger phrase wins so "fridge door" beats bare "door".
+    """
+    tl = " " + text.lower() + " "
+    best = None
+    best_len = 0
+    for concept, otype, action, choreo, label, style in NARRATION_TO_VISUAL:
+        # word-boundary aware match
+        if re.search(r"(?<![a-z])" + re.escape(concept) + r"(?![a-z])", tl):
+            if len(concept) > best_len:
+                best = {
+                    "object_type": otype,
+                    "action_animation": action,
+                    "camera_choreography": choreo,
+                    "label_hint": label,
+                    "style_preference": style,
+                }
+                best_len = len(concept)
+    return best
+
+
+def extract_object_type(text: str) -> str:
+    tl = " " + text.lower() + " "
+    # First try the narration-to-visual mapping for precise matching
+    match = match_narration_to_visual(text)
+    if match:
+        return match["object_type"]
+    best = None
+    best_len = 0
+    for otype, triggers in OBJECT_TRIGGERS:
+        for trig in triggers:
+            if re.search(r"(?<![a-z])" + re.escape(trig) + r"(?![a-z])", tl):
+                if len(trig) > best_len:
+                    best, best_len = otype, len(trig)
+    return best or "box"
+
 
 def extract_topic(text: str) -> str | None:
     """Return the topic-specific scene type for a line, or None.
@@ -227,6 +408,7 @@ def extract_topic(text: str) -> str | None:
             if re.search(r"(?<![a-z])" + re.escape(trig) + r"(?![a-z])", tl):
                 if len(trig) > best_len:
                     best, best_len = otype, len(trig)
+    return best
     return best
 
 
@@ -589,18 +771,6 @@ def extract_pair(text: str):
     if m:
         return [m.group(1).upper()[:14], m.group(2).upper()[:14]]
     return None
-
-
-def extract_object_type(text: str) -> str:
-    tl = " " + text.lower() + " "
-    best = None
-    best_len = 0
-    for otype, triggers in OBJECT_TRIGGERS:
-        for trig in triggers:
-            if re.search(r"(?<![a-z])" + re.escape(trig) + r"(?![a-z])", tl):
-                if len(trig) > best_len:
-                    best, best_len = otype, len(trig)
-    return best or "box"
 
 
 def extract_keyword(text: str, number=None, object_type="box") -> str:
@@ -1395,6 +1565,7 @@ def build_props(spec: dict) -> dict:
     theme_name = _norm_theme(spec.get("theme") or DEFAULT_THEME)
     title = str(spec.get("title") or "Untitled").strip()
     handle = str(spec.get("handle") or "").strip()
+    seed = int(spec.get("seed") or 0)
 
     words = []
     for w in spec.get("words") or []:
@@ -1455,6 +1626,11 @@ def build_props(spec: dict) -> dict:
 
     total_frames = max(1, int(round(duration * fps)))
 
+    # ── per-video style rotation (each video looks different) ──
+    import random as _random
+    _rng = _random.Random(seed if seed else 42)
+    _video_style = _rng.choice(list(THEME_PALETTES.keys()))
+
     scenes = []
     for i, text in enumerate(expanded):
         p = plan[i] if i < len(plan) else fallback_plan([text], theme_name)[0]
@@ -1469,6 +1645,27 @@ def build_props(spec: dict) -> dict:
         pair = p.get("pair")
         if p["template"] == "comparison" and not pair:
             pair = ["EXPECTED", "ACTUAL"]
+
+        # ── apply narration-to-visual matching ──
+        _vis = match_narration_to_visual(text)
+        _action = p.get("action") or "none"
+        _choreo = p.get("camera_choreography") or "none"
+        _label = p.get("label") or None
+        _label_pos = p.get("label_position") or None
+        _style = scene_theme
+        if _vis:
+            # Narration match takes priority for action/camera/label/style
+            _action = _vis["action_animation"]
+            _choreo = _vis["camera_choreography"]
+            _label = _vis["label_hint"]
+            _style = _vis["style_preference"]
+        elif p.get("color_theme"):
+            # Respect LLM-assigned theme
+            _style = scene_theme
+        else:
+            # Per-video style rotation so every video looks different
+            _style = _video_style
+
         scenes.append({
             "id": i,
             "index": i,
@@ -1480,17 +1677,17 @@ def build_props(spec: dict) -> dict:
             "template": p["template"],
             "objectType": p["object_type"],
             "camera": p["camera"],
-            "colorTheme": scene_theme,
+            "colorTheme": _style if _vis else scene_theme,
             "mood": p["mood"],
             "keyword": p.get("keyword") or extract_keyword(text, number, p["object_type"]),
             "number": number,
             "pair": pair,
             # Custom dynamic 3D action scene fields (template == 'custom_dynamic'):
-            "actionAnimation": p.get("action") or "none",
-            "cameraChoreography": p.get("camera_choreography") or "none",
+            "actionAnimation": _action,
+            "cameraChoreography": _choreo,
             "primitives": p.get("primitives") or [],
-            "customLabel": p.get("label") or None,
-            "customLabelPosition": p.get("label_position") or None,
+            "customLabel": _label,
+            "customLabelPosition": _label_pos,
             "accent": accent,
             "accentRgb": _hex_to_rgb(accent),
             "words": [

@@ -6,7 +6,7 @@
 //   node agent.mjs step <name>      run one agent on today's run (research hooks strategy script factcheck style video framecheck cover approval publish)
 //   node agent.mjs plan             only research -> fact-checked script, no video (cheap test)
 //   node agent.mjs approve <eNN>    approve without Telegram
-//   node agent.mjs replies | analytics | seed | status | login | telegram-id | schedule
+//   node agent.mjs replies | analytics | seed | status | login | schedule
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
@@ -14,7 +14,6 @@ import * as A from "./agents.mjs";
 import { runState, cfg, ROOT, contentMap, hookBank, lessons, posted, allRuns, currentRunId, newRunId } from "./lib/store.mjs";
 import { work, costSoFar } from "./lib/llm.mjs";
 import * as yt from "./lib/youtube.mjs";
-import * as tg from "./lib/telegram.mjs";
 
 const PIPE = [ "research", "hooks", "strategy", "script", "factcheck", "style", "video", "framecheck", "cover", "approval", "publish" ];
 const PLAN = PIPE.slice(0, 6);
@@ -59,7 +58,7 @@ async function pipeline(steps, id = currentRunId()) {
     } catch (e) {
       s.current = null; s.failed = step;
       s.note(`${step} FAILED: ${e.message}`);
-      await tg.notify(`Content agent stopped at "${step}": ${e.message.slice(0, 300)}`).catch(() => { });
+      console.error(` pipeline failed at "${step}": ${e.message.slice(0, 300)}`);
       process.exitCode = 1;
       return s;
     }
@@ -143,16 +142,10 @@ switch (cmd) {
   case "analytics": await A.analytics(); break;
   case "seed": A.seed(); break;
   case "login": await yt.login(); break;
-  case "telegram-id": {
-    const r = await (await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/getUpdates`)).json();
-    const ids = [ ...new Set((r.result || []).map((u) => u.message?.chat?.id).filter(Boolean)) ];
-    console.log(ids.length ? "Put this in .env as TELEGRAM_CHAT_ID=" + ids[ 0 ] : "Send your bot any message on Telegram first, then run this again.");
-    break;
-  }
   case "status": {
     const m = contentMap.get();
     console.log(`Hook bank: ${hookBank.get().length} | Content map: ${m.length} (${m.filter((x) => x.status === "proven").length} proven, ${m.filter((x) => x.status === "made").length} made) | Lessons: ${lessons.get().length} | Posted by agent: ${posted.get().length}`);
-    console.log(`Keys: YouTube API ${yt.hasKey() ? "yes" : "NO"} | YouTube login ${yt.hasOAuth() ? "yes" : "NO"} | Telegram ${tg.hasTelegram() ? "yes" : "NO"}`);
+    console.log(`Keys: YouTube API ${yt.hasKey() ? "yes" : "NO"} | YouTube login ${yt.hasOAuth() ? "yes" : "NO"}`);
     const last = allRuns().at(-1);
     if (last) { const s = runState(last.replace(".json", "")); console.log(`Last run ${s.date}: done ${s.done.join(" > ") || "-"}\n` + s.log.slice(-8).join("\n")); }
     break;
@@ -167,4 +160,4 @@ switch (cmd) {
   }
   default: console.log(readFileSyncHelp());
 }
-function readFileSyncHelp() { return "Commands: run | produce | plan | tick | dashboard | step <name> | approve <eNN> | replies | analytics | seed | status | login | telegram-id | schedule"; }
+function readFileSyncHelp() { return "Commands: run | produce | plan | tick | dashboard | step <name> | approve <eNN> | replies | analytics | seed | status | login | schedule"; }
